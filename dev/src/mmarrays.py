@@ -1,7 +1,7 @@
 
 import sys
 import numpy as np
-from memory_profiler import profile
+#from memory_profiler import profile
 
 
 def get_data(chunk_size):
