@@ -1,6 +1,6 @@
-from io_miner.miner import IOMinerV4
-from io_miner.preprocessor import IOLineReaderV2
-from io_miner.visualization import DFGVisualizerV1
+from io_inspector.miner import IOMinerV4
+from io_inspector.preprocessor import IOLineReaderV2
+from io_inspector.visualization import DFGVisualizerV1
 
 if __name__=="__main__":
     st_logs = ['logs/sms.st',]
