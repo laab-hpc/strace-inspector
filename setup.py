@@ -4,7 +4,7 @@ with open("README.md", "r") as f:
     long_description = f.read()
 
 setup(
-    name='io_inspector',
+    name='st_inspector',
     version="0.1",
     description="A Tool kit to analyze IO from strace logs. Depends on graphviz and lxml",
     long_description=long_description,
