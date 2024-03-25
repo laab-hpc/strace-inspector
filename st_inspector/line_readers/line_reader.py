@@ -1,6 +1,6 @@
 import re
 
-class StraceLineReader:
+class LineReader:
     """A generic class to parse a single line from strace log and return a list:
     [process_id,sys_call,time_stamp,duration of the sys call] + [other attributes]
     For this class, the other attributes are empty. In order to parse additional attributes, 
@@ -8,6 +8,11 @@ class StraceLineReader:
     """
     def __init__(self):
         self.line = ""
+        
+        self.filtered_calls = []
+        
+        self.attrs = ['pid','call','start','duration']
+        self.other_attrs = [] 
         
         ## Sometimes, because of mutithreading, a single line of the strace log is not complete
         ## and broken doen by <unfinished ... and ... resumed> key words. In such cases, the reg (register)

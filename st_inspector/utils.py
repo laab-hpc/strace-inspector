@@ -1,4 +1,4 @@
-from .strace_line_reader import StraceLineReader
+from .line_readers.line_reader import LineReader
 from datetime import datetime
 from typing import Dict, Any
 
@@ -17,7 +17,7 @@ def calculate_time_stats(st_log) -> Dict[str,Any]:
     Note: (End time - Start time) is NOT equivalent to the total duration of system calls.
     """
     
-    lr = StraceLineReader()
+    lr = LineReader()
     start = None
     end = None
     sys_time = 0.0
