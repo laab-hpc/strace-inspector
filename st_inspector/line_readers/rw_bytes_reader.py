@@ -7,6 +7,7 @@ class RWBytesReader(LineReader):
     """
     def __init__(self):
         super().__init__()
+        self.name = 'RWBytes'
         self.filtered_calls = ['read','write']
         self.other_attrs = ['bytes',]
         

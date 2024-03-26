@@ -5,8 +5,8 @@ from datetime import datetime
 import h5py
 import numpy as np
 
-class SimpleDataModel():
-    """Reads an strace log line by line using a line_reader and prepares a pandas data frame.
+class H5DataModel():
+    """Reads an strace log line by line using a line_reader and saves the data to a h5py file.
     Also computes the run time and the total duration of system calls.
     """
     def __init__(self,line_reader,h5_filepath):    
@@ -24,19 +24,24 @@ class SimpleDataModel():
         if os.path.exists(self.h5_filepath):
             os.remove(self.h5_filepath)
     
-    def process_log(self,log_path:str):
-        """Reads an strace log line by line using a line_reader and prepares a pandas data frame.
+    def process_log(self,log_path:str, restart=False):
+        """Reads an strace log line by line using a line_reader and saves the data to a h5py file.
 
         Args:
             log_path (str): path to an strace log file
         """
         data = []
         log_name = log_path.split('.st')[0].split('/')[-1]
-        if os.path.exists(self.h5_filepath):
+        if not restart and os.path.exists(self.h5_filepath):
             with h5py.File(self.h5_filepath, 'r') as f:
                 if log_name in f:
+                    ## If log already exists, continue
                     self.start = f[log_name]['data'].attrs['start']
                     self.sys_time = f[log_name]['data'].attrs['sys_time']
+        
+        if restart:
+            self.sys_time = 0.0
+            self.start = None
         
         with open(log_path,'r') as f:
             
@@ -71,10 +76,10 @@ class SimpleDataModel():
             }
             
             
-            return self.save_to_h5py(log_name)
+            return self.save_to_h5py(log_name, restart)
         
     
-    def save_to_h5py(self,log_name):
+    def save_to_h5py(self,log_name, restart=False):
         """Saves (appends) the DataFrame (df) and summaries (summary) to an HDF5 file.
 
         Args:
@@ -88,6 +93,9 @@ class SimpleDataModel():
         
         with h5py.File(self.h5_filepath, 'a') as f:  # Open in append mode
 
+            if log_name in f and restart:
+                del f[log_name]
+            
             if log_name in f:
                 # Access existing dataset for DataFrame data
                 df_data = f[log_name]['data']
@@ -113,6 +121,7 @@ class SimpleDataModel():
                 df_group = f.create_group(log_name)
                 df_group.create_dataset('data', data=self.df.astype(str).to_numpy(), dtype=h5py.string_dtype(encoding='utf-8'),chunks=True,maxshape=(None, None))
                 df_group.create_dataset('columns', data=self.df.columns.to_numpy())
+                f[log_name]['columns'].attrs['line_reader'] = self.line_reader.name
                 for key, value in self.summary.items():
                     f[log_name]['data'].attrs[key] = value
                     

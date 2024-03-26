@@ -8,6 +8,7 @@ class LineReader:
     """
     def __init__(self):
         self.line = ""
+        self.name = None
         
         self.filtered_calls = []
         

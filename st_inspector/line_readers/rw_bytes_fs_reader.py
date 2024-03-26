@@ -15,10 +15,12 @@ class RWBytesFSReader(RWBytesReader):
             Defaults to False.
         """
         super().__init__()
+        self.name = 'RWBytesFS'
         self.prefixes = prefixes
         self.collapse = collapse
         self.filtered_calls = ['read','write']
-        self.other_attrs = ['bytes', 'fs']    
+        self.other_attrs = ['bytes', 'fs']
+            
 
     
     def _get_concise_path(self,path:str,file_name=False) -> str:
