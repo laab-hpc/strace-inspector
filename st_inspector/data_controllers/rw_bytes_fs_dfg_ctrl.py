@@ -1,4 +1,5 @@
 from ..logging_config import logger
+from ..utils import get_concise_path
 from datetime import timedelta
 import pandas as pd
 import pm4py
@@ -9,6 +10,8 @@ class RWBytesFS_DFGCtrl:
         self.lr_name = None
         self.safe = self._check_sanity()
         self.data = {}
+        self.meta_data = {}
+        self.filtered_duration = 0.0
             
     def _check_sanity(self):
         try:
@@ -32,27 +35,42 @@ class RWBytesFS_DFGCtrl:
                 df['start'] = pd.to_datetime(df['start'],format='%H:%M:%S.%f')
                 df['end'] = df['start'] + df['duration'].apply(lambda x: timedelta(seconds=x))
                 self.data[log] = df
+                self.meta_data[log] = self.dc.get_attrs_log(log)
                 
             self.dc.close_dataset()
                 
         return self.data
     
     def get_event_name(self,row):       
-        fs = self._get_concise_path(row['fs'])
+        fs = get_concise_path(row['fs'])
         event_name = f"{row['call']}\n{str(row['bytes'])}\n{fs.replace(',','_').replace(':','_')}"
         return event_name
         
     def prepare_dfg_data(self):
+        
+        ## 1) Prepare event name and merge all data frames
         dfs = []
         for _,df in self.data.items():
             df['event'] = df.apply(lambda x: self.get_event_name(x), axis=1)
             dfs.append(df)
-        
         df_ = pd.concat(dfs,ignore_index=True)
         
+        ## 2) Prevent summary for each event
         events_summary = self._prepare_events_summary(df_)
+        
+        ## 3) Prepare an overall summary
+        ## TODO:
+        # summary = self._prepare_summary(events_summary, self.meta_data)
+        summary = {}
+        for _,v in self.meta_data.items():
+            sys_time = v['sys_time']
+            break
+        summary['rw_percent'] = self.filtered_duration/sys_time
+        
+        ## 4) Ger DFG data structure
         dfg = self.prepare_dfg(df_)
-        return events_summary,dfg
+        
+        return summary,events_summary,dfg
     
         
     def prepare_dfg(self,df):
@@ -89,33 +107,12 @@ class RWBytesFS_DFGCtrl:
         for event in df['event'].unique():
             df_x = df[df['event']==event]
             e_time = df_x['duration'].sum()
-            p = (e_time/df['duration'].sum())*100.0
+            self.filtered_duration = df['duration'].sum()
+            p = (e_time/self.filtered_duration)*100.0
             mp = self._get_max_parallel(df_x)
             ret.append([event,counts[event],mp,p])
         return pd.DataFrame(ret,columns=['event','count','max_parallel','io_percent'])
     
-    
-    def _get_concise_path(self,path:str,file_name=False) -> str:
-        """The path is 'a/b/c/d/f/r.txt' is concised as 'a/b/...r.txt'
-        If r.txt (file_name) is not given, the path is concised as 'a/b/'.
-        If the path has less than three components, i.e., a/b, no concise operation is done. 
-
-        Args:
-            path (str): file path
-            file_name (bool, optional): If the last component should be included in the concision. Defaults to False.
-
-        Returns:
-            path: concise path
-        """
-        components = path.split('/')
-        if len(components) < 3:
-            pass
-        else:
-            path = "/{}/{}".format(components[1],components[2])
-            if file_name:
-                if len(components)>3:
-                    path = path + ".../{}".format(components[-1])
-        return path
     
     
         

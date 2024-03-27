@@ -17,7 +17,7 @@ class DataController(ABC):
         pass
     
     @abstractmethod
-    def read_dataset(self,log):
+    def read_dataset(self,log, queries=None):
         pass
     
     @abstractmethod
@@ -34,5 +34,9 @@ class DataController(ABC):
     
     @abstractmethod
     def get_attrs_log(self,log):
+        pass
+    
+    @abstractmethod
+    def filter_dataset(self,log,query):
         pass
     

@@ -40,3 +40,26 @@ def calculate_time_stats(st_log) -> Dict[str,Any]:
         'sys_time': sys_time
     }
     
+    
+def get_concise_path(path:str,file_name=False) -> str:
+    """The path is 'a/b/c/d/f/r.txt' is concised as 'a/b/...r.txt'
+    If r.txt (file_name) is not given, the path is concised as 'a/b/'.
+    If the path has less than three components, i.e., a/b, no concise operation is done. 
+
+    Args:
+        path (str): file path
+        file_name (bool, optional): If the last component should be included in the concision. Defaults to False.
+
+    Returns:
+        path: concise path
+    """
+    components = path.split('/')
+    if len(components) < 3:
+        pass
+    else:
+        path = "/{}/{}".format(components[1],components[2])
+        if file_name:
+            if len(components)>3:
+                path = path + ".../{}".format(components[-1])
+    return path
+    

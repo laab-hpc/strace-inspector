@@ -18,15 +18,43 @@ class H5DataController(DataController):
             return False
             
     
-    def read_dataset(self, log):
+    def read_dataset(self, log, queries=None):
         if self.conn:
-            data = self.conn[log]['data'][...].astype(str)
-            cols = self.conn[log]['columns'][...].astype(str)
-            return pd.DataFrame(data, columns=cols)
+            if queries:
+                return self.filter_dataset(log,queries)
+            else:
+                data = self.conn[log]['data'][...].astype(str)
+                cols = self.conn[log]['columns'][...].astype(str)
+                return pd.DataFrame(data, columns=cols)
         logger.error(f'{self.data_path} not opened.')
         return None
     
     
+    def filter_dataset(self, log, queries):
+        data = self.conn[log]['data'][...].astype(str)
+        cols = self.conn[log]['columns'][...].astype(str)
+        df = pd.DataFrame(data, columns=cols)
+        
+        for query in queries:
+            if query['type'] == 's':
+                col,substr = query['str'].split(' contains ')
+                df = df[df[col].str.contains(substr)]
+            elif query['type'] == 'l':
+                col,sign,limit = query['str'].split()
+                if sign == '>':
+                    df = df[df[col].astype(float)>float(limit)]
+                elif sign == '>=':
+                    df = df[df[col].astype(float)>=float(limit)]
+                elif sign == '<':
+                    df = df[df[col].astype(float)<float(limit)]
+                elif sign == '<=':
+                    df = df[df[col].astype(float)<=float(limit)]
+                elif sign == '==':
+                    df = df[df[col].astype(float)==float(limit)]
+                
+        return df    
+            
+            
     def close_dataset(self):
         if self.conn:
             self.conn.close()
