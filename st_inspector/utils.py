@@ -54,10 +54,10 @@ def get_concise_path(path:str,file_name=False) -> str:
         path: concise path
     """
     components = path.split('/')
-    if len(components) < 3:
+    if len(components) < 2:
         pass
     else:
-        path = "/{}/{}".format(components[1],components[2])
+        path = "{}/{}".format(components[0],components[1])
         if file_name:
             if len(components)>3:
                 path = path + ".../{}".format(components[-1])

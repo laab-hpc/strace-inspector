@@ -1,79 +1,68 @@
 from ..logging_config import logger
 from ..utils import get_concise_path
-from datetime import timedelta
+from .standard_data_filter import StandardDataFilter
+from .dfg_ctrl import DFGCtrl
 import pandas as pd
 import pm4py
 
-class RWBytesFS_DFGCtrl:
-    def __init__(self, data_controller):
-        self.dc = data_controller
-        self.lr_name = None
-        self.safe = self._check_sanity()
-        self.data = {}
-        self.meta_data = {}
+class RWBytesFS_DFGCtrl(DFGCtrl):
+    def __init__(self, data_filter:StandardDataFilter):
+        super().__init__(data_filter)
+        
+        self.lr_name = self.data_filter.get_lr_name()
+        self.safe = True
+        if self.lr_name != 'RWBytesFS':
+            logger.error(f'Sanity check failed. LR name {self.lr_name} does not match the pointed dataset.')
+            self.safe = False
+            
         self.filtered_duration = 0.0
-            
-    def _check_sanity(self):
-        try:
-            lr_name = self.dc.get_attrs()['lr_name']
-            if lr_name != 'RWBytesFS':
-                logger.error(f'Sanity check failed. LR name {lr_name} not recognized bythe class.')
-                return False
-            self.lr_name = lr_name
-            return True
-        except KeyError as e:
-            logger.error(e)
-            return False
-            
-    def read_data_to_df(self):        
-        if self.dc.open_dataset():
-            logs = self.dc.get_logs()
-            for log in logs:
-                df = self.dc.read_dataset(log)
-                df['case'] = log
-                df['duration'] = df['duration'].astype('float')
-                df['start'] = pd.to_datetime(df['start'],format='%H:%M:%S.%f')
-                df['end'] = df['start'] + df['duration'].apply(lambda x: timedelta(seconds=x))
-                self.data[log] = df
-                self.meta_data[log] = self.dc.get_attrs_log(log)
                 
-            self.dc.close_dataset()
-                
-        return self.data
-    
-    def get_event_name(self,row):       
-        fs = get_concise_path(row['fs'])
-        event_name = f"{row['call']}\n{str(row['bytes'])}\n{fs.replace(',','_').replace(':','_')}"
-        return event_name
         
-    def prepare_dfg_data(self):
+    def prepare_dfg_data(self, root='/', file_name=False):
         
-        ## 1) Prepare event name and merge all data frames
-        dfs = []
-        for _,df in self.data.items():
-            df['event'] = df.apply(lambda x: self.get_event_name(x), axis=1)
-            dfs.append(df)
-        df_ = pd.concat(dfs,ignore_index=True)
+        if not self.safe or not isinstance(self.data_filter.data, pd.DataFrame):
+            logger.error('No Data has been read. Please read data.')
+            return None, None, None
         
-        ## 2) Prevent summary for each event
-        events_summary = self._prepare_events_summary(df_)
+        ## 1) Add event name, and calculate the total duration after applying the filter
+        df = self.data_filter.data
+        df['event'] = df.apply(lambda x: self._get_event_name(x, root, file_name), axis=1)
+        #df = df.dropna(subset=['event'])
+        self.filtered_duration = df[df['event'] != 'External']['duration'].sum()
+        
+        ## 2) Prepare summary for each event.
+        events_summary = self._prepare_events_summary(df)
         
         ## 3) Prepare an overall summary
         ## TODO:
-        # summary = self._prepare_summary(events_summary, self.meta_data)
+        # summary = self._prepare_summary(events_summary, self.data_filter.attrs_log)
         summary = {}
-        for _,v in self.meta_data.items():
-            sys_time = v['sys_time']
-            break
+        sys_time = 0.0
+        for _,v in self.data_filter.attrs_log.items():
+            sys_time =+ v['sys_time']
         summary['rw_percent'] = self.filtered_duration/sys_time
         
         ## 4) Ger DFG data structure
-        dfg = self.prepare_dfg(df_)
+        dfg = self._prepare_dfg(df)
         
         return summary,events_summary,dfg
     
-        
-    def prepare_dfg(self,df):
+    
+    # def save_data(self):
+    #      file_name = jobid+RWBytesFS+filters_str
+    #     self.data_filter.save_data()    
+    
+    def _get_event_name(self,row, root='/', file_name=False):
+        tmp = row['fs'].split(root)
+        if len(tmp) >1:
+            path =  "/".join(tmp[1:])
+            path = get_concise_path(path, file_name)
+            event_name = f"{row['call']}\n{str(row['bytes'])}\n{path.replace(',','_').replace(':','_')}"
+            return event_name
+        else:
+            return 'External'
+    
+    def _prepare_dfg(self,df):
         df = pm4py.format_dataframe(df,case_id='case',activity_key='event',timestamp_key='start')
         el = pm4py.convert_to_event_log(df)
         dfg,im,fm = pm4py.discover_dfg(el)
@@ -107,11 +96,10 @@ class RWBytesFS_DFGCtrl:
         for event in df['event'].unique():
             df_x = df[df['event']==event]
             e_time = df_x['duration'].sum()
-            self.filtered_duration = df['duration'].sum()
             p = (e_time/self.filtered_duration)*100.0
             mp = self._get_max_parallel(df_x)
             ret.append([event,counts[event],mp,p])
-        return pd.DataFrame(ret,columns=['event','count','max_parallel','io_percent'])
+        return pd.DataFrame(ret,columns=['event','count','max_parallel','percent'])
     
     
     
