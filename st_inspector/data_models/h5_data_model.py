@@ -45,6 +45,10 @@ class H5DataModel():
         
         with open(log_path,'r') as f:
             
+            line_ = f.readline()
+            if len(line_.strip().split()) < 4:
+                return -1
+            
             ret = self.line_reader.process_line(f.readline())
             if ret[1] in self.line_reader.filtered_calls:
                 data.append(ret)
