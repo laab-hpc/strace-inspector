@@ -21,6 +21,7 @@ setup(
         'pm4py==2.7.9.1',
         'pandas',
         'graphviz',
+        'h5py',
     ],
 
 )
