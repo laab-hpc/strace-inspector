@@ -2,6 +2,7 @@ from ..logging_config import logger
 from .data_controller import DataController
 from datetime import timedelta
 import pandas as pd
+import pickle
 
 
 class StandardDataFilter:
@@ -12,7 +13,9 @@ class StandardDataFilter:
             data_controller (DataController): A datacontroller pointed to a specific data file
         """
         self.dc = data_controller
-        self.attrs = self.dc.get_attrs()
+        self.attrs = {}
+        if self.dc:
+            self.attrs = self.dc.get_attrs()
     
         self.data = None
         self.attrs_log = {}
@@ -43,7 +46,10 @@ class StandardDataFilter:
             5) add column 'end', which is start time + duration
             6) get the attrs related to the log
         concatenate all the data into a single dataframe and store the attrs related to each log.
-        """    
+        """
+        if not self.dc:
+            logger.error("Not pointing to a data controller")
+            return None    
         if self.dc.open_dataset():
             logs = self.dc.get_logs()
             dfs_list = []
@@ -59,5 +65,21 @@ class StandardDataFilter:
             self.data = pd.concat(dfs_list,ignore_index=True)    
             
             self.dc.close_dataset()
+            
+    def save_state(self,filename):
+        """Save the state of the StandardDataFilter instance to a file using pickle"""
+        with open(filename, 'wb') as file:
+            tmp = self.dc
+            self.dc = None
+            pickle.dump(self.__dict__, file)
+            self.dc = tmp
+            
+    def restore_state(self, filename):
+        """Restore the state of the StandardDataFilter instance from a file"""
+        with open(filename, 'rb') as file:
+            state = pickle.load(file)
+        self.__dict__.update(state)
+    
+    
 
     
