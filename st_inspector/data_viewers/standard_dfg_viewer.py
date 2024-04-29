@@ -21,9 +21,10 @@ class StandardDFGViewer(DFGViewer):
                 self.id_to_event[self.event_to_id[e]] = e
             
             
-            self.event_attrs = self._prepare_event_attr()
-            self.event_colors = self._prepare_event_colors()
-            self.penwidths = self._prepare_penwidth_edges()
+            if self.dfg['dfg']:
+                self.event_attrs = self._prepare_event_attr()
+                self.event_colors = self._prepare_event_colors()
+                self.penwidths = self._prepare_penwidth_edges()
         
     def _prepare_event_attr(self):
         """
@@ -114,6 +115,14 @@ class StandardDFGViewer(DFGViewer):
         Returns:
             Digraph: A graph object representing the process flow.
         """
+        if not self.dfg:
+            logger.error("DFG is not available.")
+            return None
+        
+        if not self.dfg['dfg']:
+            logger.info("DFG is empty.")
+            return None
+        
         graph = Digraph(strict=True, engine='dot', format='png')
         graph.attr(rankdir='LR')
         start = "<&#9679;>"
@@ -180,6 +189,14 @@ class StandardDFGViewer(DFGViewer):
                 - The count of occurrences for the edge.
                 - The penwidth of the edge (thickness in visualization).
         """
+        if not self.dfg:
+            logger.error("DFG is not available.")
+            return None
+        
+        if not self.dfg['dfg']:
+            logger.info("DFG is empty.")
+            return None
+        
         nodes = {}
         for event in self.events:
             attr_str = self.event_attrs[event]

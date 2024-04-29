@@ -30,6 +30,9 @@ class RWBytesFS_DFGCtrl(DFGCtrl):
         #df = df.dropna(subset=['event'])
         self.filtered_duration = df[df['event'] != 'External']['duration'].sum()
         
+        if self.filtered_duration == 0:
+            return None, None, None
+        
         ## 2) Prepare summary for each event.
         events_summary = self._prepare_events_summary(df)
         
@@ -54,6 +57,7 @@ class RWBytesFS_DFGCtrl(DFGCtrl):
     
     def _get_event_name(self,row, root='/', file_name=False):
         tmp = row['fs'].split(root)
+        
         if len(tmp) >1:
             path =  "/".join(tmp[1:])
             path = get_concise_path(path, file_name)
@@ -96,7 +100,10 @@ class RWBytesFS_DFGCtrl(DFGCtrl):
         for event in df['event'].unique():
             df_x = df[df['event']==event]
             e_time = df_x['duration'].sum()
-            p = (e_time/self.filtered_duration)*100.0
+            if self.filtered_duration != 0:
+                p = (e_time/self.filtered_duration)*100.0
+            else:
+                p = 0.0
             mp = self._get_max_parallel(df_x)
             ret.append([event,counts[event],mp,p])
         return pd.DataFrame(ret,columns=['event','count','max_parallel','percent'])
