@@ -26,6 +26,10 @@ class RWBytesFS_DFGCtrl(DFGCtrl):
         
         ## 1) Add event name, and calculate the total duration after applying the filter
         df = self.data_filter.data
+        if df.empty:
+            logger.error('No date frame in data_filer.data is empty.')
+            return None, None, None
+        
         df['event'] = df.apply(lambda x: self._get_event_name(x, root, file_name), axis=1)
         #df = df.dropna(subset=['event'])
         self.filtered_duration = df[df['event'] != 'External']['duration'].sum()
@@ -57,9 +61,14 @@ class RWBytesFS_DFGCtrl(DFGCtrl):
     
     def _get_event_name(self,row, root='/', file_name=False):
         tmp = row['fs'].split(root)
+        #if row['fs] == root; then path becomes an empty string
         
         if len(tmp) >1:
             path =  "/".join(tmp[1:])
+            if not path:
+                path = '.'
+            if path[0] == '/':
+                path = path[1:]
             path = get_concise_path(path, file_name)
             event_name = f"{row['call']}\n{str(row['bytes'])}\n{path.replace(',','_').replace(':','_')}"
             return event_name
