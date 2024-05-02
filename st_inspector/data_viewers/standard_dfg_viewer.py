@@ -39,7 +39,7 @@ class StandardDFGViewer(DFGViewer):
             rec = self.df[self.df['event']==event]
             count = rec['count'].values[0]
             mp = rec['max_parallel'].values[0]
-            io_p = rec['percent'].values[0]/100.0
+            io_p = rec['rel_load'].values[0]
             event_attr[event] = "{}/{}/{:.2f}".format(count,mp,io_p)
         return event_attr
     

@@ -16,6 +16,7 @@ class RWBytesFS_DFGCtrl(DFGCtrl):
             self.safe = False
             
         self.filtered_duration = 0.0
+        self.sys_time = 0.0
                 
     def process_data(self):
         df = self.data_filter.data
@@ -42,6 +43,7 @@ class RWBytesFS_DFGCtrl(DFGCtrl):
         df['event'] = df.apply(lambda x: self._get_event_name(x, root, file_name), axis=1)
         #df = df.dropna(subset=['event'])
         self.filtered_duration = df[df['event'] != 'External']['duration'].sum()
+        total_bytes = df[df['event'] != 'External']['bytes'].astype(int).sum()
         
         if self.filtered_duration == 0:
             return None, None, None
@@ -53,10 +55,11 @@ class RWBytesFS_DFGCtrl(DFGCtrl):
         ## TODO:
         # summary = self._prepare_summary(events_summary, self.data_filter.attrs_log)
         summary = {}
-        sys_time = 0.0
+        self.sys_time = 0.0
         for _,v in self.data_filter.attrs_log.items():
-            sys_time =+ v['sys_time']
-        summary['rw_percent'] = self.filtered_duration/sys_time
+            self.sys_time =+ v['sys_time']
+        summary['rw_percent'] = self.filtered_duration/self.sys_time
+        summary['bw'] = float(total_bytes/self.filtered_duration)*1e-9
         
         ## 4) Ger DFG data structure
         dfg = self._prepare_dfg(df)
@@ -139,13 +142,20 @@ class RWBytesFS_DFGCtrl(DFGCtrl):
         for event in df['event'].unique():
             df_x = df[df['event']==event]
             e_time = df_x['duration'].sum()
+            total_bytes = df_x['bytes'].astype(int).sum()
+
+            if e_time == 0:
+                bw = -1.0
+            else:
+                bw = float(total_bytes/e_time)*1e-9
+
             if self.filtered_duration != 0:
-                p = (e_time/self.filtered_duration)*100.0
+                p = (e_time/self.filtered_duration)
             else:
                 p = 0.0
             mp = self._get_max_parallel(df_x)
-            ret.append([event,counts[event],mp,p])
-        return pd.DataFrame(ret,columns=['event','count','max_parallel','percent'])
+            ret.append([event,counts[event],mp,p, bw])
+        return pd.DataFrame(ret,columns=['event','count','max_parallel','rel_load', 'bw'])
     
     
     
