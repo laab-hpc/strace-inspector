@@ -48,29 +48,30 @@ class RWBytesReader(LineReader):
                 bytes = int(ret[-1])
 
 
-        return self._bin_4kb_4mb(bytes)
+        return bytes
+        #return self._bin_4kb_4mb(bytes)
 
 
-    def _bin_4kb_4mb(self,bytes):
-        """bins the byte values in to ranges [0,<4KB, <4MB, >4MB]
+    # def _bin_4kb_4mb(self,bytes):
+    #     """bins the byte values in to ranges [0,<4KB, <4MB, >4MB]
 
-        Args:
-            bytes (int): number of bytes
+    #     Args:
+    #         bytes (int): number of bytes
 
-        Returns:
-            binned: one of the values in [<4KB, <4MB, >4MB]
-        """
+    #     Returns:
+    #         binned: one of the values in [<4KB, <4MB, >4MB]
+    #     """
         
-        if bytes == 0:
-            binned = '0'
-        elif bytes < 1024*4:
-            binned = '[<4KB]'
-        elif bytes < 1024*1024*4:
-            binned = '[<4MB]'
-        else:
-            binned = '[>4MB]'
+    #     if bytes == 0:
+    #         binned = '0'
+    #     elif bytes < 1024*4:
+    #         binned = '[<4KB]'
+    #     elif bytes < 1024*1024*4:
+    #         binned = '[<4MB]'
+    #     else:
+    #         binned = '[>4MB]'
             
-        return binned
+    #     return binned
             
     def parse_call_attrs(self,call:str,unfinished:bool,resumed:bool,error=False) -> list:
         """Parses the bytes information from a strace line with read/write calls

@@ -17,9 +17,18 @@ class RWBytesFS_DFGCtrl(DFGCtrl):
             
         self.filtered_duration = 0.0
                 
+    def process_data(self):
+        df = self.data_filter.data
+        if df.empty:
+            logger.error('No date frame in data_filer.data is empty.')
+            return False
         
+        df['bytes_bin'] = df['bytes'].apply(lambda x: self._bin_4kb_4mb(x))
+        return True
+            
+    
     def prepare_dfg_data(self, root='/', file_name=False):
-        
+        # process data needs to be called before this function        
         if not self.safe or not isinstance(self.data_filter.data, pd.DataFrame):
             logger.error('No Data has been read. Please read data.')
             return None, None, None
@@ -57,7 +66,28 @@ class RWBytesFS_DFGCtrl(DFGCtrl):
     
     # def save_data(self):
     #      file_name = jobid+RWBytesFS+filters_str
-    #     self.data_filter.save_data()    
+    #     self.data_filter.save_data()
+    
+    def _bin_4kb_4mb(self,bytes):
+        """bins the byte values in to ranges [0,<4KB, <4MB, >4MB]
+
+        Args:
+            bytes (int): number of bytes
+
+        Returns:
+            binned: one of the values in [<4KB, <4MB, >4MB]
+        """
+        bytes = int(bytes)
+        if bytes == 0:
+            binned = '0'
+        elif bytes < 1024*4:
+            binned = '[<4KB]'
+        elif bytes < 1024*1024*4:
+            binned = '[<4MB]'
+        else:
+            binned = '[>4MB]'
+            
+        return binned    
     
     def _get_event_name(self,row, root='/', file_name=False):
         tmp = row['fs'].split(root)
@@ -70,7 +100,7 @@ class RWBytesFS_DFGCtrl(DFGCtrl):
             if path[0] == '/':
                 path = path[1:]
             path = get_concise_path(path, file_name)
-            event_name = f"{row['call']}\n{str(row['bytes'])}\n{path.replace(',','_').replace(':','_')}"
+            event_name = f"{row['call']}\n{str(row['bytes_bin'])}\n{path.replace(',','_').replace(':','_')}"
             return event_name
         else:
             return 'External'
