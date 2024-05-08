@@ -12,8 +12,34 @@ class RWBytesReader(LineReader):
         self.other_attrs = ['bytes',]
         
 
+    def get_bytes(self,call:str,unfinished:bool,resumed:bool):
+        """Parses the bytes information from a strace line with read/write calls
 
-    def get_bytes(self,call:str,unfinished:bool,resumed:bool) -> str:
+        Args:
+            call (str): 'read' or 'write'
+            unfinished (bool): if line contains str '<unfinished ...>'
+            resumed (bool): if line contains str 'resumed>'
+
+        Returns:
+            int: no of bytes actually transferred
+        """
+
+        if call=='read' or call=='write':
+            if resumed:
+                pattern = '=\s*(-?\d+)'
+                ret = self._match_pattern(pattern)
+                bytes = max(0,int(ret))
+            elif unfinished:
+                return None
+            else:
+                pattern = '=\s*(-?\d+)'
+                ret = self._match_pattern(pattern)
+                bytes = max(0,int(ret))
+
+        return bytes
+    
+    
+    def get_bytes_old(self,call:str,unfinished:bool,resumed:bool) -> str:
         """Parses the bytes information from a strace line with read/write calls
 
         Args:
