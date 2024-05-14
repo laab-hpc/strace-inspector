@@ -8,7 +8,11 @@ class RWBytesReader(LineReader):
     def __init__(self):
         super().__init__()
         self.name = 'RWBytes'
-        self.filtered_calls = ['read','write']
+        read_calls = ['read', 'readv', 'preadv', 'preadv2', 'pread', 'pread64' ]
+        write_calls = ['write', 'writev', 'pwritev', 'pwritev2', 'pwrite', 'pwrite64']
+        self.filtered_calls = read_calls + write_calls
+        #self.filtered_calls = ['read','write']
+        
         self.other_attrs = ['bytes',]
         
 
@@ -23,8 +27,8 @@ class RWBytesReader(LineReader):
         Returns:
             int: no of bytes actually transferred
         """
-
-        if call=='read' or call=='write':
+        if call in self.filtered_calls:
+        #if call=='read' or call=='write':
             if resumed:
                 pattern = '=\s*(-?\d+)'
                 ret = self._match_pattern(pattern)
@@ -111,7 +115,8 @@ class RWBytesReader(LineReader):
         Returns:
             List: [byte_string,]
         """
-        if error or call not in ['read','write']:
+        #if error or call not in ['read','write']:
+        if error or call not in self.filtered_calls:
             if not unfinished:
                 return ['0',]
             else:

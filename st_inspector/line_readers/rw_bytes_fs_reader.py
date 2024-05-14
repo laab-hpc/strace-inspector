@@ -18,7 +18,7 @@ class RWBytesFSReader(RWBytesReader):
         self.name = 'RWBytesFS'
         self.prefixes = prefixes
         self.collapse = collapse
-        self.filtered_calls = ['read','write']
+        #self.filtered_calls = ['read','write']
         self.other_attrs = ['bytes', 'fs']
             
 
@@ -77,7 +77,8 @@ class RWBytesFSReader(RWBytesReader):
         Returns:
             fs_path: concise file system path
         """
-        if not call in ['read','write']:
+        #if not call in ['read','write']:
+        if not call in self.filtered_calls:
             return ' '
         
         pattern = r'<(.*?)>' 
@@ -98,7 +99,8 @@ class RWBytesFSReader(RWBytesReader):
         Returns:
             List: [byte_string, fs_path]
         """        
-        if error or call not in ['read','write']:
+        #if error or call not in ['read','write']:
+        if error or call not in self.filtered_calls:
             if not unfinished:
                 return ['0', ' ']
             else:
