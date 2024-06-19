@@ -1,12 +1,34 @@
+# STrace Inspector
+
+# Copyright (C) 2024
+# Forschungszentrum Juelich GmbH, Juelich Supercomputing Centre
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contributors:
+# - Aravind Sankaran
+
+
 from setuptools import setup, find_packages
 
 with open("README.md", "r") as f:
     long_description = f.read()
 
 setup(
-    name='st_inspector',
-    version="0.1",
-    description="A Tool kit to analyze IO from strace logs. Depends on graphviz and lxml",
+    name='strace_inspector',
+    version="1.0.0",
+    description="STrace Inspector is a Python library for Process Analyse on the data from STrace logs.",
     long_description=long_description,
     long_description_content_type="text/markdown",
     url='',
@@ -17,11 +39,7 @@ setup(
         "Programming Language :: Python :: 3",
     ],
     python_requires=">3",
-    install_requires=[
-        'pm4py==2.7.9.1',
-        'pandas',
-        'graphviz',
-        'h5py',
-    ],
+    #Depends on graphviz and lxml
+    install_requires=open("requirements.txt").read().splitlines(),
 
 )
