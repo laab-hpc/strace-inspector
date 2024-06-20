@@ -28,4 +28,4 @@
 # Usage: ./mpi_log.sh <command> or mpiexec -np <n> ./mpi_log.sh <command>
 
 LOG_FILE="data/mpi_simple_log/mpi_simple_log_$$.st"
-strace -f -tt -T -r -o "$LOG_FILE" "$@"
+strace -f -tt -T -r -yy -o "$LOG_FILE" "$@"
