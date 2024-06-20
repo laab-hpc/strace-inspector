@@ -1,0 +1,31 @@
+#!/bin/bash
+
+# STrace Inspector
+
+# Copyright (C) 2024
+# Forschungszentrum Juelich GmbH, Juelich Supercomputing Centre
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <http://www.gnu.org/licenses/>.
+#
+# Contributors:
+# - Aravind Sankaran
+
+#Description:
+#
+# Run the given command with strace and log the output to a file.
+# The log file is named based on the process id of the script.
+# Usage: ./mpi_log.sh <command> or mpiexec -np <n> ./mpi_log.sh <command>
+
+LOG_FILE="data/mpi_simple_log/mpi_simple_log_$$.st"
+strace -f -tt -T -r -o "$LOG_FILE" "$@"
