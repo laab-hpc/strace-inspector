@@ -6,7 +6,7 @@
 
 ### What is `strace`?
 
-`strace` is a linux utility for [**tracing**](https://en.wikipedia.org/wiki/Tracing_(software)) the [**system calls**](https://en.wikipedia.org/wiki/System_call) of arbitrary commands. You can use `strace` by prefixing it to the command you want to trace. More details on the usage of `strace` can be found its official [documentation page](https://strace.io/).
+`strace` is a linux utility for [**tracing**](https://en.wikipedia.org/wiki/Tracing_(software)) the [**system calls**](https://en.wikipedia.org/wiki/System_call) of arbitrary commands. You can use `strace` by prefixing it to the command you want to trace. More details on the usage of `strace` can be found in its official [documentation page](https://strace.io/).
 
 **Example**:
 
@@ -25,9 +25,9 @@ The first five lines of the output are shown:
 ...
 ```
 
-### What do we analyse from the `strace` logs?
+### What is STrace Inspector?
 
-We analyze the `strace` logs of a command to understand the **utilization patterns** of the underlying compute resources due to the execution of that command. At the moment, we have functionalities to analyze the following utilization patterns:
+**STrace Inspector** analyzes the `strace` logs of a command to understand the **utilization patterns** of the underlying compute resources due to the execution of that command. At the moment, we have functionalities to analyze the following utilization patterns:
 
 1. **Input/Output (IO) Utilization**:  By IO, we refer to the movement of data between the memory (RAM) and the storage devices (not only limited to local hard-drives, but also to parallel file systems such as [GPFS](https://en.wikipedia.org/wiki/GPFS)). The IO activity of a command are captured in the variants of the `read` and `write` system calls. 
 
