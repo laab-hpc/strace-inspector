@@ -1,6 +1,6 @@
 # Example Inputs 
 
-Example strace logs can found in the following folders (paths are indicated from the root of the repository):
+Examples of strace logs can found in the following folders (paths are indicated from the root of the repository):
 
 1. ``example/inputs/data/simple_log/``: Contains an strace log (``simple_log.st``) of a python program that writes and reads a large numpy array to a file using memmap.
     ```bash

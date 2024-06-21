@@ -22,13 +22,23 @@
 from .parser import Parser
 class RWBytesFSParser(Parser):
     """
-    A class to parse the bytes and file_path (fs) information from a strace line with read*/write* system calls.
-    This class extends the Parser class, sets ``other_attrs = ['bytes', 'fs']`` and overrides the parse_call_attributes method. The parse_call_attributes method
-    is used by the ``process_line`` method in the Parser class, which then returns ``attrs + other_attrs``.  
+    A class to parse a line from the strace log with read*/write* system calls and extract the bytes and file_path (fs) information.
+    This class extends the ``Parser`` class, sets ``other_attrs = ['bytes', 'fs']``, and overrides the parse_call_attributes method. The parse_call_attributes method
+    is used by the ``process_line`` method in the ``Parser`` class.
+    
+    **Attributes and Methods**:
+    
+    Attributes:
+        filtered_calls (list): Overrides the filtered_calls attribute in the ``Parser`` class. It contains the following system calls:
+            ``['read', 'readv', 'preadv', 'preadv2', 'pread', 'pread64', 'write', 'writev', 'pwritev', 'pwritev2', 'pwrite', 'pwrite64']``
+        
+        other_attrs (list): Overrides the other_attrs attribute in the ``Parser`` class. It contains the following attributes:
+            ``['bytes', 'fs']``
     """
 
     def __init__(self):
         super().__init__()
+        
         read_calls = ['read', 'readv', 'preadv', 'preadv2', 'pread', 'pread64' ]
         write_calls = ['write', 'writev', 'pwritev', 'pwritev2', 'pwrite', 'pwrite64']
         self.filtered_calls = read_calls + write_calls
@@ -37,7 +47,7 @@ class RWBytesFSParser(Parser):
         
 
     def _get_bytes(self,call:str,unfinished:bool,resumed:bool):
-        """Parses the bytes information from a strace line with read/write calls
+        """Parses the bytes information from a strace line with read*/write* calls
 
         Args:
             call (str): 'read' or 'write'
@@ -64,7 +74,7 @@ class RWBytesFSParser(Parser):
         
     
     def _get_fs(self,call:str) -> str:
-        """Returns the fs path of read or write calls
+        """Returns the fs path of read* or write* calls
 
         Args:
             call (str): 'read' or 'write
@@ -83,7 +93,7 @@ class RWBytesFSParser(Parser):
 
 
     def parse_call_attrs(self,call:str,unfinished:bool,resumed:bool,error=False) -> list:
-        """Parses the bytes and fs from a strace line with read/write calls
+        """Parses the bytes and file_path (fs) information from a strace line with read*/write* calls
 
         Args:
             call (str): 'read*' or 'write*'

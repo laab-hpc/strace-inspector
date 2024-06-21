@@ -36,7 +36,7 @@ class Parser:
             - e.g., ``filtered_calls=['read','write']``
             
         attrs (list): The names of the attributes returned by the parser. It is set to ``[process_id,sys_call,time_stamp,duration_of_the_sys_call]``.
-            The list returned by the ``parse_line`` method will have these attributes in the same order, followed by additional attrs in ``other_attrs``.
+            The list returned by the ``parse_line`` method will have the values for these attributes in the same order, followed by the values of the additional attrs in ``other_attrs``.
             
         other_attrs (list): The names of additional attributes that will be returned by the parser. It is set to an empty list.
             In order to parse additional attributes, one can implement them by defining a new class that inherits this class
@@ -59,10 +59,10 @@ class Parser:
         self._reg = {}
         
     def process_line(self,line:str) -> list:
-        """Parses a line from strace log and returns a list of values for the attributes defined in the ``attrs`` and ``other_attrs``.                 
-        If the line has the keyword ``<unfinished``, then Nothing is returned, and the values for this call are stored in the register ``_reg``.
+        """Parses a line from strace log and returns a list of values for the attributes defined in the lists ``attrs`` and ``other_attrs``.                 
+        If the line has the keyword ``<unfinished``, then nothing is returned, and the values for this call are stored in the register ``_reg``.
         This happens when the system call was interrupted and not completed.
-        The attributes for this call will be returned when the call is encountered again with the keyword ``resumed>)``.
+        The attributes for an unfinished call will be returned when the call is encountered again with the keyword ``resumed>)``.
 
         Args:
             line (str):  a line from strace log
