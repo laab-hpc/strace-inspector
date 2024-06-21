@@ -24,17 +24,16 @@ class Parser:
     """A generic class to parse a line from the strace log. The logic to parse a line is implemented in the
     ``process_line`` method. 
     
-    **Attrbitues and Methods**:
+    **Attribitues and Methods**:
     
     Attributes:
         line (str): A line from the strace log that will be parsed.
 
             - e.g., ``line="15436 17:13:23.202347 (+     0.000023) read(5<pipe:[62792996]>, 0x154575cb964c, 4) = -1 EAGAIN (Resource temporarily unavailable) <0.000008>"``
             
-        filtered_calls (list): A list of syscalls that are considered for parsing.
-        
-            - e.g., ``filtered_calls=['read','write']``
-            
+        filtered_calls (list): A list of syscalls that are considered for parsing the information from signatures of those system calls. This is set to an empty list by default.
+            This list should be used in the derived classes. 
+                    
         attrs (list): The names of the attributes returned by the parser. It is set to ``[process_id,sys_call,time_stamp,duration_of_the_sys_call]``.
             The list returned by the ``parse_line`` method will have the values for these attributes in the same order, followed by the values of the additional attrs in ``other_attrs``.
             
@@ -42,8 +41,7 @@ class Parser:
             In order to parse additional attributes, one can implement them by defining a new class that inherits this class
             and define the ``parse_call_attrs`` method. 
             
-            - e.g., if ``other_attrs=['file_path','bytes']``, the list returned by the ``parse_line`` method should have the values 
-                for the following attributes ``[process_id,sys_call,time_stamp,duration_of_the_sys_call] + ['file_path','bytes'] ``.
+            - e.g., if ``other_attrs=['file_path','bytes']``, the list returned by the ``parse_line`` method should have the values for the following attributes ``[process_id,sys_call,time_stamp,duration_of_the_sys_call] + [file_path,bytes]``.
     
     """
     def __init__(self):

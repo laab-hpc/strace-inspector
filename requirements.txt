@@ -3,4 +3,4 @@ pandas
 graphviz
 h5py
 pm4py==2.7.9.1
-partial_ranker @ git+https://github.com/HPAC/PartialRanker
+#partial_ranker @ git+https://github.com/HPAC/PartialRanker
