@@ -29,7 +29,7 @@ The first five lines of the output are shown:
 
 **STrace Inspector** analyzes the `strace` logs of a command to understand the **utilization patterns** of the underlying compute resources due to the execution of that command. At the moment, we have functionalities to analyze the following utilization patterns:
 
-1. **Input/Output (IO) Utilization**:  By IO, we refer to the movement of data between the memory (RAM) and the storage devices (not only limited to local hard-drives, but also to parallel file systems such as [GPFS](https://en.wikipedia.org/wiki/GPFS)). The IO activity of a command are captured in the variants of the `read` and `write` system calls. 
+1. **Input/Output (IO) Utilization**:  By IO, we refer to the movement of data between the CPU memory (RAM) and the storage devices (not only limited to local hard-drives, but also to parallel file systems such as [GPFS](https://en.wikipedia.org/wiki/GPFS)). The IO activity of a command are captured in the variants of the `read` and `write` system calls. 
 
 <!-- ## Installation -->
 
