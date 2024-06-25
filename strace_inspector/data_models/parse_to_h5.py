@@ -29,24 +29,42 @@ import numpy as np
 from typing import Tuple
 
 class ParseToH5():
-    """Reads an strace log line by line using a Parser object and saves the data to a h5py file.
-    Also computes the run time and the total duration of system calls.
+    """For a given ``Parser`` object, this class parses multiple strace logs and save the data in single HDF5 file.
+    
+    Input:
+        parser (a derived class of ``strace_inspector.Parser``): 
+            The `Parser` object has the logic to parse specific information from a line of the strace log.
+            e.g., ``strace_inspector.RWBytesFSParser``.
+            
+        h5_filepath (str): 
+            The path to the HDF5 file where the parsed data is written.
+        
+    **Attributes and Methods**:
+    
+    
     """
     def __init__(self,parser:Parser,h5_filepath:str):    
         self.parser = parser
         self.h5_filepath = h5_filepath
         
     
-    def parse_log(self,log_path:str, bUpdate:bool=False) -> int:
-        """Reads an strace log line by line using a Parser object and saves the data to a h5py file.
+    def add_log(self,log_path:str, bUpdate:bool=False) -> int:
+        """Reads an strace log line by line using a Parser object and saves the data to the HDF5 file.
 
         Args:
-            log_path (str): path to an strace log file
+            log_path (str): path to an strace log file.
+            bUpdate (bool): If True, the parser will continue from the last line of the log file that was parsed previously. Default is False.
+            
+        Returns:
+            int: 0 if successful, -1 if failed.
         """
         
+        # Read the log file into a DataFrame.
+        # The summary dictionary contains the start time, end time, run time, system time, number of lines, and the parser used.
         df, summary = self._read_to_df(log_path,bUpdate)
         if not df.empty:
-            # returns 0 if successful, -1 if failed.
+            # The dataframe is empty if the first line of the log is not of the expected format, 
+            # or if bUpdate is True and there are no new lines to parse.
             log_name = self._get_logname(log_path)
             return self._df_to_h5(df,log_name, summary, bUpdate)
         else:

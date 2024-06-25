@@ -6,7 +6,7 @@
 
 ### What is `strace`?
 
-`strace` is a linux utility for [**tracing**](https://en.wikipedia.org/wiki/Tracing_(software)) the [**system calls**](https://en.wikipedia.org/wiki/System_call) of arbitrary commands. You can use `strace` by prefixing it to the command you want to trace. More details on the usage of `strace` can be found in its official [documentation page](https://strace.io/).
+`strace` is a linux utility that generates [**traces**](https://en.wikipedia.org/wiki/Tracing_(software)) of the [**system calls**](https://en.wikipedia.org/wiki/System_call) of arbitrary commands. You can use `strace` by prefixing it to the command you want to trace. More details on the usage of `strace` can be found in its official [documentation page](https://strace.io/).
 
 **Example**:
 

@@ -27,28 +27,45 @@ import pickle
 
 
 class PandasDataModel:
-    def __init__(self):
-        """Reads, applies filters and modifications on all datasets returned by data_controller
-
-        Args:
-            data_controller (DataController): A datacontroller pointed to a specific data file
-        """
+    """This class implements a Pandas Dataframe data model, which is intended to be used for data analysis. 
+    This class provides methods to read a storage data model (e.g., HDF5) into a Pandas Dataframe.
     
+    **Attributes and Methods**:
+    
+    Attributes:
+        data (pd.DataFrame): 
+            Pandas Dataframe that concatenates the datasets from multiple logs stored in a storage data model.
+            
+        attrs (dict[str, dict]):
+            A dictionary that stores the attributes of each log in the dataset.
+            
+                -e.g., ``{'log1': {'start_time': '2021-01-01 00:00:00', 'end_time': '2021-01-01 00:01:00', ...}, 'log2': {...}, ...}``
+            
+        parser: 
+            The class name of the parser used to read the dataset.
+    """
+    def __init__(self):
         self.data = None
         self.attrs = {}
         self.parser = None
             
     
     def read_dataset_to_df(self, data_reader:DataReader, queries:dict=None) -> None:
-        """
-        Loops over every log in dataset and does the following:
-            1) read the data
-            2) apply filters
-            3) point each data to a log by adding a column 'case'. This is needed for dfg operations.
-            4) change the dtype of duration column to float,
-            5) add column 'end', which is start time + duration
-            6) get the attrs related to the log
+        """Reads a storage data model (e.g., HDF5) into a Pandas Dataframe.
+        This method loops over every log in dataset and does the following:
+            1) read the dataset
+            2) point each data to a log by adding a column 'case'.
+            3) change the dtype of duration column to float,
+            4) add column 'end', which is start time + duration
+            5) get the attrs related to the log
         concatenate all the data into a single dataframe and store the attrs related to each log.
+        
+        Args:
+            data_reader (a derived class of ``strace_inspector.DataReader``): 
+                An instance of the storage data model.
+                
+            queries (dict): 
+                A dictionary containing the queries to filter the datasets in the storage data model.
         """
         
         if data_reader.open_dataset():
@@ -70,12 +87,12 @@ class PandasDataModel:
             data_reader.close_dataset()
             
     def save_state(self,filename:str):
-        """Save the state of the StandardDataFilter instance to a file using pickle"""
+        """Save the attributes of this class to a file using pickle. This allows to restore the data later without requiring a storage data model."""
         with open(filename, 'wb') as file:
             pickle.dump(self.__dict__, file)
             
     def restore_state(self, filename:str):
-        """Restore the state of the StandardDataFilter instance from a file"""
+        """Restore the attributes of this from a file."""
         with open(filename, 'rb') as file:
             state = pickle.load(file)
         self.__dict__.update(state)

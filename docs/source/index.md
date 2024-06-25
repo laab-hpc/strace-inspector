@@ -11,6 +11,7 @@
 :maxdepth: 2
 
 Parsers <parsers>
+Data Models <data_models>
 API Reference <api/strace_inspector>
 ```
 

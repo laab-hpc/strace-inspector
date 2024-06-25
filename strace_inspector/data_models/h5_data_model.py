@@ -27,6 +27,18 @@ import os
 
 
 class H5DataModel(DataReader):
+    """A class to access the information stored in a HDF5 data model.
+
+    Input:
+        h5_filepath (str): 
+            The path to the HDF5 file.
+            
+    **Attrinutes and Methods**:
+    
+    Attributes:
+        conn (h5py.File): 
+            The HDF5 file object. This object is set when the HDF5 file is opened by calling the method ``open_dataset()``.
+    """
     def __init__(self,h5_filepath:str):
         super().__init__()
         if not os.path.exists(h5_filepath):
@@ -35,6 +47,11 @@ class H5DataModel(DataReader):
         self.h5_filepath = h5_filepath      
     
     def open_dataset(self) -> None:
+        """Opens the HDF5 file. The file object is stored in the attribute ``conn``.
+
+        Returns:
+            None
+        """
         try:        
             self.conn = h5py.File(self.h5_filepath, 'r')
             logger.info(f'{self.h5_filepath} opened.')
@@ -45,6 +62,11 @@ class H5DataModel(DataReader):
             
     
     def get_logs(self) -> list:
+        """Retrieves the names of the logs in the HDF5 file. 
+
+        Returns:
+            list: If the HDF5 file was successfully opened by calling ``open_dataset()``, this method returns names of the logs in the HDF5 file. Otherwise, it returns an empty list.
+        """
         if self.conn:
             return list(self.conn)
         else:
@@ -53,6 +75,14 @@ class H5DataModel(DataReader):
     
     
     def get_attrs(self, log:str) -> dict:
+        """Retrieves the attributes of a given log in the HDF5 file.
+
+        Args:
+            log (str): The name of the log in the HDF5 file for which the attributes are to be retrieved.
+
+        Returns:
+            dict: If the HDF5 file was successfully opened by calling ``open_dataset()``, this method returns the attributes of the log. Otherwise, it returns an empty dictionary.
+        """
         attrs = {}
         if self.conn:
             attrs = dict(self.conn[log]['data'].attrs)
@@ -61,6 +91,15 @@ class H5DataModel(DataReader):
         return attrs
     
     def read_dataset(self, log:str, queries=None) -> pd.DataFrame:
+        """Reads the dataset from the HDF5 file corresponding to a given log into a Pandas DataFrame.
+
+        Args:
+            log (str): The name of the log in the HDF5 file for which the dataset is to be read.
+            queries (dict, optional): A dictionary of queries to filter the dataset before storing it into the DataFrame. Defaults to None.
+
+        Returns:
+            pd.DataFrame: If the HDF5 file was successfully opened by calling ``open_dataset()``, this method returns the log dataset as a Pandas DataFrame. Otherwise, it returns an empty DataFrame.
+        """
         if self.conn:
             logger.info(f'Reading dataset {log} from {self.h5_filepath}.')
             if queries:
@@ -101,6 +140,8 @@ class H5DataModel(DataReader):
             
             
     def close_dataset(self):
+        """Closes the HDF5 file.
+        """
         if self.conn:
             logger.info(f'Closing {self.h5_filepath}.')
             self.conn.close()

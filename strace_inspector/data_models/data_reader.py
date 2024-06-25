@@ -22,25 +22,47 @@
 from abc import ABC, abstractmethod
 
 class DataReader(ABC):
+    """An abstract class to implement a storage data model.
+    
+    **Methods**:
+
+    """
     def __init__(self):
         pass
     
     @abstractmethod
     def open_dataset(self):
+        """An abstract method to open the file holding the data model.
+        """
         pass
     
     @abstractmethod
     def get_logs(self):
+        """An abstract method to get the names of the logs that have been added to the data model.
+        """
         pass
     
     @abstractmethod
     def get_attrs(self,log:str):
+        """An abstract method to get the attributes of a log stored in the data model.
+
+        Args:
+            log (str): The name of the log for which the attributes are to be retrieved.
+        """
         pass
     
     @abstractmethod
     def read_dataset(self,log:str, queries=None):
+        """An abstract method to implement the parsing of an strace log into the data model.
+
+        Args:
+            log (str): The name of the log to be parsed.
+            queries (dict, optional): A dictionary of queries to be applied to decide which lines should be saved in the data model. Defaults to None.
+        """
         pass
     
     @abstractmethod
     def close_dataset(self):
+        """An abstract method to close the file holding the data model.
+        """
         pass
