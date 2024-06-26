@@ -1,11 +1,16 @@
 # Data Models
 
-`strace` generates one trace file per process, which means $N$ files will be generated for a command executed with $N$ processes. When $N$ is large, this imposes significant metadata overheads on the file system. Therefore, it is beneficial to organize the trace data across all the processes in a single file or binary. Moreover, the size of the trace files can rapidly increase, proportional to the runtime of the commands, making it essential to minimize the size of the trace data as much as possible. To this end, this sub-package implements functionalities to transform the raw strace logs into a hierarchy of data models for effective storage and retrieval.
+`strace` generates one trace file per process, which means *N* files will be generated for a command executed with *N* processes. When *N* is large, this imposes significant metadata overheads on the file system. Therefore, it is beneficial to organize the trace data across all the processes in a single file or binary. Moreover, the size of the trace files can rapidly increase, proportional to the runtime of the commands, making it essential to minimize the size of the trace data as much as possible. To this end, this sub-package implements functionalities ---using the **Parser** object--- to transform the raw strace logs into a hierarchy of data models, aiming for effective storage and retrieval.
 
 
 ## The Hierarchy of Data Transformations
 
-The multiple strace logs resulting from a command are first transformed to a **storage data model** (such as HDF5, SQL, etc.), and it is contained in a single file. In general, the storage data models are optimized for storage and are not expected to fit into the main memory. However, many third-party data analysis tools require the data to be in different formats. To accommodate this, the storage data model can be converted into other **data models** that are more suitable **for analysis**. 
+The trace data is transformed in two stages before analysis. 
+
+1. In the first stage, the multiple strace logs resulting from a command are first transformed to a **storage data model** (such as HDF5, SQL, etc.), and it is contained in a single file. In general, the storage data models are optimized for efficient storage and retrieval, and are not expected to fit into the main memory. 
+
+2. In the second stage, the storage data model is transformed into a format that is more suitable for data analysis. Here, depending on the type of analysis, the storage data model is selectively filtered and are either made to fit into the memory or adapted to a format that can efficiently utilize memory mapping techniques tailored for data analysis.
+ 
 
 
 ### Storage Data Models
@@ -131,6 +136,6 @@ dm_ = PandasDataModel()
 dm_.restore_state(STATE_FILE)
 ```
 
-### Summary
+## UML Diagram
 
 ![data_models_uml](imgs/data_models_uml.svg)

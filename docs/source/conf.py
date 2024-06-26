@@ -43,4 +43,4 @@ html_theme_options = {
     'sticky_navigation': False,
 }
 
-html_static_path = ['_static']
+html_static_path = ['_static', 'imgs']
