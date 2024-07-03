@@ -26,7 +26,7 @@ import pandas as pd
 import pickle
 
 
-class PandasDataModel:
+class EventLog:
     """This class implements a Pandas Dataframe data model, which is intended to be used for data analysis. 
     This class provides methods to read a storage data model (e.g., HDF5) into a Pandas Dataframe.
     
@@ -50,7 +50,7 @@ class PandasDataModel:
         self.parser = None
             
     
-    def read_dataset_to_df(self, data_reader:DataReader, queries:dict=None) -> None:
+    def read_dataset(self, data_reader:DataReader, queries:dict=None) -> None:
         """Reads a storage data model (e.g., HDF5) into a Pandas Dataframe.
         This method loops over every log in dataset and does the following:
             1) read the dataset
@@ -86,6 +86,24 @@ class PandasDataModel:
             
             data_reader.close_dataset()
             
+    
+    def apply_event_abstraction(self,fn_get_event_name, *args, **kwargs) -> None:
+        """Apply event abstraction to the data.
+        
+        Args:
+            fn_event_abstraction (function):
+                A function that takes the data and returns the abstracted data.
+                
+            kwargs:
+                Additional arguments to pass to the function.
+        """
+        if self.data is None:
+            logger.error("Data is not loaded. Please load the data before applying event abstraction.")
+            return
+        
+        self.data['event'] = self.data.apply(lambda x: fn_get_event_name(x, *args, **kwargs), axis=1)
+    
+    
     def save_state(self,filename:str):
         """Save the attributes of this class to a file using pickle. This allows to restore the data later without requiring a storage data model."""
         with open(filename, 'wb') as file:

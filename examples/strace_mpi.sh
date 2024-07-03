@@ -25,7 +25,15 @@
 #
 # Run the given command with strace and log the output to a file.
 # The log file is named based on the process id of the script.
-# Usage: ./mpi_log.sh <command> or mpiexec -np <n> ./mpi_log.sh <command>
+# Usage: ./strace_mpi.sh <command> or mpiexec -np <n> ./strace_mpi.sh <command>
 
-LOG_FILE="data/mpi_simple_log/mpi_simple_log_$$.st"
-strace -f -tt -T -r -yy -o "$LOG_FILE" "$@"
+if [ "$#" -lt 2 ]; then
+    echo "Usage: $0 <log_directory> <command> [command_arguments...]"
+    exit 1
+fi
+
+LOG_DIR=$1
+shift
+
+LOG_FILE="${LOG_DIR}/$$.st"
+strace -f -tt -T -r -y -o "$LOG_FILE" "$@"
