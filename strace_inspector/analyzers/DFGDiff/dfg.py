@@ -24,7 +24,7 @@ from .statistics import Statistics
 import pm4py
 
 class DFG:
-    def __init__(self,log, stats:Statistics=None):
+    def __init__(self,log):
         
         #The dfg data structure (Counters) 
         self.dfg = None
@@ -36,12 +36,7 @@ class DFG:
         
         self._prepare_dfg(log.copy())
         self.events = list(log['event'].unique())
-        
-        self.stats = None
-        if stats is not None:
-            stats.compute_statistics(log.copy())
-            self.stats = stats
-        
+            
 
     def _prepare_dfg(self,log):
         """

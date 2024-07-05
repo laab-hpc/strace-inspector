@@ -21,32 +21,36 @@
 
 from ...logging_config import logger
 from .dfg_styler import DFGStyler
+from .statistics import Statistics
+from typing import List
 
 class StandardStyler(DFGStyler):
-    def __init__(self, color_nodes_with):
+    def __init__(self, stats:List[Statistics], color_nodes_with:str):
         super().__init__()
         self.cnw = color_nodes_with
+        self.stats = stats
         
     def apply_styles(self,dfg):
-        if not dfg.stats:
-            logger.info("No statistics available for the DFG")
-            self.apply_default_styles(dfg)
-            return
         
-        df = dfg.stats.events_stats
-        if self.cnw in df.columns:
-            sum_ = df[self.cnw].sum()
-        else:
+        x = -1
+        for i, stat in enumerate(self.stats):
+            if self.cnw in stat.events_stats.columns:
+                sum_ = stat.events_stats[self.cnw].sum()
+                x = i
+                break
+        if x == -1:    
             logger.info("The event statistic {} is not available".format(self.cnw))
+
+        df = self.stats[x].events_stats
             
         for event in dfg.events:
-            self.node_label[event] = '{}\n{}'.format(event.strip(),dfg.stats.events_stat_str[event])
+            label = event.strip()
+            for stat in self.stats:
+                label += '\n{}'.format(stat.events_stat_str[event])
+            self.node_label[event] = label
             
-            if self.cnw in df.columns:
-                value =  float(df.loc[df['event'] == event, self.cnw ].values[0])/sum_
-                self.node_color[event] = self._get_node_color(value, 0.0,1.0)
-            else:
-                self.node_color[event] = "#ffffff"
+            value =  float(df.loc[df['event'] == event, self.cnw ].values[0])/sum_
+            self.node_color[event] = self._get_node_color(value, 0.0,1.0)
                     
         for edge, label in dfg.dfg.items():
             self.edge_color[edge] = "#000000"

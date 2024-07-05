@@ -81,7 +81,7 @@ class IOStatistics(Statistics):
     
     
     def _prepare_events_stat_str(self, log):
-        events = list(log['event'])
+        events = log['event'].unique()
         for event in events:
             rec = self.events_stats[self.events_stats['event']==event]
             task_bw = rec['task_bw'].values[0]*1e-6
