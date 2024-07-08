@@ -21,6 +21,7 @@
 
 from .statistics import Statistics
 import pandas as pd
+from partial_ranker import QuantileComparer, PartialRanker, MeasurementsVisualizer
 
 class RankStatistics(Statistics):
     def __init__(self):
@@ -107,7 +108,7 @@ class RankStatistics(Statistics):
             else:
                 self.events_stat_str[event] = 'Ranks: {}'.format(ranks)
         
-    def show_box_plot(self,measurements, event):
+    def show_box_plot(self,measurements, event, outliers=False):
         mv = MeasurementsVisualizer(measurements)
-        fig = mv.show_measurements_boxplots(scale=0.5, unit='event: {}\n(MB/s)'.format(event))
+        fig = mv.show_measurements_boxplots(scale=0.5, unit='event: {}\n(MB/s)'.format(event), outliers=outliers)
         return fig
