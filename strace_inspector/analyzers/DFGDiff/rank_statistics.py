@@ -24,11 +24,12 @@ import pandas as pd
 from partial_ranker import QuantileComparer, PartialRanker, MeasurementsVisualizer
 
 class RankStatistics(Statistics):
-    def __init__(self):
+    def __init__(self, get_rank_obj=None):
         super().__init__()
         
         self.call_measurements = {}
         self.call_ranks = {}
+        self.get_rank_obj = get_rank_obj
         
         self.event_measurements = {}
         self.event_ranks = {}
@@ -39,8 +40,12 @@ class RankStatistics(Statistics):
         calls = list(log['call'].unique())
         for call in calls:
             df = log[log['call'] == call].copy()
-            df['bw'] = (df['bytes'].astype(int) / df['duration']*1e-6)
-            data = df.groupby('case')['bw'].apply(list).to_dict()
+            df['bw'] = (df['bytes'].astype(int) / df['duration'])*1e-6
+            if self.get_rank_obj:
+                df['rank_obj'] = df['case'].apply(self.get_rank_obj)
+                data = df.groupby('rank_obj')['bw'].apply(list).to_dict()
+            else:
+                data = df.groupby('case')['bw'].apply(list).to_dict()
             
             # data wil less than three measurement points are ignored
             measurements = {}
@@ -71,8 +76,12 @@ class RankStatistics(Statistics):
         ret = []
         for event in events:
             df = log[log['event'] == event].copy()
-            df['bw'] = (df['bytes'].astype(int) / df['duration']*1e-6)
-            data = df.groupby('case')['bw'].apply(list).to_dict()
+            df['bw'] = (df['bytes'].astype(int) / df['duration'])*1e-6
+            if self.get_rank_obj:
+                df['rank_obj'] = df['case'].apply(self.get_rank_obj)
+                data = df.groupby('rank_obj')['bw'].apply(list).to_dict()
+            else:
+                data = df.groupby('case')['bw'].apply(list).to_dict()
             
             measurements = {}
             for k,v in data.items():

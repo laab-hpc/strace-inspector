@@ -28,9 +28,13 @@ class IOStatistics(Statistics):
 
     
     def _prepare_overall_stats(self,log):
+        if 'bw' not in log.columns:
+            log['bw'] = (log['bytes'].astype(int)/log['duration'])*1e-6 
+        bw = log['bw'].mean()
+        
         total_duration = log[log['event'] != 'External']['duration'].sum()
         total_bytes = log[log['event'] != 'External']['bytes'].astype(int).sum()
-        bw = float(total_bytes) / float(total_duration)
+        
         
         self.overall_stats['total_duration'] = total_duration
         self.overall_stats['total_bytes'] = total_bytes
@@ -43,13 +47,16 @@ class IOStatistics(Statistics):
         counts = dict(df['event'].value_counts())
         for event in df['event'].unique():
             df_x = df[df['event']==event]
+            e_bw = df_x['bw'].mean()
             e_time = df_x['duration'].sum()
-            e_bytes = df_x['bytes'].astype(int).sum()
+            e_bytes = df_x['bytes'].astype(int).sum()*1e-6
 
-            if e_time == 0:
-                e_bw = -1.0
-            else:
-                e_bw = float(e_bytes/e_time)
+            # if e_time == 0:
+            #     e_bw = -1.0
+            # else:
+            #     e_bw = float(e_bytes/e_time)
+            
+            
 
             total_duration = self.overall_stats['total_duration']
             if total_duration != 0:
@@ -57,8 +64,8 @@ class IOStatistics(Statistics):
             else:
                 p = 0.0
             mp = self._get_max_parallel(df_x)
-            ret.append([event,counts[event],mp,p, e_bw, mp*e_bw])
-        self.events_stats = pd.DataFrame(ret,columns=['event','count','max_parallel','rel_load', 'task_bw', 'max_bw'])
+            ret.append([event,counts[event],mp,p, e_bw, mp*e_bw, e_bytes])
+        self.events_stats = pd.DataFrame(ret,columns=['event','count','max_parallel','rel_load', 'task_bw', 'max_bw', 'e_bytes'])
     
     
     def _get_max_parallel(self,df):
@@ -84,7 +91,7 @@ class IOStatistics(Statistics):
         events = log['event'].unique()
         for event in events:
             rec = self.events_stats[self.events_stats['event']==event]
-            task_bw = rec['task_bw'].values[0]*1e-6
+            task_bw = rec['task_bw'].values[0]
             mp = rec['max_parallel'].values[0]
             io_p = rec['rel_load'].values[0]
             self.events_stat_str[event] = "BW: {}x{:.2f} MB/s\nLoad:{:.2f}".format(mp,task_bw,io_p)
