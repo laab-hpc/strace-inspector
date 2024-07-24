@@ -13,11 +13,16 @@ module load Stages/2024
 module load GCC ParaStationMPI
 module load strace
 
-mkdir -p traces
-rm traces/*
 
-TRACE_DIR=traces/
-IOR_FILE=/p/scratch/ccstao/sankaran2/proTools24_exp/testFile
+TRACE_DIR=traces
+IOR_DIR=/p/scratch/ccstao/sankaran2/proTools24_exp/ssf
+
+mkdir -p $TRACE_DIR
+mkdir -p $IOR_DIR
+
+rm $TRACE_DIR/*
+
+IOR_FILE=$IOR_DIR/testFile
 
 srun -n 96 --cpus-per-task=1 \
     bash strace.sh $TRACE_DIR 'ssf' ../ior -t 1m -b 16m -s 3 -w -r -C -e -o $IOR_FILE

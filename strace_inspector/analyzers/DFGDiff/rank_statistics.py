@@ -24,7 +24,7 @@ import pandas as pd
 from partial_ranker import QuantileComparer, PartialRanker, MeasurementsVisualizer
 
 class RankStatistics(Statistics):
-    def __init__(self, get_rank_obj=None):
+    def __init__(self, get_rank_obj=None, qmax=75, qmin=25, remove_outliers=False):
         super().__init__()
         
         self.call_measurements = {}
@@ -33,6 +33,9 @@ class RankStatistics(Statistics):
         
         self.event_measurements = {}
         self.event_ranks = {}
+        self.qmax = qmax
+        self.qmin = qmin
+        self.remove_outliers = remove_outliers
 
     
     def _prepare_overall_stats(self,log):
@@ -57,7 +60,7 @@ class RankStatistics(Statistics):
             
             if measurements:
                 cm = QuantileComparer(measurements)
-                cm.compute_quantiles(q_max=75, q_min=25)
+                cm.compute_quantiles(q_max=self.qmax, q_min=self.qmin, outliers=self.remove_outliers)
                 cm.compare()
                 
                 pr = PartialRanker(cm)
@@ -96,7 +99,7 @@ class RankStatistics(Statistics):
                 continue
             
             cm = QuantileComparer(measurements)
-            cm.compute_quantiles(q_max=75, q_min=25)
+            cm.compute_quantiles(q_max=self.qmax, q_min=self.qmin, outliers=self.remove_outliers)
             cm.compare()
             
             pr = PartialRanker(cm)

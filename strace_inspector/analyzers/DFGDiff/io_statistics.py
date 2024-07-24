@@ -50,7 +50,7 @@ class IOStatistics(Statistics):
             e_bw = df_x['bw'].mean()
             e_time = df_x['duration'].sum()
             e_bytes = df_x['bytes'].astype(int).sum()*1e-6
-
+            
             # if e_time == 0:
             #     e_bw = -1.0
             # else:
@@ -64,9 +64,31 @@ class IOStatistics(Statistics):
             else:
                 p = 0.0
             mp = self._get_max_parallel(df_x)
-            ret.append([event,counts[event],mp,p, e_bw, mp*e_bw, e_bytes])
-        self.events_stats = pd.DataFrame(ret,columns=['event','count','max_parallel','rel_load', 'task_bw', 'max_bw', 'e_bytes'])
+            e_span = self._get_event_span(df_x)
+            bw = e_bytes/e_span
+            ret.append([event,counts[event],mp,p, e_bw, mp*e_bw, e_bytes, e_span, bw])
+        self.events_stats = pd.DataFrame(ret,columns=['event','count','max_parallel','rel_load', 'task_bw', 'max_bw', 'e_bytes','e_span', 'mbw'])
     
+    
+    def _get_event_span(self,df):
+        prev = df.iloc[0]['end']
+        dur = df.iloc[0]['duration']
+        ## fix: iterate from the second record
+        for row in df.itertuples():
+            if row.Index == 0:
+                continue
+            
+            if row.start > prev:
+                prev = row.end
+                dur += row.duration
+                #print(dur)
+            elif row.end > prev:
+                prev = row.end
+                dur += (pd.Timestamp(row.end) - pd.Timestamp(prev)).total_seconds()
+                
+        return dur
+                
+            
     
     def _get_max_parallel(self,df):
         px = []
@@ -88,10 +110,30 @@ class IOStatistics(Statistics):
     
     
     def _prepare_events_stat_str(self, log):
+        other_calls = ['openat', 'lseek', 'close']
         events = log['event'].unique()
         for event in events:
             rec = self.events_stats[self.events_stats['event']==event]
-            task_bw = rec['task_bw'].values[0]
-            mp = rec['max_parallel'].values[0]
+            if event.split('\n')[0] not in other_calls:
+                task_bw = rec['task_bw'].values[0]
+                mp = rec['max_parallel'].values[0]
+                e_bytes = rec['e_bytes'].values[0]
+                if e_bytes > 999:
+                    e_bytes_str = "{:.2f} GB".format(e_bytes*1e-3)
+                elif e_bytes < 1:
+                    e_bytes_str = "{:.2f} KB".format(e_bytes*1e3)
+                else:
+                    e_bytes_str = "{:.2f} MB".format(e_bytes)
+            
             io_p = rec['rel_load'].values[0]
-            self.events_stat_str[event] = "BW: {}x{:.2f} MB/s\nLoad:{:.2f}".format(mp,task_bw,io_p)
+                
+
+            
+            #self.events_stat_str[event] = "BW: {}x{:.2f} MB/s\nLoad:{:.2f}".format(mp,task_bw,io_p)
+            if event.split('\n')[0] not in other_calls:
+                self.events_stat_str[event] = "DR: {}x{:.2f} MB/s\nLoad:{:.2f} ({})".format(mp,task_bw,io_p, e_bytes_str)
+            else:
+                self.events_stat_str[event] = "Load:{:.2f}".format(io_p)
+            #self.events_stat_str[event] = "Sys Load:{:.2f} ({})".format(mp,task_bw,io_p, e_bytes_str)
+            #self.events_stat_str[event] = "BW (b): {:.2f} MB/s\nBW (a): {}x{:.2f} MB/s\nLoad:{:.2f}".format(mbw,mp,task_bw,io_p)
+            
