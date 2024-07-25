@@ -131,7 +131,7 @@ class IOStatistics(Statistics):
             
             #self.events_stat_str[event] = "BW: {}x{:.2f} MB/s\nLoad:{:.2f}".format(mp,task_bw,io_p)
             if event.split('\n')[0] not in other_calls:
-                self.events_stat_str[event] = "DR: {}x{:.2f} MB/s\nLoad:{:.2f} ({})".format(mp,task_bw,io_p, e_bytes_str)
+                self.events_stat_str[event] = "Load:{:.2f} ({})\nDR: {}x{:.2f} MB/s".format(io_p, e_bytes_str,mp,task_bw)
             else:
                 self.events_stat_str[event] = "Load:{:.2f}".format(io_p)
             #self.events_stat_str[event] = "Sys Load:{:.2f} ({})".format(mp,task_bw,io_p, e_bytes_str)
