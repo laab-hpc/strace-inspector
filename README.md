@@ -33,16 +33,7 @@ The first five lines of the output are shown:
 
 <!-- ## Installation -->
 
-## Input
 
-To use this library, you'll need a folder containing the strace logs of a command. Some example inputs are shown [here](todo).
-
-## Analyses
-
-This library implements functionalities to parse the information in the strace logs and transform them into structured data models. These models can then be used for various analyses to understand the program's behavior in detail. Here are the pointers for more information:
-
-1. **Example Analyses**: Some example analyses are shown [here](todo).
-2. **Implementation details**: For more information on the working of this library, refer [here](todo). 
 
 
 <!-- ## Modules
