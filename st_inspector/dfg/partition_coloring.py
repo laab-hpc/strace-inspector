@@ -20,11 +20,11 @@
 # - Aravind Sankaran
 
 from .dfg_styler import DFGStyler
-from .statistics import Statistics
+from ..statistics import Statistics
 
 from typing import List
 
-class DifferenceStyler(DFGStyler):
+class PartitionColoring(DFGStyler):
     def __init__(self, stats:List[Statistics], partition):
         super().__init__()
         self.stats = stats

@@ -19,12 +19,12 @@
 # Contributors:
 # - Aravind Sankaran
 
-from ...logging_config import logger
+from ..logging_config import logger
 from .dfg_styler import DFGStyler
-from .statistics import Statistics
+from ..statistics import Statistics
 from typing import List
 
-class StandardStyler(DFGStyler):
+class StatisticsColoring(DFGStyler):
     def __init__(self, stats:List[Statistics], color_nodes_with:str):
         super().__init__()
         self.cnw = color_nodes_with
