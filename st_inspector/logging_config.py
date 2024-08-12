@@ -20,4 +20,4 @@
 # - Aravind Sankaran
 
 import logging
-logger = logging.getLogger('strace_inspector')
+logger = logging.getLogger('st_inspector')

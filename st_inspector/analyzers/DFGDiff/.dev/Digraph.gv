@@ -1,0 +1,103 @@
+strict digraph {
+	node [shape=box]
+	rankdir=LR
+	<&#9679;> [fontsize=30 shape=circle]
+	"read
+/usr/lib" [label="read
+/usr/lib
+BW: 3x9.68 MB/s
+Load:0.27
+Ranks: 1" fillcolor="#FFFFFF" fontsize=12 style=filled]
+	"read
+/proc/filesystems" [label="read
+/proc/filesystems
+BW: 2x3.81 MB/s
+Load:0.13
+" fillcolor="#FFFFFF" fontsize=12 style=filled]
+	"read
+/etc/locale.alias" [label="read
+/etc/locale.alias
+BW: 2x26.47 MB/s
+Load:0.12
+" fillcolor="#FFFFFF" fontsize=12 style=filled]
+	"read
+/etc/nsswitch.conf" [label="read
+/etc/nsswitch.conf
+BW: 1x5.49 MB/s
+Load:0.05
+" fillcolor="#EF9A9AFF" fontsize=12 style=filled]
+	"read
+/etc/passwd" [label="read
+/etc/passwd
+BW: 2x24.93 MB/s
+Load:0.03
+" fillcolor="#EF9A9AFF" fontsize=12 style=filled]
+	"read
+/etc/group" [label="read
+/etc/group
+BW: 2x15.95 MB/s
+Load:0.03
+" fillcolor="#EF9A9AFF" fontsize=12 style=filled]
+	"write
+/dev/pts" [label="write
+/dev/pts
+BW: 3x0.72 MB/s
+Load:0.31
+Ranks: 1" fillcolor="#FFFFFF" fontsize=12 style=filled]
+	"read
+/usr/share" [label="read
+/usr/share
+BW: 2x36.14 MB/s
+Load:0.05
+" fillcolor="#EF9A9AFF" fontsize=12 style=filled]
+	<&#9632;> [fontsize=30 shape=doublecircle]
+	<&#9679;> -> "read
+/usr/lib" [label=6]
+	"read
+/usr/lib" -> "read
+/usr/lib" [label=12 color="#000000" penwidth=1.0]
+	"read
+/usr/lib" -> "read
+/proc/filesystems" [label=6 color="#000000" penwidth=1.0]
+	"read
+/proc/filesystems" -> "read
+/proc/filesystems" [label=6 color="#000000" penwidth=1.0]
+	"read
+/proc/filesystems" -> "read
+/etc/locale.alias" [label=6 color="#000000" penwidth=1.0]
+	"read
+/etc/locale.alias" -> "read
+/etc/locale.alias" [label=6 color="#000000" penwidth=1.0]
+	"read
+/etc/locale.alias" -> "read
+/etc/nsswitch.conf" [label=3 color="#E53935FF" penwidth=1.0]
+	"read
+/etc/nsswitch.conf" -> "read
+/etc/nsswitch.conf" [label=3 color="#E53935FF" penwidth=1.0]
+	"read
+/etc/nsswitch.conf" -> "read
+/etc/passwd" [label=3 color="#E53935FF" penwidth=1.0]
+	"read
+/etc/passwd" -> "read
+/etc/group" [label=3 color="#E53935FF" penwidth=1.0]
+	"read
+/etc/group" -> "write
+/dev/pts" [label=3 color="#E53935FF" penwidth=1.0]
+	"write
+/dev/pts" -> "read
+/usr/share" [label=3 color="#E53935FF" penwidth=1.0]
+	"read
+/usr/share" -> "read
+/usr/share" [label=3 color="#E53935FF" penwidth=1.0]
+	"read
+/usr/share" -> "write
+/dev/pts" [label=3 color="#E53935FF" penwidth=1.0]
+	"write
+/dev/pts" -> "write
+/dev/pts" [label=15 color="#000000" penwidth=1.0]
+	"read
+/etc/locale.alias" -> "write
+/dev/pts" [label=3 color="#2E7D32FF" penwidth=1.0]
+	"write
+/dev/pts" -> <&#9632;> [label=6]
+}

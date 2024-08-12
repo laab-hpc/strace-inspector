@@ -26,7 +26,7 @@ with open("README.md", "r") as f:
     long_description = f.read()
 
 setup(
-    name='strace_inspector',
+    name='st_inspector',
     version="1.0.0",
     description="STrace Inspector is a Python library for Process Analyse on the data from STrace logs.",
     long_description=long_description,
