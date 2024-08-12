@@ -20,14 +20,14 @@
 # - Aravind Sankaran
 
 from ..logging_config import logger
-from .data_reader import DataReader
+from .eventLogReader import EventLogReader
 import h5py
 import pandas as pd
 import os
 
 
-class H5DataModel(DataReader):
-    """A class to access the information stored in a HDF5 data model.
+class EventLogH5(EventLogReader):
+    """The class implements the HDF5 storage data model by providing methods to access the information stored in a HDF5 file.
 
     Input:
         h5_filepath (str): 

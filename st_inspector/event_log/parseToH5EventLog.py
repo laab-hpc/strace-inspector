@@ -1,4 +1,4 @@
-# STrace Inspector
+# This code is a part of STrace Inspector.
 
 # Copyright (C) 2024
 # Forschungszentrum Juelich GmbH, Juelich Supercomputing Centre
@@ -20,7 +20,7 @@
 # - Aravind Sankaran
 
 from ..logging_config import logger
-from ..parsers import Parser
+from parsers import Parser
 import pandas as pd
 import os
 from datetime import datetime
@@ -28,7 +28,7 @@ import h5py
 import numpy as np
 from typing import Tuple
 
-class ParseToH5():
+class ParseToH5EventLog():
     """For a given ``Parser`` object, this class parses multiple strace logs and save the data in single HDF5 file.
     
     Input:

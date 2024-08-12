@@ -20,13 +20,13 @@
 # - Aravind Sankaran
 
 from ..logging_config import logger
-from .data_reader import DataReader
+from .eventLogReader import EventLogReader
 from datetime import timedelta
 import pandas as pd
 import pickle
 
 
-class EventLog:
+class EventLogDF:
     """This class implements a Pandas Dataframe data model, which is intended to be used for data analysis. 
     This class provides methods to read a storage data model (e.g., HDF5) into a Pandas Dataframe.
     
@@ -50,7 +50,7 @@ class EventLog:
         self.parser = None
             
     
-    def read_dataset(self, data_reader:DataReader, queries:dict=None) -> None:
+    def read_dataset(self, data_reader:EventLogReader, queries:dict=None) -> None:
         """Reads a storage data model (e.g., HDF5) into a Pandas Dataframe.
         This method loops over every log in dataset and does the following:
             1) read the dataset
