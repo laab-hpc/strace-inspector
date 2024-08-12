@@ -48,7 +48,7 @@ class ParseToH5EventLog():
         self.h5_filepath = h5_filepath
         
     
-    def add_log(self,log_path:str, bUpdate:bool=False) -> int:
+    def add_log(self,log_path:str, cid=None, bUpdate:bool=False) -> int:
         """Reads an strace log line by line using a Parser object and saves the data to the HDF5 file.
 
         Args:
@@ -66,6 +66,8 @@ class ParseToH5EventLog():
             # The dataframe is empty if the first line of the log is not of the expected format, 
             # or if bUpdate is True and there are no new lines to parse.
             log_name = self._get_logname(log_path)
+            if cid:
+                log_name = f"{cid}_{log_name}"
             return self._df_to_h5(df,log_name, summary, bUpdate)
         else:
             logger.info(f"No data was added to the h5 file: '{self.h5_filepath}'")

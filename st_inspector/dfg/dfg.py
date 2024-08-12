@@ -20,7 +20,6 @@
 # - Aravind Sankaran
 
 from ..logging_config import logger
-from ..statistics import Statistics
 import pm4py
 
 class DFG:

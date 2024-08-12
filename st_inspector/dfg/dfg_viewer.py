@@ -19,7 +19,7 @@
 # Contributors:
 # - Aravind Sankaran
 
-from ...logging_config import logger
+from ..logging_config import logger
 from .dfg_styler import DFGStyler
 from graphviz import Digraph
 
