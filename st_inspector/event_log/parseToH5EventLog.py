@@ -20,7 +20,7 @@
 # - Aravind Sankaran
 
 from ..logging_config import logger
-from parsers import Parser
+from .parsers import Parser
 import pandas as pd
 import os
 from datetime import datetime
