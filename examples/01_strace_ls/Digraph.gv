@@ -5,18 +5,18 @@ strict digraph {
 	"read
 x86_64-linux-gnu/libselinux.so.1" [label="read
 x86_64-linux-gnu/libselinux.so.1
-Load:0.36 (4.99 KB)
-DR: 1x15.94 MB/s" fillcolor="#FFFFFF" fontsize=12 style=filled]
+Load:0.35 (4.99 KB)
+DR: 1x14.93 MB/s" fillcolor="#FFFFFF" fontsize=12 style=filled]
 	"read
 x86_64-linux-gnu/libc.so.6" [label="read
 x86_64-linux-gnu/libc.so.6
-Load:0.34 (4.99 KB)
-DR: 1x18.58 MB/s" fillcolor="#FFFFFF" fontsize=12 style=filled]
+Load:0.35 (4.99 KB)
+DR: 2x14.88 MB/s" fillcolor="#FFFFFF" fontsize=12 style=filled]
 	"read
 x86_64-linux-gnu/libpcre2-8.so.0.10.4" [label="read
 x86_64-linux-gnu/libpcre2-8.so.0.10.4
-Load:0.30 (4.99 KB)
-DR: 1x21.47 MB/s" fillcolor="#FFFFFF" fontsize=12 style=filled]
+Load:0.29 (4.99 KB)
+DR: 3x18.72 MB/s" fillcolor="#FFFFFF" fontsize=12 style=filled]
 	<&#9632;> [fontsize=30 shape=doublecircle]
 	<&#9679;> -> "read
 x86_64-linux-gnu/libselinux.so.1" [label=6]
