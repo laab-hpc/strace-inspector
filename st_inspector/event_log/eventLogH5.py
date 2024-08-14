@@ -20,13 +20,15 @@
 # - Aravind Sankaran
 
 from ..logging_config import logger
-from .eventLogReader import EventLogReader
+#from .eventLogReader import EventLogReader
 import h5py
+from datetime import timedelta
 import pandas as pd
 import os
+import pickle
 
 
-class EventLogH5(EventLogReader):
+class EventLogH5:
     """The class implements the HDF5 storage data model by providing methods to access the information stored in a HDF5 file.
 
     Input:
@@ -39,12 +41,24 @@ class EventLogH5(EventLogReader):
         conn (h5py.File): 
             The HDF5 file object. This object is set when the HDF5 file is opened by calling the method ``open_dataset()``.
     """
-    def __init__(self,h5_filepath:str):
-        super().__init__()
-        if not os.path.exists(h5_filepath):
-            logger.error(f'{h5_filepath} not found.') 
+    def __init__(self,data_path:str):
+        #super().__init__()
+
+            
+        if not os.path.exists(data_path):
+            logger.error(f'{data_path} not found.') 
+            
         self.conn = None  
-        self.h5_filepath = h5_filepath      
+        self.df = pd.DataFrame()
+        self.logs = None
+        self.attrs = {}
+        self.parser = None  
+        
+        if data_path.endswith('.h5'):
+            self.h5_filepath = data_path
+        else:
+            self.restore_state(data_path)
+    
     
     def open_dataset(self) -> None:
         """Opens the HDF5 file. The file object is stored in the attribute ``conn``.
@@ -90,53 +104,65 @@ class EventLogH5(EventLogReader):
             logger.error(f'{self.h5_filepath} not opened. Please, open the dataset first.')
         return attrs
     
-    def read_dataset(self, log:str, queries=None) -> pd.DataFrame:
-        """Reads the dataset from the HDF5 file corresponding to a given log into a Pandas DataFrame.
-
-        Args:
-            log (str): The name of the log in the HDF5 file for which the dataset is to be read.
-            queries (dict, optional): A dictionary of queries to filter the dataset before storing it into the DataFrame. Defaults to None.
-
-        Returns:
-            pd.DataFrame: If the HDF5 file was successfully opened by calling ``open_dataset()``, this method returns the log dataset as a Pandas DataFrame. Otherwise, it returns an empty DataFrame.
-        """
-        if self.conn:
-            logger.info(f'Reading dataset {log} from {self.h5_filepath}.')
-            if queries:
-                logger.info(f'Filtering dataset with queries: {queries}')
-                return self._filter_dataset(log,queries)
-            else:
-                data = self.conn[log]['data'][...].astype(str)
-                cols = self.conn[log]['columns'][...].astype(str)
-                return pd.DataFrame(data, columns=cols)
-        logger.error(f'{self.h5_filepath} not opened.')
-        return pd.DataFrame()
-    
-    
-    def _filter_dataset(self, log:str, queries:dict) -> pd.DataFrame:
-        data = self.conn[log]['data'][...].astype(str)
-        cols = self.conn[log]['columns'][...].astype(str)
-        df = pd.DataFrame(data, columns=cols)
-        
-        ## TODO: remove type and infer type from keyword 'contains'
-        for query in queries:
-            if query['type'] == 's':
-                col,substr = query['str'].split(' contains ')
-                df = df[df[col].str.contains(substr)]
-            elif query['type'] == 'l':
-                col,sign,limit = query['str'].split()
-                if sign == '>':
-                    df = df[df[col].astype(float)>float(limit)]
-                elif sign == '>=':
-                    df = df[df[col].astype(float)>=float(limit)]
-                elif sign == '<':
-                    df = df[df[col].astype(float)<float(limit)]
-                elif sign == '<=':
-                    df = df[df[col].astype(float)<=float(limit)]
-                elif sign == '==':
-                    df = df[df[col].astype(float)==float(limit)]
+    def apply_filter(self, substr):
+            if self.open_dataset():
+                self.logs = self.get_logs()
+                dfs_list = []
+                for log in self.logs:
+                    logger.info(f'Reading dataset {log} from {self.h5_filepath}.')
+                    #df = data_reader.read_dataset(log, queries)
+                    data = self.conn[log]['data'][...].astype(str)
+                    cols = self.conn[log]['columns'][...].astype(str)
+                    df = pd.DataFrame(data, columns=cols)
+                    if substr:
+                        df = df[df['fs'].str.contains(substr)]
+                    df['case'] = log
+                    df['duration'] = df['duration'].astype('float')
+                    df['start'] = pd.to_datetime(df['start'],format='%H:%M:%S.%f')
+                    df['end'] = df['start'] + df['duration'].apply(lambda x: timedelta(seconds=x))
+                    dfs_list.append(df)
+                    self.attrs[log] = self.get_attrs(log)
+                    if not self.parser:
+                        self.parser = self.attrs[log]['parser']
                 
-        return df    
+                self.df = pd.concat(dfs_list,ignore_index=True)    
+                
+                self.close_dataset()
+                
+    def apply_mapping_fn(self,f, *args, **kwargs) -> None:
+        """Apply event abstraction to the data.
+        
+        Args:
+            f (function):
+                A function that takes the data and returns the abstracted data.
+                
+            kwargs:
+                Additional arguments to pass to the function.
+        """
+        if self.df.empty:
+            logger.error("Data is not loaded. Please load the data before applying event abstraction.")
+            return
+        
+        self.df['event'] = self.df.apply(lambda x: f(x, *args, **kwargs), axis=1)
+    
+    
+    def save_state(self,filename:str):
+        """Save the attributes of this class to a file using pickle. This allows to restore the data later without requiring a storage data model."""
+        state = {
+            'h5_filepath': self.h5_filepath,
+            'df': self.df,
+            'logs': self.logs,
+            'attrs': self.attrs,
+            'parser': self.parser
+        }
+        with open(filename, 'wb') as file:
+            pickle.dump(state, file)
+            
+    def restore_state(self, filename:str):
+        """Restore the attributes of this from a file."""
+        with open(filename, 'rb') as file:
+            state = pickle.load(file)
+        self.__dict__.update(state)
             
             
     def close_dataset(self):
