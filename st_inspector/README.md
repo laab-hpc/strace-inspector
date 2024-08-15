@@ -1,8 +1,4 @@
 # Implementation Details
 
-## Sub Modules
-
-1. **Parsers**: Implements the logic to parse a single line from the strace logs and return a list of attributes of interest. More details can be found here. 
-
-2. **Data Models**: Implements the storage strategy for strace logs.
+Implementation of the logic to translate strace logs into event-log, computation of the statistics and the construction of DFG according to the methods described in the [paper](https://arxiv.org/abs/2408.07378).
 

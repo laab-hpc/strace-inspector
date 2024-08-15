@@ -81,7 +81,7 @@ For details about the usage, follow the jupyter notebooks under the directory `e
 
 ## Software Citation
 
-If you are using the implementation of our methodology through this library, please cite the [software](https://zenodo.org/records/13285283)
+If you are using the implementation of our methodology through this library, please cite the [software](https://zenodo.org/records/13285283).
 
 *bibtex*:
 ```
