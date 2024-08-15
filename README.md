@@ -81,21 +81,8 @@ For details about the usage, follow the jupyter notebooks under the directory `e
 
 ## Software Citation
 
-If you are using the implementation of our methodology through this library, please cite the [software](https://zenodo.org/records/13285283).
+If you are using the implementation of our methodology through this library, please cite the [software](https://doi.org/10.5281/zenodo.13325645).
 
-*bibtex*:
-```
-@software{sankaran_2024_13285283,
-  author       = {Sankaran, Aravind},
-  title        = {STrace Inspector (beta)},
-  month        = aug,
-  year         = 2024,
-  publisher    = {Zenodo},
-  version      = {0.0.0},
-  doi          = {10.5281/zenodo.13285283},
-  url          = {https://doi.org/10.5281/zenodo.13285283}
-}
-```
 
 <!-- ## Installation -->
 
