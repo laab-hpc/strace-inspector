@@ -5,7 +5,7 @@
 
 import sys
 import os
-sys.path.insert(0, os.path.abspath('../../strace_inspector'))
+sys.path.insert(0, os.path.abspath('../../st_inspector'))
 
 # -- Project information -----------------------------------------------------
 # https://www.sphinx-doc.org/en/master/usage/configuration.html#project-information

@@ -12,7 +12,7 @@
 
 Parsers <parsers>
 Data Models <data_models>
-API Reference <api/strace_inspector>
+API Reference <api/st_inspector>
 ```
 
 

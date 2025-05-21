@@ -1,2 +1,2 @@
-```{include} ../../strace_inspector/parsers/README.md
+```{include} ../../st_inspector/parsers/README.md
 ```

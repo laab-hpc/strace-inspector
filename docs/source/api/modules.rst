@@ -1,7 +1,7 @@
-strace_inspector
-================
+st_inspector
+============
 
 .. toctree::
    :maxdepth: 4
 
-   strace_inspector
+   st_inspector
