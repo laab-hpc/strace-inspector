@@ -1,0 +1,245 @@
+from pathlib import Path
+import re
+from dataclasses import dataclass
+import pandas as pd
+import os
+import multiprocessing as mp
+import psutil
+from logging_config import logger
+from datetime import datetime
+import time
+
+@dataclass
+class _ChunkResults:
+    """Holds parsed syscall results from a chunk."""
+    data: list
+    unfinished_calls: dict
+    resumed_calls: dict
+
+def _get_chunks(lines, np):
+    """Split list of lines into np balanced chunks."""
+    if np < 1:
+        raise ValueError("Number of processes must be greater than 0.")
+    
+    total_lines = len(lines)
+    chunks = []
+
+    if total_lines <= np:
+        # Fewer lines than processes: assign one line per chunk
+        chunk_size = 1
+        for i in range(np):
+            chunks.append(lines[i:i + chunk_size])
+    else:
+        # Distribute lines as evenly as possible
+        chunk_size = total_lines // np     
+        remainder = total_lines % np
+        start = 0
+        for i in range(np):
+            # Add 1 extra line to the first `remainder` chunks
+            end = start + chunk_size + (1 if i < remainder else 0)
+            chunks.append(lines[start:end])
+            start = end
+            
+    return chunks
+
+        
+def _get_call_name(line):
+    """Extract syscall name from a strace line (normal or resumed)."""
+    
+    # Match syscall name in standard format like: read( or write(
+    call_match = re.search(r'\b(?P<call>\w+)\(', line)
+    if not call_match:
+        # Match resumed format: <... call_name resumed>
+        call_match = re.search(r'(?:<\.\.\.\s+(?P<call>\w+)\s+resumed>)', line)
+    if call_match:
+        return call_match["call"]
+    return None   
+    
+def _get_core_id():
+    try:
+        cpu = psutil.Process().cpu_num()
+    except AttributeError:
+        cpu = -1  # fallback for unsupported platforms
+    return cpu
+
+def _parse_chunk(chunk,parser):
+    """Parse a chunk of strace lines using the parser, tracking unfinished/resumed syscalls."""
+
+
+    logger.info(f"[READ_LOG:PARSE_CHUNK] Process {os.getpid()} running on CPU core {_get_core_id()}")
+    
+    unfinished_calls = {}  # (pid, call) → partial data
+    resumed_calls = {}     # (pid, call) → unmatched resumed call
+    results = []
+
+    for i, line in enumerate(chunk):
+        line = line.strip()
+        
+        call = _get_call_name(line)
+        if not call:
+            continue
+        
+        if call not in parser.accepted_calls:
+            continue
+
+        if "<unfinished" in line:
+            # Save unfinished syscall by (pid, call)
+            parsed = parser.unfinished(line)
+            if parsed:
+                key = (parsed["pid"], parsed["call"])
+                unfinished_calls[key] = parsed
+
+        elif "<... " in line and "resumed>" in line:
+            # Look for a match of the resumed call with any saved unfinished call within the same chunk
+            parsed = None
+            tmp = parser.resumed(line)
+            if tmp:
+                key = (tmp["pid"], tmp["call"])
+                if key in unfinished_calls:
+                    parsed = unfinished_calls.pop(key)
+                    # Fill missing fields from resumed data
+                    for k,v in parsed.items():
+                        if v is None:
+                            parsed[k] = tmp[k]
+                    results.append(parsed)
+                else:
+                    # Save unmatched resumed call
+                    resumed_calls[key] = tmp
+
+        else:
+            # Parse complete syscall line
+            parsed = parser.complete(line)
+            if parsed:
+                results.append(parsed)
+
+    return _ChunkResults(data=results, unfinished_calls=unfinished_calls, resumed_calls=resumed_calls)
+    
+
+def _resolve_and_merge(results): 
+    """Merge all parsed chunk results and resolve any cross-chunk unfinished/resumed pairs."""
+
+    if not results:
+        return []
+    
+    unfinished_calls = {}
+    for result in results:
+        if result.unfinished_calls:
+            for key, value in result.unfinished_calls.items():
+                unfinished_calls[key] = value
+        if result.resumed_calls:
+            for key, value in result.resumed_calls.items():
+                if key in unfinished_calls:
+                    parsed = unfinished_calls.pop(key)
+                    for k, v in parsed.items():
+                        if v is None:
+                            parsed[k] = value[k]
+                    result.data.append(parsed)
+    
+    # Ensure no unpaired syscalls remain  
+    assert len(unfinished_calls) == 0, "There are still unfinished calls remaining."
+    
+    # Merge data lists from all chunks 
+    data = results[0].data
+    for result in results[1:]:
+        data.extend(result.data)
+    return data   
+
+def read_log(log_path,parser,np):
+    """
+    Read and parse a strace log file in parallel using `np` processed.
+
+    This function reads a strace output file, splits it into `np` balanced chunks, parses each chunk
+    independently using the provided parser, and merges the results. It supports handling of
+    incomplete syscalls (e.g., `<unfinished ...>` / `<... resumed>`) both within and across chunks.
+
+    .. warning::
+        This implementation loads the entire log file into memory. It is not suitable for extremely
+        large files (e.g., multi-GB or TB-scale logs) without sharding.
+
+    Parameters
+    ----------
+    log_path : str or Path
+        Path to the strace log file.
+
+    parser : object
+        A parser object that must define the following methods:
+            - `complete(line)`: parses a complete syscall line and returns a dict or None.
+            - `unfinished(line)`: parses an unfinished syscall line and returns a dict or None.
+            - `resumed(line)`: parses a resumed syscall line and returns a dict or None.
+        The parser must also provide an `accepted_calls` attribute (set or list) to filter which
+        syscalls to process.
+
+    np : int
+        The number of chunks (simulating parallel processing). Must be ≥ 1.
+
+    Returns
+    -------
+    pandas.DataFrame
+        A DataFrame containing the parsed syscall records. Each row corresponds to one
+        fully resolved syscall, with columns such as `pid`, `call`, `time`, `filepath`, `bytes`,
+        and `duration`.
+
+    Raises
+    ------
+    ValueError
+        If `np` is less than 1.
+
+    AssertionError
+        If any unmatched unfinished/resumed syscalls remain after parsing and merging.
+    """
+    
+    if not os.path.exists(log_path):
+        raise FileNotFoundError(f"Log file {log_path} does not exist.")
+    
+    # Read all lines from the strace log (not memory-safe for huge files)
+    lines = Path(log_path).read_text().splitlines()
+    
+    # Divide lines into balanced chunks
+    chunks = _get_chunks(lines,np)
+    
+    # Parse each chunk independently
+    # results = []
+    # for i in range(np):
+    #     results.append(_parse_chunk(chunks[i],parser))
+    
+    # Record start time
+    start_time = time.perf_counter()
+    start_stamp = datetime.now().isoformat(timespec='microseconds') 
+    logger.info(f"[READ_LOG:PARSE_CHUNK] Start time: {start_stamp}")
+        
+    # Create a pool of worker processes and parse chunks in parallel
+    with mp.Pool(processes=np) as pool:
+        results = pool.starmap(_parse_chunk, [(chunk, parser) for chunk in chunks])
+    
+    end_time = time.perf_counter()
+    elapsed = end_time - start_time
+    end_stamp = datetime.now().isoformat(timespec='microseconds') 
+    logger.info(f"[READ_LOG:PARSE_CHUNK] End time: {end_stamp}")
+    logger.info(f"[READ_LOG:PARSE_CHUNK] Elapsed time: {elapsed:.2f} seconds")
+
+    # Free raw lines from memory    
+    del lines
+    
+    # Resolve cross-chunk unfinished/resumed syscalls and merge all data
+    data = _resolve_and_merge(results)
+    
+    # Convert list of parsed dicts to a DataFrame
+    data = pd.DataFrame(data)
+    
+    return data
+
+if __name__ == "__main__":
+    
+    import logging
+    logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+    from parsers.parser import Parser
+    from parsers import rw
+    
+    parser = Parser(rw.ACCEPTED_CALLS, rw.complete, rw.unfinished, rw.resumed)
+    
+    #log_path = 'parsers/test/sample1.log'
+    log_path = 'parsers/test/sample2.log'
+    np = 4
+    data = read_log(log_path,parser,np)
+    print(data)
+    
