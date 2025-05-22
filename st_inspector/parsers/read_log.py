@@ -16,7 +16,7 @@ class _ChunkResults:
     unfinished_calls: dict
     resumed_calls: dict
 
-def _get_chunks(lines, np):
+def get_chunks(lines, np):
     """Split list of lines into np balanced chunks."""
     if np < 1:
         raise ValueError("Number of processes must be greater than 0.")
@@ -195,7 +195,7 @@ def read_log(log_path,parser,np):
     lines = Path(log_path).read_text().splitlines()
     
     # Divide lines into balanced chunks
-    chunks = _get_chunks(lines,np)
+    chunks = get_chunks(lines,np)
     
     # Parse each chunk independently
     # results = []
@@ -210,6 +210,10 @@ def read_log(log_path,parser,np):
     # Create a pool of worker processes and parse chunks in parallel
     with mp.Pool(processes=np) as pool:
         results = pool.starmap(_parse_chunk, [(chunk, parser) for chunk in chunks])
+    
+    # manager = mp.Manager()
+    # results = manager.list([None] * len(chunks))
+    # processes = []
     
     end_time = time.perf_counter()
     elapsed = end_time - start_time
@@ -232,13 +236,13 @@ if __name__ == "__main__":
     
     import logging
     logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-    from parsers.parser import Parser
-    from parsers import rw
+    from parser import Parser
+    import rw
     
     parser = Parser(rw.ACCEPTED_CALLS, rw.complete, rw.unfinished, rw.resumed)
     
-    #log_path = 'parsers/test/sample1.log'
-    log_path = 'parsers/test/sample2.log'
+    #log_path = '../../tests/logs/sample1.log'
+    log_path = '../../tests/logs/sample2.log'
     np = 4
     data = read_log(log_path,parser,np)
     print(data)

@@ -55,7 +55,7 @@ def resumed(line):
     return result
     
 
-def test():
+if __name__ == "__main__":
     
     line1 = '2343 09:55:36.270878 (+     0.002224) read(3</workspaces/hdf5-tutorial/libs/strace_miner/dev/src/mmarrays.py>, "t(CHUNK_SIZE*8*1e-6))", 4096) = 22 <0.000190>'
     line2 = '15436 17:13:23.202519 (+     0.000017) read(5</use/lib>,  <unfinished ...>'
@@ -71,36 +71,7 @@ def test():
     print(complete(line4))
     print(unfinished(line5))
     print(resumed(line6))
-    
-    log_path = "test/sample1.log"
-    with open(log_path) as f:
-        for line in f:
-            line = line.strip()
 
-            # Extract syscall name like read, read64, write, etc.
-            call_match = re.search(r'\b(?P<call>\w+)\(', line)
-            if not call_match:
-                continue
-
-            call = call_match["call"]
-
-            if "read" in call or "write" in call:
-                if "<unfinished" in line:
-                    parsed = unfinished(line)
-                elif "<... " in line and "resumed>" in line:
-                    parsed = resumed(line)
-                else:
-                    parsed = complete(line)
-
-                if parsed:
-                    print(parsed)
-                else:
-                    error_msg = f"Error parsing line: {line}"
-                    exit(1)    
-
-if __name__ == "__main__":
-    
-    test()
 
 
 

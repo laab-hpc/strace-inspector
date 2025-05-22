@@ -1,0 +1,45 @@
+3159795 22:10:47.806301 (+     0.000112) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000013>
+3159795 22:10:47.806666 (+     0.000365) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib64/libselinux.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libselinux.so.1> <0.000012>
+3159795 22:10:47.806758 (+     0.000091) read(3</usr/lib64/libselinux.so.1>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0pp\0\0\0\0\0\0"..., 832) = 832 <0.000011>
+3159795 22:10:47.808628 (+     0.000073) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib64/libcap.so.2", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libcap.so.2.48> <0.000013>
+3159795 22:10:47.808693 (+     0.000065) read(3</usr/lib64/libcap.so.2.48>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P'\0\0\0\0\0\0"..., 832) = 832 <0.000010>
+3159795 22:10:47.810442 (+     0.000065) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib64/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libc.so.6> <0.000011>
+3159795 22:10:47.810671 (+     0.000229) read(3</usr/lib64/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\220\227\2\0\0\0\0\0"..., 832) = 832 <0.000027>
+3159795 22:10:47.810749 (+     0.000078) pread64(3</usr/lib64/libc.so.6>, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0"..., 784, 64) = 784 <0.000015>
+3159795 22:10:47.810813 (+     0.000063) pread64(3</usr/lib64/libc.so.6>, "\4\0\0\0 \0\0\0\5\0\0\0GNU\0\2\0\0\300\4\0\0\0\3\0\0\0\0\0\0\0"..., 48, 848) = 48 <0.000015>
+3159795 22:10:47.810876 (+     0.000062) pread64(3</usr/lib64/libc.so.6>, "\4\0\0\0\24\0\0\0\3\0\0\0GNU\0z@\242,\232\202\205O=fvr2\2566J"..., 68, 896) = 68 <0.000015>
+3159795 22:10:47.810985 (+     0.000108) pread64(3</usr/lib64/libc.so.6>, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0"..., 784, 64) = 784 <0.000013>
+3159795 22:10:47.813931 (+     0.000077) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib64/libpcre2-8.so.0", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libpcre2-8.so.0.11.0> <0.000015>
+3159795 22:10:47.814008 (+     0.000077) read(3</usr/lib64/libpcre2-8.so.0.11.0>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\220$\0\0\0\0\0\0"..., 832) = 832 <0.000010>
+3159795 22:10:47.815138 (+     0.001131) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/proc/filesystems", O_RDONLY|O_CLOEXEC) = 3</proc/filesystems> <0.000016>
+3159795 22:10:47.815240 (+     0.000100) read(3</proc/filesystems>, "nodev\tsysfs\nnodev\ttmpfs\nnodev\tbd"..., 1024) = 423 <0.000026>
+3159795 22:10:47.815340 (+     0.000108) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/proc/mounts", O_RDONLY|O_CLOEXEC) = 3</proc/3159795/mounts> <0.000025>
+3159795 22:10:47.815448 (+     0.000099) read(3</proc/3159795/mounts>, "proc /proc proc rw,nosuid,nodev,"..., 1024) = 1024 <0.000049>
+3159795 22:10:47.815553 (+     0.000104) read(3</proc/3159795/mounts>, "0 0\nmqueue /dev/mqueue mqueue rw"..., 1024) = 1024 <0.000040>
+3159795 22:10:47.815635 (+     0.000082) read(3</proc/3159795/mounts>, "relatime 0 0\nnone /run/credentia"..., 1024) = 1024 <0.000039>
+3159795 22:10:47.815720 (+     0.000085) read(3</proc/3159795/mounts>, "de64 0 0\ntmpfs /run/user/24990 t"..., 1024) = 1024 <0.000031>
+3159795 22:10:47.815797 (+     0.000077) read(3</proc/3159795/mounts>, "de64 0 0\ntmpfs /run/user/16630 t"..., 1024) = 1024 <0.000030>
+3159795 22:10:47.815873 (+     0.000075) read(3</proc/3159795/mounts>, "de64 0 0\ntmpfs /run/user/12885 t"..., 1024) = 1024 <0.000033>
+3159795 22:10:47.815952 (+     0.000079) read(3</proc/3159795/mounts>, "tmpfs rw,nosuid,nodev,relatime,s"..., 1024) = 1024 <0.000032>
+3159795 22:10:47.816030 (+     0.000078) read(3</proc/3159795/mounts>, "rw,nosuid,nodev,relatime,size=79"..., 1024) = 865 <0.000028>
+3159795 22:10:47.818047 (+     0.002018) read(3</proc/3159795/mounts>, "", 1024) = 0 <0.000010>
+3159795 22:10:47.818229 (+     0.000050) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/share/locale/locale.alias", O_RDONLY|O_CLOEXEC) = 3</usr/share/locale/locale.alias> <0.000012>
+3159795 22:10:47.818330 (+     0.000101) read(3</usr/share/locale/locale.alias>, "# Locale name alias data base.\n#"..., 4096) = 2998 <0.000011>
+3159795 22:10:47.818404 (+     0.000073) read(3</usr/share/locale/locale.alias>, "", 4096) = 0 <0.000013>
+3159795 22:10:47.818573 (+     0.000063) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib/locale/en_US.utf8/LC_IDENTIFICATION", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_IDENTIFICATION> <0.000017>
+3159795 22:10:47.818759 (+     0.000186) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib64/gconv/gconv-modules.cache", O_RDONLY) = 3</usr/lib64/gconv/gconv-modules.cache> <0.000017>
+3159795 22:10:47.819042 (+     0.000056) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib/locale/en_US.utf8/LC_MEASUREMENT", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_MEASUREMENT> <0.000016>
+3159795 22:10:47.819288 (+     0.000056) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib/locale/en_US.utf8/LC_TELEPHONE", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_TELEPHONE> <0.000017>
+3159795 22:10:47.819548 (+     0.000056) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib/locale/en_US.utf8/LC_ADDRESS", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_ADDRESS> <0.000016>
+3159795 22:10:47.819798 (+     0.000056) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib/locale/en_US.utf8/LC_NAME", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_NAME> <0.000017>
+3159795 22:10:47.820037 (+     0.000056) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib/locale/en_US.utf8/LC_PAPER", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_PAPER> <0.000017>
+3159795 22:10:47.820282 (+     0.000064) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib/locale/en_US.utf8/LC_MESSAGES", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_MESSAGES> <0.000029>
+3159795 22:10:47.820435 (+     0.000150) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib/locale/en_US.utf8/LC_MESSAGES/SYS_LC_MESSAGES", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_MESSAGES/SYS_LC_MESSAGES> <0.000015>
+3159795 22:10:47.820630 (+     0.000043) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib/locale/en_US.utf8/LC_MONETARY", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_MONETARY> <0.000014>
+3159795 22:10:47.820825 (+     0.000043) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib/locale/en_US.utf8/LC_COLLATE", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_COLLATE> <0.000014>
+3159795 22:10:47.821036 (+     0.000039) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib/locale/en_US.utf8/LC_TIME", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_TIME> <0.000012>
+3159795 22:10:47.821209 (+     0.000039) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib/locale/en_US.utf8/LC_NUMERIC", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_NUMERIC> <0.000012>
+3159795 22:10:47.821384 (+     0.000041) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, "/usr/lib/locale/en_US.utf8/LC_CTYPE", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_CTYPE> <0.000014>
+3159795 22:10:47.821592 (+     0.000208) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio>, ".", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</p/project1/ccstao/sankaran2/projects/p_strace/st_inspector/tracers/stio> <0.000036>
+3159795 22:10:47.821900 (+     0.000307) write(1</dev/pts/42>, "example.sh  log  Makefile  READM"..., 51) = 51 <0.000016>
+3159795 22:10:47.822237 (+     0.000337) +++ exited with 0 +++
