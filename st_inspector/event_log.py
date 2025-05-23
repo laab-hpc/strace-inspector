@@ -43,9 +43,7 @@ if __name__ == "__main__":
     logger_parser = logging.getLogger('st')
     logger_parser.setLevel(logging.DEBUG)
     
-    
-    
-    
+
     from parsers.process_data import process_data
     from parsers.parser import Parser
     from parsers import rw
@@ -53,15 +51,16 @@ if __name__ == "__main__":
     import time
     
     parser = Parser(rw.ACCEPTED_CALLS, rw.complete, rw.unfinished, rw.resumed)   
-    log_paths = ['../tests/logs/sample1.log','../tests/logs/sample2.log','../tests/logs/sample3.log'] 
+    #log_paths = ['../tests/logs/sample1.log','../tests/logs/sample2.log','../tests/logs/sample3.log'] 
     #log_paths = ['../tests/logs/sample3.log'] 
-    #log_paths = glob.glob('../tests/logs/ior_mpiio_l0/*.st') # 96 logs
+    log_paths = glob.glob('../tests/logs/ior_mpiio_l0/*.st') # 96 logs
     #log_paths = ['../tests/logs/empty.log','../tests/logs/empty.log']
     #log_paths = []
     np_logs = 6
     np_parse = 3
     
     data = process_data(log_paths,parser,np_logs, np_parse)
-    event_log = prepare_event_log(data,use_pid_for_case=True)
+    event_log = prepare_event_log(data,use_pid_for_case=False)
+    event_log.to_pickle("../tests/logs/sample_el.pkl") 
     print(event_log)
     #print(f"Event log size in memory: {event_log.memory_usage(deep=True).sum()/1e6} MB") # in MB 
