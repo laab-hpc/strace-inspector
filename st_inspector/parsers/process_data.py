@@ -1,10 +1,10 @@
-from read_log import read_log, get_chunks
+from .process_file import process_file, get_chunks
 import os
 from pathlib import Path
 import multiprocessing as mp
+from logging_config import logger
 
-
-def read_logs(log_paths, parser, np_logs, np_parse):
+def process_data(log_paths, parser, np_logs, np_parse):
     """
     Read and parse multiple log files, returning a list of parsed syscall data.
     """
@@ -28,7 +28,7 @@ def read_logs(log_paths, parser, np_logs, np_parse):
     processes = []
     
     for idx, paths_chunk in enumerate(paths_chunks):
-        p = mp.Process(target=_read_log_wrapper, args=(results,idx,paths_chunk,parser,np_parse))
+        p = mp.Process(target=_process_file_wrapper, args=(results,idx,paths_chunk,parser,np_parse))
         p.start()
         processes.append(p)
         
@@ -42,28 +42,48 @@ def read_logs(log_paths, parser, np_logs, np_parse):
     
     return data
 
-def _read_log_wrapper(results,idx,paths_chunk,parser,np):
+def _process_file_wrapper(results,idx,paths_chunk,parser,np):
     data = []
     for log_path in paths_chunk:
         log_name = Path(log_path).name
-        data.append((log_name, read_log(log_path, parser, np)))
+        try:
+            df = process_file(log_path, parser, np)
+        except Exception as e:
+            logger.error(f"[READ_LOGS] Error parsing log file {log_name}: {e}")
+            df = None
+        data.append((log_name, df))
     results[idx] = data
     
 
 if __name__ == "__main__":
     import logging
-    logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-    from parser import Parser
-    import rw
+    logging.basicConfig(level=logging.WARNING, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+    from parsers.parser import Parser
+    from parsers import rw
+    import glob
+    import time
     
     parser = Parser(rw.ACCEPTED_CALLS, rw.complete, rw.unfinished, rw.resumed)
     
-    log_paths = ['../../tests/logs/sample1.log','../../tests/logs/sample2.log','../../tests/logs/sample3.log']
-    np_logs = 3
-    np_parse = 2
+    #log_paths = ['../tests/logs/sample1.log','../tests/logs/sample2.log','../tests/logs/sample3.log']
+    log_paths = glob.glob('../tests/logs/ior_mpiio_l0/*.st') # 96 logs
+    #np_logs = 9
+    #np_parse = 5
     
-    data = read_logs(log_paths,parser,np_logs, np_parse)
+    np_logs = 6
+    np_parse = 3
+    np = np_logs * np_parse
+    
+    start_time = time.perf_counter()
+    
+    data = process_data(log_paths,parser,np_logs, np_parse)
+    
+    end_time = time.perf_counter()
+    elapsed = end_time - start_time
+    
     
     for k,v in data.items():
         print(k,v.shape)
+        
+    print(f"Num procs: {np}, Elapsed time: {elapsed:.2f} seconds")
     

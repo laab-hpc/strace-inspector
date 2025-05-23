@@ -66,7 +66,7 @@ def _parse_chunk(chunk,parser):
     """Parse a chunk of strace lines using the parser, tracking unfinished/resumed syscalls."""
 
 
-    logger.info(f"[READ_LOG:PARSE_CHUNK] Process {os.getpid()} running on CPU core {_get_core_id()}")
+    logger.info(f"[READ_LOG:PARSE_CHUNK] pid: {os.getpid()} |  cpu: {_get_core_id()}")
     
     unfinished_calls = {}  # (pid, call) → partial data
     resumed_calls = {}     # (pid, call) → unmatched resumed call
@@ -135,16 +135,22 @@ def _resolve_and_merge(results):
                             parsed[k] = value[k]
                     result.data.append(parsed)
     
-    # Ensure no unpaired syscalls remain  
-    assert len(unfinished_calls) == 0, "There are still unfinished calls remaining."
+    # Ensure no unpaired syscalls remain
+    num_unresolved = len(unfinished_calls)
+    if num_unresolved > 0:
+        logger.warning(f"[READ_LOG:PARSE_CHUNK] Found {num_unresolved} unresolved unfinished calls.")
+        for key, value in unfinished_calls.items():
+            logger.warning(f"[READ_LOG:PARSE_CHUNK] Unfinished call: {key} - {value}")  
+             
+    #assert len(unfinished_calls) == 0, f"There are still {len(unfinished_calls)} unfinished calls remaining."
     
     # Merge data lists from all chunks 
     data = results[0].data
     for result in results[1:]:
         data.extend(result.data)
-    return data   
+    return data,num_unresolved   
 
-def read_log(log_path,parser,np):
+def process_file(log_path,parser,np):
     """
     Read and parse a strace log file in parallel using `np` processed.
 
@@ -191,8 +197,21 @@ def read_log(log_path,parser,np):
     if not os.path.exists(log_path):
         raise FileNotFoundError(f"Log file {log_path} does not exist.")
     
+    # Record start time
+    start_time = time.perf_counter()
+    start_stamp = datetime.now().isoformat(timespec='microseconds') 
+    logger.info(f"[READ_LOG:FILE] file: {log_path} | start: {start_stamp}")
+    
     # Read all lines from the strace log (not memory-safe for huge files)
+    file_size = os.path.getsize(log_path)/1e6  # in MB
     lines = Path(log_path).read_text().splitlines()
+    num_lines = len(lines)
+    
+    end_time = time.perf_counter()
+    elapsed = end_time - start_time
+    end_stamp = datetime.now().isoformat(timespec='microseconds') 
+    logger.info(f"[READ_LOG:FILE] file: {log_path} | end: {end_stamp}")
+    logger.warning(f"[READ_LOG:FILE] file: {Path(log_path).name} | cpu={_get_core_id()} | lines={num_lines} | start={start_stamp} | elapsed: {elapsed:.2f} s | size: {file_size:.2f} MB | bw: {file_size/elapsed:.2f} MB/s")
     
     # Divide lines into balanced chunks
     chunks = get_chunks(lines,np)
@@ -205,30 +224,38 @@ def read_log(log_path,parser,np):
     # Record start time
     start_time = time.perf_counter()
     start_stamp = datetime.now().isoformat(timespec='microseconds') 
-    logger.info(f"[READ_LOG:PARSE_CHUNK] Start time: {start_stamp}")
+    logger.info(f"[READ_LOG:PARSE_CHUNK] start: {start_stamp}")
         
     # Create a pool of worker processes and parse chunks in parallel
     with mp.Pool(processes=np) as pool:
         results = pool.starmap(_parse_chunk, [(chunk, parser) for chunk in chunks])
     
-    # manager = mp.Manager()
-    # results = manager.list([None] * len(chunks))
-    # processes = []
     
     end_time = time.perf_counter()
     elapsed = end_time - start_time
     end_stamp = datetime.now().isoformat(timespec='microseconds') 
-    logger.info(f"[READ_LOG:PARSE_CHUNK] End time: {end_stamp}")
-    logger.info(f"[READ_LOG:PARSE_CHUNK] Elapsed time: {elapsed:.2f} seconds")
+    logger.info(f"[READ_LOG:PARSE_CHUNK] end: {end_stamp}")
+    logger.info(f"[READ_LOG:PARSE_CHUNK] elapsed: {elapsed:.2f} seconds")
 
     # Free raw lines from memory    
     del lines
     
     # Resolve cross-chunk unfinished/resumed syscalls and merge all data
-    data = _resolve_and_merge(results)
+    data, num_unresolved = _resolve_and_merge(results)
     
     # Convert list of parsed dicts to a DataFrame
+    if not data:
+        logger.warning(f"[READ_LOG:PARSE_CHUNK] ISSUE | file: {log_path} | No data parsed.")
+        return pd.DataFrame()
+    
+    
     data = pd.DataFrame(data)
+    total_calls = data.shape[0]
+
+    if num_unresolved >0:
+        logger.warning(f"[READ_LOG:PARSE_CHUNK] ISSUE | file: {log_path} | calls: {total_calls} | unresolved: {num_unresolved}")
+    else:
+        logger.info(f"[READ_LOG:PARSE_CHUNK] DONE | file: {log_path} | calls: {total_calls}")
     
     return data
 
@@ -236,14 +263,17 @@ if __name__ == "__main__":
     
     import logging
     logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-    from parser import Parser
-    import rw
+    from parsers.parser import Parser
+    from parsers import rw
     
     parser = Parser(rw.ACCEPTED_CALLS, rw.complete, rw.unfinished, rw.resumed)
     
-    #log_path = '../../tests/logs/sample1.log'
-    log_path = '../../tests/logs/sample2.log'
+    #log_path = '../tests/logs/sample1.log'
+    #log_path = '../tests/logs/sample2.log'
+    # log_path = '../tests/logs/ior_mpiio_l0/mpiio_l0_jwc07n019.juwels_3184.st'
+    log_path = '../tests/logs/ior_mpiio_l0/mpiio_l0_jwc07n020.juwels_26117.st'
+    # log_path = '../tests/logs/empty.log'
     np = 4
-    data = read_log(log_path,parser,np)
+    data = process_file(log_path,parser,np)
     print(data)
     

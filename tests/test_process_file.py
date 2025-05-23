@@ -5,7 +5,7 @@ module_path = os.path.join(script_dir, '../st_inspector/')
 sys.path.append(module_path)
 
 from pathlib import Path
-from parsers.read_log import get_chunks, _get_call_name,_parse_chunk, _resolve_and_merge
+from parsers.process_file import get_chunks, _get_call_name,_parse_chunk, _resolve_and_merge
 from parsers.parser import Parser
 import pandas as pd
 
@@ -138,14 +138,29 @@ def demo_resolve_and_merge():
         results.append(_parse_chunk(chunks[i],parser))
     
         
-    data = _resolve_and_merge(results)
+    data,_ = _resolve_and_merge(results)
     data = pd.DataFrame(data)
     print(data)
     
     data2 = _resolve_and_merge([])
     print(pd.DataFrame(data2))
     
-
+def test_process_file():
+    import logging
+    logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+    from parsers.parser import Parser
+    from parsers import rw
+    
+    parser = Parser(rw.ACCEPTED_CALLS, rw.complete, rw.unfinished, rw.resumed)
+    
+    #log_path = '../tests/logs/sample1.log'
+    #log_path = '../tests/logs/sample2.log'
+    # log_path = '../tests/logs/ior_mpiio_l0/mpiio_l0_jwc07n019.juwels_3184.st'
+    log_path = '../tests/logs/ior_mpiio_l0/mpiio_l0_jwc07n020.juwels_26117.st'
+    # log_path = '../tests/logs/empty.log'
+    np = 4
+    data = process_file(log_path,parser,np)
+    print(data)
 
 if __name__ == "__main__":
 
