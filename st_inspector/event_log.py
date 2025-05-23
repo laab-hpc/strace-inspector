@@ -1,0 +1,67 @@
+import pandas as pd
+import time
+from logging_config import logger
+
+def prepare_event_log(data, use_pid_for_case=True):
+    """
+    Prepare Event log
+    """
+    if not data:
+        logger.error("[PREPARE_EVENT_LOG] No data was provided.")
+        return None
+
+    start_time = time.perf_counter()
+    
+    tmp = []
+    for log_name, df in data.items():
+        if use_pid_for_case:
+            df['case'] = log_name + "_" + df['pid'].astype(str)
+        else:
+            df['case'] = log_name
+        tmp.append(df)
+    event_log = pd.concat(tmp, ignore_index=True)
+    
+    end_time = time.perf_counter()
+    elapsed = end_time - start_time
+
+    
+    if event_log.empty:
+        logger.warning("[PREPARE_EVENT_LOG] Event log is empty.")
+    else:
+        nrows, ncols = event_log.shape
+        rows_per_sec = -1
+        if elapsed != 0:
+            rows_per_sec = int(nrows / elapsed)
+        ## This info can be made optional. it requires an additional pass over the data.
+        mem_usage = event_log.memory_usage(deep=True).sum()/1e6
+        logger.warning(f"[PREPARE_EVENT_LOG] shape: ({nrows},{ncols}) | mem_usage: {mem_usage:.3f} MB | elapsed: {elapsed:.2f} s | process_rate: {rows_per_sec} rows/sec | using pid for case: {use_pid_for_case}")
+    return event_log
+
+if __name__ == "__main__":
+    import logging
+    logging.basicConfig(level=logging.WARNING, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+    logger_parser = logging.getLogger('st')
+    logger_parser.setLevel(logging.DEBUG)
+    
+    
+    
+    
+    from parsers.process_data import process_data
+    from parsers.parser import Parser
+    from parsers import rw
+    import glob
+    import time
+    
+    parser = Parser(rw.ACCEPTED_CALLS, rw.complete, rw.unfinished, rw.resumed)   
+    log_paths = ['../tests/logs/sample1.log','../tests/logs/sample2.log','../tests/logs/sample3.log'] 
+    #log_paths = ['../tests/logs/sample3.log'] 
+    #log_paths = glob.glob('../tests/logs/ior_mpiio_l0/*.st') # 96 logs
+    #log_paths = ['../tests/logs/empty.log','../tests/logs/empty.log']
+    #log_paths = []
+    np_logs = 6
+    np_parse = 3
+    
+    data = process_data(log_paths,parser,np_logs, np_parse)
+    event_log = prepare_event_log(data,use_pid_for_case=True)
+    print(event_log)
+    #print(f"Event log size in memory: {event_log.memory_usage(deep=True).sum()/1e6} MB") # in MB 

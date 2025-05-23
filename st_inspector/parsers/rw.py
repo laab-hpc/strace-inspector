@@ -1,5 +1,6 @@
 import re
-from logging_config import logger 
+from .logging_config import logger
+
 
 ACCEPTED_CALLS = {"read", "preadv", "preadv2", "pread64", "write", "writev", "pwritev", "pwritev2", "pwrite64"}
 

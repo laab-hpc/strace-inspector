@@ -5,9 +5,9 @@ import pandas as pd
 import os
 import multiprocessing as mp
 import psutil
-from logging_config import logger
 from datetime import datetime
 import time
+from .logging_config import logger
 
 @dataclass
 class _ChunkResults:
@@ -66,7 +66,7 @@ def _parse_chunk(chunk,parser):
     """Parse a chunk of strace lines using the parser, tracking unfinished/resumed syscalls."""
 
 
-    logger.info(f"[READ_LOG:PARSE_CHUNK] pid: {os.getpid()} |  cpu: {_get_core_id()}")
+    logger.debug(f"[READ_LOG:PARSE_CHUNK] pid: {os.getpid()} |  cpu: {_get_core_id()}")
     
     unfinished_calls = {}  # (pid, call) → partial data
     resumed_calls = {}     # (pid, call) → unmatched resumed call
@@ -200,7 +200,7 @@ def process_file(log_path,parser,np):
     # Record start time
     start_time = time.perf_counter()
     start_stamp = datetime.now().isoformat(timespec='microseconds') 
-    logger.info(f"[READ_LOG:FILE] file: {log_path} | start: {start_stamp}")
+    logger.debug(f"[READ_LOG:FILE] file: {log_path} | start: {start_stamp}")
     
     # Read all lines from the strace log (not memory-safe for huge files)
     file_size = os.path.getsize(log_path)/1e6  # in MB
@@ -210,11 +210,17 @@ def process_file(log_path,parser,np):
     end_time = time.perf_counter()
     elapsed = end_time - start_time
     end_stamp = datetime.now().isoformat(timespec='microseconds') 
-    logger.info(f"[READ_LOG:FILE] file: {log_path} | end: {end_stamp}")
-    logger.warning(f"[READ_LOG:FILE] file: {Path(log_path).name} | cpu={_get_core_id()} | lines={num_lines} | start={start_stamp} | elapsed: {elapsed:.2f} s | size: {file_size:.2f} MB | bw: {file_size/elapsed:.2f} MB/s")
+        
+    
+    logger.debug(f"[READ_LOG:FILE] file: {log_path} | end: {end_stamp}")
+    logger.info(f"[READ_LOG:FILE] file: {Path(log_path).name} | cpu={_get_core_id()} | lines={num_lines} | start={start_stamp} | elapsed: {elapsed:.2f} s | size: {file_size:.2f} MB | bw: {file_size/elapsed:.2f} MB/s")
+    
+    if num_lines == 0:
+        return pd.DataFrame()
     
     # Divide lines into balanced chunks
     chunks = get_chunks(lines,np)
+    chunks = [chunk for chunk in chunks if len(chunk) > 0]
     
     # Parse each chunk independently
     # results = []
@@ -224,7 +230,7 @@ def process_file(log_path,parser,np):
     # Record start time
     start_time = time.perf_counter()
     start_stamp = datetime.now().isoformat(timespec='microseconds') 
-    logger.info(f"[READ_LOG:PARSE_CHUNK] start: {start_stamp}")
+    logger.debug(f"[READ_LOG:PARSE_CHUNK] start: {start_stamp}")
         
     # Create a pool of worker processes and parse chunks in parallel
     with mp.Pool(processes=np) as pool:
@@ -234,8 +240,8 @@ def process_file(log_path,parser,np):
     end_time = time.perf_counter()
     elapsed = end_time - start_time
     end_stamp = datetime.now().isoformat(timespec='microseconds') 
-    logger.info(f"[READ_LOG:PARSE_CHUNK] end: {end_stamp}")
-    logger.info(f"[READ_LOG:PARSE_CHUNK] elapsed: {elapsed:.2f} seconds")
+    logger.debug(f"[READ_LOG:PARSE_CHUNK] end: {end_stamp}")
+    logger.debug(f"[READ_LOG:PARSE_CHUNK] elapsed: {elapsed:.2f} seconds")
 
     # Free raw lines from memory    
     del lines
@@ -255,14 +261,14 @@ def process_file(log_path,parser,np):
     if num_unresolved >0:
         logger.warning(f"[READ_LOG:PARSE_CHUNK] ISSUE | file: {log_path} | calls: {total_calls} | unresolved: {num_unresolved}")
     else:
-        logger.info(f"[READ_LOG:PARSE_CHUNK] DONE | file: {log_path} | calls: {total_calls}")
+        logger.debug(f"[READ_LOG:PARSE_CHUNK] DONE | file: {log_path} | calls: {total_calls}")
     
     return data
 
 if __name__ == "__main__":
     
     import logging
-    logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+    logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
     from parsers.parser import Parser
     from parsers import rw
     
@@ -271,8 +277,8 @@ if __name__ == "__main__":
     #log_path = '../tests/logs/sample1.log'
     #log_path = '../tests/logs/sample2.log'
     # log_path = '../tests/logs/ior_mpiio_l0/mpiio_l0_jwc07n019.juwels_3184.st'
-    log_path = '../tests/logs/ior_mpiio_l0/mpiio_l0_jwc07n020.juwels_26117.st'
-    # log_path = '../tests/logs/empty.log'
+    #log_path = '../tests/logs/ior_mpiio_l0/mpiio_l0_jwc07n020.juwels_26117.st'
+    log_path = '../tests/logs/empty.log'
     np = 4
     data = process_file(log_path,parser,np)
     print(data)
