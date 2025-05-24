@@ -19,35 +19,36 @@
 # Contributors:
 # - Aravind Sankaran
 
-from ..logging_config import logger
 import pm4py
 
-class DFG:
-    def __init__(self,log):
-        
-        #The dfg data structure (Counters) 
-        self.dfg = None
-        
-        #Initial marking
-        self.im = None
-        #Final marking
-        self.fm = None
-        
-        self._prepare_dfg(log.copy())
-        self.events = list(log['event'].unique())
-            
 
-    def _prepare_dfg(self,log):
-        """
-        Prepare the DFG data structure
-        """
-        log = pm4py.format_dataframe(log,case_id='case',activity_key='event',timestamp_key='start')
-        log = pm4py.convert_to_event_log(log)
-        self.dfg,self.im,self.fm = pm4py.discover_dfg(log)
-        
+class DFG:
+    def __init__(self,activity_log):        
+        self.dfg,self.im,self.fm = pm4py.discover_dfg(activity_log)
+            
     def view_dfg(self):
         if self.dfg:
             return pm4py.view_dfg(self.dfg, self.im, self.fm)
         else:
             logging.error("DFG not initialized")
             return None
+        
+
+
+if __name__ == "__main__":
+    import logging
+    logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
+
+    
+    import pandas as pd
+    from mappings.swlibs import f_swlibs
+    from activity_log import ActivityLog
+        
+    el = pd.read_pickle("../tests/logs/sample_el.pkl")
+    activity_log = ActivityLog(el, 18, f_swlibs)
+
+    dfg = DFG(activity_log.activity_log)
+    print(dfg.dfg)
+
+    
+    

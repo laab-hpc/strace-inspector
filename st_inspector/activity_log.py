@@ -4,6 +4,7 @@ from functools import wraps
 import numpy as np
 import multiprocessing as mp
 import pandas as pd
+import pm4py
 
 class ActivityLog:
     def __init__(self, event_log, n_cpu, mapping_fn, **kwargs):
@@ -11,9 +12,12 @@ class ActivityLog:
         self.mapping_fn = mapping_fn
         self.inv_mapping = None
         self.activity_log = None
-        self._apply_mapping(event_log, **kwargs)
-        self.num_cases = self.activity_log.shape[0]
+        self._prepare(event_log, **kwargs)
+        
+        #self.num_cases = self.activity_log.shape[0]
+        self.num_cases = len(self.activity_log)
         self.num_activities = len(self.inv_mapping)
+
     
     @staticmethod
     def timeit(method):
@@ -28,25 +32,32 @@ class ActivityLog:
     
     
     @timeit.__func__    
-    def _apply_mapping(self, el, **kwargs):
+    def _prepare(self, el, **kwargs):
         chunks = np.array_split(el, self.n_cpu)  
         with mp.Pool(processes=self.n_cpu) as pool:
-            results = pool.map(self._map_chunk, chunks, **kwargs)    
+            results = pool.map(self._apply_mapping, chunks, **kwargs)    
         df = pd.concat(results, ignore_index=True)
         self.inv_mapping = df.groupby('activity')
-        self.activity_log = df[['case','activity']].groupby('case').agg(list)
+        
+        #self.activity_log = df[['case','activity']].groupby('case').agg(list)
+        df_ = pm4py.format_dataframe(df[['case', 'activity', 'time']].copy(),case_id='case',activity_key='activity',timestamp_key='time')
+        self.activity_log = pm4py.convert_to_event_log(df_)
+        del df_
+        
 
-    def _map_chunk(self,chunk, **kwargs):
+    def _apply_mapping(self,chunk, **kwargs):
         chunk['activity'] = chunk.apply(lambda x: self.mapping_fn(x,**kwargs), axis=1)
         return chunk[chunk['activity'].notna()]
     
     @timeit.__func__
-    def _apply_mapping_serial(self,el, **kwargs):
+    def _prepare_serial(self,el, **kwargs):
         el['activity'] = el.apply(lambda x: self.mapping_fn(x,**kwargs), axis=1)
         df = el[el['activity'].notna()]
         self.inv_mapping = df.groupby('activity')
-        self.activity_log = df[['case','activity']].groupby('case').agg(list)
-
+        #self.activity_log = df[['case','activity']].groupby('case').agg(list)
+        df_ = pm4py.format_dataframe(df[['case', 'activity', 'time']].copy(),case_id='case',activity_key='activity',timestamp_key='time')
+        self.activity_log = pm4py.convert_to_event_log(df_)
+        del df_
 
 
 if __name__ == "__main__":
@@ -66,7 +77,9 @@ if __name__ == "__main__":
     
         
     al = activity_log.activity_log
-    print(al)
+    for case in al:
+        print(case)
+        break
     
     print(f"Number of cases: {activity_log.num_cases}")
     print(f"Number of activities: {activity_log.num_activities}")

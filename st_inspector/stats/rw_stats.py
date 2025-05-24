@@ -1,3 +1,6 @@
+import pandas as pd
+
+
 def compute_stats_rw(inv_mapping):
     result = []
     for activity, df in inv_mapping:
