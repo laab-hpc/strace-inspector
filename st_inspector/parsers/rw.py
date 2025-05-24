@@ -1,4 +1,5 @@
 import re
+from datetime import datetime
 from .logging_config import logger
 
 
@@ -15,7 +16,7 @@ def complete(line):
         result = {
             "pid": match["pid"],
             "call": match["call"],
-            "time": match["time"],
+            "time":  match["time"],
             "duration": float(match["duration"]),
             "filepath": match["filepath"],
             "bytes": int(match["bytes"])

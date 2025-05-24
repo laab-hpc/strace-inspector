@@ -11,30 +11,37 @@ def prepare_event_log(data, use_pid_for_case=True):
         return None
 
     start_time = time.perf_counter()
-    
+
     tmp = []
+
     for log_name, df in data.items():
-        if use_pid_for_case:
-            df['case'] = log_name + "_" + df['pid'].astype(str)
-        else:
-            df['case'] = log_name
-        tmp.append(df)
+        if 'pid' in df.columns: #else it should be an empty dataframe
+            if use_pid_for_case:
+                df['case'] = log_name + "_" + df['pid'].astype(str)
+            else:
+                df['case'] = log_name
+            tmp.append(df)
+    
+    if not tmp: # every df was empty
+        logger.warning("[PREPARE_EVENT_LOG] Event log is empty and cannot be processed by Acitivity log.")
+        return None
+    
     event_log = pd.concat(tmp, ignore_index=True)
+    event_log = event_log.sort_values(by='time', ascending=True)
+
+    #event_log['time'] = pd.to_datetime(event_log['time'])
     
     end_time = time.perf_counter()
     elapsed = end_time - start_time
 
+    nrows, ncols = event_log.shape
+    rows_per_sec = -1
+    if elapsed != 0:
+        rows_per_sec = int(nrows / elapsed)
+    ## This info can be made optional. it requires an additional pass over the data.
+    mem_usage = event_log.memory_usage(deep=True).sum()/1e6
+    logger.warning(f"[PREPARE_EVENT_LOG] shape: ({nrows},{ncols}) | mem_usage: {mem_usage:.3f} MB | elapsed: {elapsed:.2f} s | process_rate: {rows_per_sec} rows/sec | using pid for case: {use_pid_for_case}")
     
-    if event_log.empty:
-        logger.warning("[PREPARE_EVENT_LOG] Event log is empty.")
-    else:
-        nrows, ncols = event_log.shape
-        rows_per_sec = -1
-        if elapsed != 0:
-            rows_per_sec = int(nrows / elapsed)
-        ## This info can be made optional. it requires an additional pass over the data.
-        mem_usage = event_log.memory_usage(deep=True).sum()/1e6
-        logger.warning(f"[PREPARE_EVENT_LOG] shape: ({nrows},{ncols}) | mem_usage: {mem_usage:.3f} MB | elapsed: {elapsed:.2f} s | process_rate: {rows_per_sec} rows/sec | using pid for case: {use_pid_for_case}")
     return event_log
 
 if __name__ == "__main__":
@@ -60,7 +67,8 @@ if __name__ == "__main__":
     np_parse = 3
     
     data = process_data(log_paths,parser,np_logs, np_parse)
-    event_log = prepare_event_log(data,use_pid_for_case=False)
+    event_log = prepare_event_log(data,use_pid_for_case=True)
     event_log.to_pickle("../tests/logs/sample_el.pkl") 
     print(event_log)
+    print(event_log.dtypes)
     #print(f"Event log size in memory: {event_log.memory_usage(deep=True).sum()/1e6} MB") # in MB 

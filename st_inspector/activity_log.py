@@ -3,6 +3,7 @@ import time
 from functools import wraps
 import numpy as np
 import multiprocessing as mp
+import pandas as pd
 
 class ActivityLog:
     def __init__(self, event_log, n_cpu, mapping_fn, **kwargs):
