@@ -19,21 +19,24 @@
 # Contributors:
 # - Aravind Sankaran
 
+import time
 import pm4py
+from .logging_config import logger
 
 
 class DFG:
-    def __init__(self,activity_log):        
+    def __init__(self,activity_log):
+        start = time.time()        
         self.dfg,self.im,self.fm = pm4py.discover_dfg(activity_log)
+        end = time.time()
+        logger.info(f"[DFG] elapsed: {end - start:.4f} s")    
             
     def view_dfg(self):
         if self.dfg:
             return pm4py.view_dfg(self.dfg, self.im, self.fm)
         else:
-            logging.error("DFG not initialized")
+            logger.error("DFG not initialized")
             return None
-        
-
 
 if __name__ == "__main__":
     import logging
@@ -41,10 +44,10 @@ if __name__ == "__main__":
 
     
     import pandas as pd
-    from mappings.swlibs import f_swlibs
-    from activity_log import ActivityLog
+    from .mappings.swlibs import f_swlibs
+    from .activity_log import ActivityLog
         
-    el = pd.read_pickle("../tests/logs/sample_el.pkl")
+    el = pd.read_pickle("tests/logs/sample_el.pkl")
     activity_log = ActivityLog(el, 18, f_swlibs)
 
     dfg = DFG(activity_log.activity_log)

@@ -1,4 +1,6 @@
 import pandas as pd
+from .logging_config import logger
+
 
 
 def compute_stats_rw(inv_mapping):
@@ -21,7 +23,7 @@ def compute_stats_rw(inv_mapping):
         result.append({
             'activity': activity,
             'activity_duration': activity_duration,
-            'total_bytes': total_bytes,
+            'total_kb': total_bytes,
             'process_data_rate': process_data_rate,
             'count': count,
         })
@@ -65,10 +67,10 @@ if __name__ == "__main__":
     logger_parser.setLevel(logging.DEBUG)
     
     import pandas as pd
-    from mappings.swlibs import f_swlibs
-    from activity_log import ActivityLog
+    from ..mappings.swlibs import f_swlibs
+    from ..activity_log import ActivityLog
         
-    el = pd.read_pickle("../tests/logs/sample_el.pkl")
+    el = pd.read_pickle("tests/logs/sample_el.pkl")
     activity_log = ActivityLog(el, 18, f_swlibs)
     result_df = compute_stats_rw(activity_log.inv_mapping)
     print(result_df)

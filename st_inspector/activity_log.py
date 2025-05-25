@@ -1,10 +1,10 @@
-from logging_config import logger
+
 import time
-from functools import wraps
 import numpy as np
 import multiprocessing as mp
 import pandas as pd
 import pm4py
+from .logging_config import logger
 
 class ActivityLog:
     def __init__(self, event_log, n_cpu, mapping_fn, **kwargs):
@@ -12,6 +12,9 @@ class ActivityLog:
         self.mapping_fn = mapping_fn
         self.inv_mapping = None
         self.activity_log = None
+        self.num_events = 0
+        self.num_cases = 0
+        self.num_activities = 0
         self._prepare(event_log, **kwargs)
         
         #self.num_cases = self.activity_log.shape[0]
@@ -19,40 +22,37 @@ class ActivityLog:
         self.num_activities = len(self.inv_mapping)
 
     
-    @staticmethod
-    def timeit(method):
-        @wraps(method)
-        def timed(*args, **kwargs):
-            start = time.time()
-            result = method(*args, **kwargs)
-            end = time.time()
-            logger.info(f"[ACTIVITY_LOG] {method.__qualname__} took {end - start:.4f} seconds")
-            return result
-        return timed
-    
-    
-    @timeit.__func__    
+ 
     def _prepare(self, el, **kwargs):
+        
+        start = time.time()
+        
         chunks = np.array_split(el, self.n_cpu)  
         with mp.Pool(processes=self.n_cpu) as pool:
             results = pool.map(self._apply_mapping, chunks, **kwargs)    
         df = pd.concat(results, ignore_index=True)
+        self.num_events = df.shape[0]
         self.inv_mapping = df.groupby('activity')
         
         #self.activity_log = df[['case','activity']].groupby('case').agg(list)
         df_ = pm4py.format_dataframe(df[['case', 'activity', 'time']].copy(),case_id='case',activity_key='activity',timestamp_key='time')
         self.activity_log = pm4py.convert_to_event_log(df_)
         del df_
+        self.num_cases = len(self.activity_log)
+        self.num_activities = len(self.inv_mapping)
+        end = time.time()
+        logger.info(f"[ACTIVITY_LOG] mapping_fn: {self.mapping_fn.__qualname__} | elapsed: {end - start:.4f} seconds | nevents: {self.num_events} | ncases: {self.num_cases} | nactivities: {self.num_activities}")
+        
         
 
     def _apply_mapping(self,chunk, **kwargs):
         chunk['activity'] = chunk.apply(lambda x: self.mapping_fn(x,**kwargs), axis=1)
         return chunk[chunk['activity'].notna()]
     
-    @timeit.__func__
     def _prepare_serial(self,el, **kwargs):
         el['activity'] = el.apply(lambda x: self.mapping_fn(x,**kwargs), axis=1)
         df = el[el['activity'].notna()]
+        self.num_events = df.shape[0]
         self.inv_mapping = df.groupby('activity')
         #self.activity_log = df[['case','activity']].groupby('case').agg(list)
         df_ = pm4py.format_dataframe(df[['case', 'activity', 'time']].copy(),case_id='case',activity_key='activity',timestamp_key='time')
@@ -67,9 +67,9 @@ if __name__ == "__main__":
     logger_parser.setLevel(logging.DEBUG)
     
     import pandas as pd
-    from mappings.swlibs import f_swlibs
+    from .mappings.swlibs import f_swlibs
         
-    el = pd.read_pickle("../tests/logs/sample_el.pkl")
+    el = pd.read_pickle("tests/logs/sample_el.pkl")
     activity_log = ActivityLog(el, 18, f_swlibs)
     #print(activity_log.el)
     inv_map = activity_log.inv_mapping
