@@ -14,7 +14,7 @@ class RWDefaultPerspective(Perspective):
     def create_style(self):
         self.stats['attr_str'] = self.stats.apply(self._format_label_str, axis=1)
         self.node_label = self.stats.set_index('activity')['attr_str'].to_dict()
-        for edge, label in dfg.dfg.items():
+        for edge, label in self.dfg.dfg.items():
             self.edge_color[edge] = "#000000"
             self.edge_penwidth[edge] = 1.0
             self.edge_label[edge] = str(label)
