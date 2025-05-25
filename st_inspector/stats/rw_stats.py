@@ -1,9 +1,11 @@
 import pandas as pd
+import time
 from .logging_config import logger
 
 
 
 def compute_stats_rw(inv_mapping):
+    start = time.time()
     result = []
     for activity, df in inv_mapping:
         if not 'bytes' in df.columns:
@@ -18,7 +20,7 @@ def compute_stats_rw(inv_mapping):
         df['bw'] = (df['bytes'] / df['duration'])*1e-3
         process_data_rate = df['bw'].mean()
         
-        count = df.shape[0]
+        count = int(df.shape[0])
         
         result.append({
             'activity': activity,
@@ -34,7 +36,8 @@ def compute_stats_rw(inv_mapping):
 
     # This should be moved to reports generator
     #result_df['attr_str'] = result_df.apply(format_attr_str, axis=1)
-    
+    end = time.time()
+    logger.info(f"[COMPUTE_STATS_RW] elapsed: {end - start:.4f} s")
     return result_df        
 
  

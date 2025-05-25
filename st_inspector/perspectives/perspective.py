@@ -50,7 +50,7 @@ class Perspective:
             graph.edge(start, activity, label=str(val))
 
         for edge, _ in self.dfg.dfg.items():
-            graph.edge(edge[0], edge[1], label=self.edge_label[edge], penwidth=str(self.edge_penwidth[edge]), color=dfg_styler.edge_color[edge])
+            graph.edge(edge[0], edge[1], label=self.edge_label[edge], penwidth=str(self.edge_penwidth[edge]), color=self.edge_color[edge])
 
         for activity, val in self.dfg.fm.items():
             graph.edge(activity, end, label=str(val))
