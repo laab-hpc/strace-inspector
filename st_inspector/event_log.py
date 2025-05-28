@@ -28,6 +28,7 @@ def prepare_event_log(data, use_pid_for_case=True):
     
     event_log = pd.concat(tmp, ignore_index=True)
     event_log = event_log.sort_values(by='time', ascending=True)
+    #event_log['time'] = event_log['time'].dt.strftime('%Y-%m-%d %H:%M:%S.%f')
 
     #event_log['time'] = pd.to_datetime(event_log['time'])
     
@@ -60,7 +61,8 @@ if __name__ == "__main__":
     parser = Parser(rw.ACCEPTED_CALLS, rw.complete, rw.unfinished, rw.resumed)   
     #log_paths = ['tests/logs/sample1.log','tests/logs/sample2.log','tests/logs/sample3.log'] 
     #log_paths = ['tests/logs/sample3.log'] 
-    log_paths = glob.glob('tests/logs/ior_mpiio_l0/*.st') # 96 logs
+    #log_paths = glob.glob('tests/logs/ior_mpiio_l0/*.st') # 96 logs
+    log_paths = ['tests/logs/vitb16_kebnekaise.st'] # 1 log
     #log_paths = ['tests/logs/empty.log','tests/logs/empty.log']
     #log_paths = []
     np_logs = 6

@@ -1,5 +1,6 @@
 import pandas as pd
 import time
+from datetime import timedelta
 from .logging_config import logger
 
 
@@ -19,6 +20,7 @@ def compute_stats_rw(inv_mapping):
         
         df['bw'] = (df['bytes'] / df['duration'])*1e-3
         process_data_rate = df['bw'].mean()
+        max_parallel = _get_max_parallel(df)
         
         count = int(df.shape[0])
         
@@ -28,6 +30,7 @@ def compute_stats_rw(inv_mapping):
             'total_kb': total_bytes,
             'process_data_rate': process_data_rate,
             'count': count,
+            'max_parallel': max_parallel
         })
         
         
@@ -40,27 +43,27 @@ def compute_stats_rw(inv_mapping):
     logger.info(f"[COMPUTE_STATS_RW] elapsed: {end - start:.4f} s")
     return result_df        
 
- 
-def format_attr_str(row):
-    # Format total_bytes
-    if row.total_bytes > 999999:
-        total_bytes_str = f"{row.total_bytes * 1e-6:.2f} GB"
-    elif row.total_bytes > 999:
-        total_bytes_str = f"{row.total_bytes * 1e-3:.2f} MB"
-    else:
-        total_bytes_str = f"{row.total_bytes:.2f} KB"
 
-    # Format process_data_rate
-    if row.process_data_rate > 999999:
-        process_data_rate_str = f"{row.process_data_rate * 1e-6:.2f} GB/s"
-    elif row.process_data_rate > 999:
-        process_data_rate_str = f"{row.process_data_rate * 1e-3:.2f} MB/s"
-    else:
-        process_data_rate_str = f"{row.process_data_rate:.2f} KB/s"
+def _get_max_parallel(df):
+    px = []
+    mp = 0
+    for row in df.itertuples():
+        start = row.time
+        end = start + timedelta(seconds=row.duration)
+        r = []
+        for x in px:
+            if start > x:
+                    r.append(x)
+        
+        for x in r:
+            px.remove(x)
 
-    return f"Load: {row.relative_duration:.2f} ({total_bytes_str})\nSF:(0,0) DR: {process_data_rate_str}"
-
-       
+        px.append(end)
+        if len(px) > mp:
+            mp = len(px)
+        #print(row,mp)
+    return mp 
+    
         
 
 if __name__ == "__main__":

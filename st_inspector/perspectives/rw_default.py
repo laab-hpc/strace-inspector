@@ -42,7 +42,7 @@ class RWDefaultPerspective(Perspective):
         else:
             process_data_rate_str = f"{row.process_data_rate:.2f} KB/s"
 
-        return f"{row.activity}\nLoad: {row.relative_duration:.2f} ({total_bytes_str})\n{row['count']}/[1,1]x{process_data_rate_str}"
+        return f"{row.activity}\nLoad: {row.relative_duration:.2f} ({total_bytes_str})\nDR: {row['max_parallel']}x{process_data_rate_str}"
        
     
     def _get_node_color(self, trans_count, min_trans_count, max_trans_count):
@@ -81,6 +81,7 @@ if __name__ == "__main__":
     perspective = RWDefaultPerspective(dfg, activity_log.inv_mapping)
     graph = perspective.prepare_digraph(rankdir='TD')
     print(graph)
-    #graph.render('sample_dfg', format='png', cleanup=True)
+    #svg_output = graph.pipe(format='svg').decode('utf-8')
+    graph.render('sample_dfg', format='png', cleanup=True)
     
     ## Next class sshould save digraph aas htnml and relevant data for plotly?

@@ -57,7 +57,7 @@ int main(int argc, char *argv[]) {
         "strace",
         "-f",
         "-e", trace_filter,
-        "-tt",
+        "-ttt",
         "-T",
         "-r",
         "-y",

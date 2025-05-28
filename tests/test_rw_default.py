@@ -27,6 +27,8 @@ if __name__ == "__main__":
     
     data = process_data(log_paths, parser, np_logs, np_parse)
     event_log = prepare_event_log(data, use_pid_for_case=False)
+    #print(event_log.dtypes)
+    
     activity_log = ActivityLog(event_log, np_logs*np_parse, f_swlibs)
     dfg = DFG(activity_log.activity_log)
     perspective = RWDefaultPerspective(dfg, activity_log.inv_mapping)

@@ -35,7 +35,12 @@ class ActivityLog:
         self.inv_mapping = df.groupby('activity')
         
         #self.activity_log = df[['case','activity']].groupby('case').agg(list)
-        df_ = pm4py.format_dataframe(df[['case', 'activity', 'time']].copy(),case_id='case',activity_key='activity',timestamp_key='time')
+        try:
+            df['time'] = pd.to_datetime(df['time'].astype(float), unit='s')
+        except ValueError:
+            logger.warning("[ACTIVITY_LOG] 'time' does not include date.")
+            pass
+        df_ = pm4py.format_dataframe(df[['case', 'activity', 'time']].copy(),case_id='case',activity_key='activity',timestamp_key='time')        
         self.activity_log = pm4py.convert_to_event_log(df_)
         del df_
         self.num_cases = len(self.activity_log)
@@ -73,7 +78,8 @@ if __name__ == "__main__":
     activity_log = ActivityLog(el, 18, f_swlibs)
     #print(activity_log.el)
     inv_map = activity_log.inv_mapping
-    print(inv_map.get_group('read+libzstd.so.1.4.4'))
+    # print(inv_map.get_group('read+libzstd.so.1.4.4'))
+    print(inv_map.get_group(next(iter(inv_map.groups))))
     
         
     al = activity_log.activity_log

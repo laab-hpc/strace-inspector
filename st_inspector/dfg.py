@@ -26,7 +26,7 @@ from .logging_config import logger
 
 class DFG:
     def __init__(self,activity_log):
-        start = time.time()        
+        start = time.time()
         self.dfg,self.im,self.fm = pm4py.discover_dfg(activity_log)
         end = time.time()
         logger.info(f"[DFG] elapsed: {end - start:.4f} s")    
