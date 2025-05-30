@@ -70,10 +70,19 @@ if __name__ == "__main__":
     from ..mappings.swlibs import f_swlibs
     from ..activity_log import ActivityLog
     from ..dfg import DFG
+    from ..mappings.pathstrings import f_pathstrings
+    paths = [
+        # ("/proj/nobackup/", "/proj"),
+        ("/home/", "/home"),
+        ("/dev/shm/", "/dev/shm"),
+        ("/sys/", "/sys"),
+        ("/proc/", "/proc"),
+    ]
 
         
     event_log = pd.read_pickle("tests/logs/sample_el.pkl")
-    activity_log = ActivityLog(event_log, 8, f_swlibs)
+    # activity_log = ActivityLog(event_log, 8, f_swlibs)
+    activity_log = ActivityLog(event_log, 8, f_pathstrings, paths=paths)
     del event_log  # Free memory if not needed anymore
 
     dfg = DFG(activity_log.activity_log)

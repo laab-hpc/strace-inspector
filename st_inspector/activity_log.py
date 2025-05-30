@@ -4,6 +4,7 @@ import numpy as np
 import multiprocessing as mp
 import pandas as pd
 import pm4py
+from functools import partial
 from .logging_config import logger
 
 class ActivityLog:
@@ -29,7 +30,8 @@ class ActivityLog:
         
         chunks = np.array_split(el, self.n_cpu)  
         with mp.Pool(processes=self.n_cpu) as pool:
-            results = pool.map(self._apply_mapping, chunks, **kwargs)    
+            func = partial(self._apply_mapping, **kwargs)
+            results = pool.map(func, chunks)    
         df = pd.concat(results, ignore_index=True)
         self.num_events = df.shape[0]
         self.inv_mapping = df.groupby('activity')
@@ -73,9 +75,19 @@ if __name__ == "__main__":
     
     import pandas as pd
     from .mappings.swlibs import f_swlibs
+    
+    from .mappings.pathstrings import f_pathstrings
+    paths = [
+        # ("/proj/nobackup/", "/proj"),
+        ("/home/", "/home"),
+        ("/dev/shm/", "/dev/shm"),
+        ("/sys/", "/sys"),
+        ("/proc/", "/proc"),
+    ]
         
     el = pd.read_pickle("tests/logs/sample_el.pkl")
-    activity_log = ActivityLog(el, 18, f_swlibs)
+    # activity_log = ActivityLog(el, 18, f_swlibs)
+    activity_log = ActivityLog(el, 4, f_pathstrings,paths=paths)
     #print(activity_log.el)
     inv_map = activity_log.inv_mapping
     # print(inv_map.get_group('read+libzstd.so.1.4.4'))

@@ -45,10 +45,20 @@ if __name__ == "__main__":
     
     import pandas as pd
     from .mappings.swlibs import f_swlibs
+    from .mappings.pathstrings import f_pathstrings
+    paths = [
+        ("/proj/nobackup/", "/proj"),
+        ("/home/", "/home"),
+        ("/dev/shm/", "/dev/shm"),
+        ("/sys/", "/sys"),
+        ("/proc/", "/proc"),
+    ]
+    
     from .activity_log import ActivityLog
         
     el = pd.read_pickle("tests/logs/sample_el.pkl")
-    activity_log = ActivityLog(el, 18, f_swlibs)
+    # activity_log = ActivityLog(el, 18, f_swlibs)
+    activity_log = ActivityLog(el, 4, f_pathstrings,paths=paths)
 
     dfg = DFG(activity_log.activity_log)
     print(dfg.dfg)
