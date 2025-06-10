@@ -269,15 +269,16 @@ if __name__ == "__main__":
     
     import logging
     logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-    from .parser import Parser
-    from . import rw
+    from .parser_control import ParserControl, Mode
+    # from . import rw
     
-    parser = Parser(rw.ACCEPTED_CALLS, rw.complete, rw.unfinished, rw.resumed)
+    parser = ParserControl(Mode.RW).parser
+    # parser = Parser(rw.ACCEPTED_CALLS, rw.complete, rw.unfinished, rw.resumed)
     
     #log_path = 'tests/logs/sample1.log'
-    #log_path = 'tests/logs/sample2.log'
+    log_path = 'tests/logs/sample2.log'
     # log_path = 'tests/logs/ior_mpiio_l0/mpiio_l0_jwc07n019.juwels_3184.st'
-    log_path = 'tests/logs/ior_mpiio_l0/mpiio_l0_jwc07n020.juwels_26117.st'
+    # log_path = 'tests/logs/ior_mpiio_l0/mpiio_l0_jwc07n020.juwels_26117.st'
     #log_path = 'tests/logs/empty.log'
     np = 4
     data = process_file(log_path,parser,np)

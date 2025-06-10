@@ -75,17 +75,15 @@ def _process_file_wrapper(results,idx,paths_chunk,parser,np):
 if __name__ == "__main__":
     import logging
     logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-    from .parser import Parser
-    from . import rw
+    from .parser_control import ParserControl, Mode
     import glob
     import time
     
-    parser = Parser(rw.ACCEPTED_CALLS, rw.complete, rw.unfinished, rw.resumed)
-    
+    parser = ParserControl(Mode.RW).parser
     #log_paths = ['tests/logs/empty.log','tests/logs/empty.log']
     #log_paths = []
-    #log_paths = ['tests/logs/sample1.log','tests/logs/sample2.log','tests/logs/sample3.log']
-    log_paths = glob.glob('tests/logs/ior_mpiio_l0/*.st') # 96 logs
+    log_paths = ['tests/logs/sample1.log','tests/logs/sample2.log','tests/logs/sample3.log']
+    # log_paths = glob.glob('tests/logs/ior_mpiio_l0/*.st') # 96 logs
     #np_logs = 9
     #np_parse = 5
     

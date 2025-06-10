@@ -53,16 +53,15 @@ if __name__ == "__main__":
     
 
     from .parsers.process_data import process_data
-    from .parsers.parser import Parser
-    from .parsers import rw
+    from .parsers.parser_control import ParserControl, Mode
     import glob
     import time
     
-    parser = Parser(rw.ACCEPTED_CALLS, rw.complete, rw.unfinished, rw.resumed)   
-    #log_paths = ['tests/logs/sample1.log','tests/logs/sample2.log','tests/logs/sample3.log'] 
+    parser = ParserControl(Mode.RW).parser
+    log_paths = ['tests/logs/sample1.log','tests/logs/sample2.log','tests/logs/sample3.log'] 
     #log_paths = ['tests/logs/sample3.log'] 
     #log_paths = glob.glob('tests/logs/ior_mpiio_l0/*.st') # 96 logs
-    log_paths = ['tests/logs/vitb16_kebnekaise.st'] # 1 log
+    # log_paths = ['tests/logs/vitb16_kebnekaise.st'] # 1 log
     #log_paths = ['tests/logs/empty.log','tests/logs/empty.log']
     #log_paths = []
     np_logs = 6
