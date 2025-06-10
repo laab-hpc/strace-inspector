@@ -8,7 +8,8 @@ class RWDefaultPerspective(Perspective):
         self.activities = list(inv_mapping.groups.keys())
         self.stats = compute_stats_rw(inv_mapping)
         #self.activity_ranks = compute_ranks(inv_mapping, n_cpu=8)
-        self.color_by = 'relative_duration'
+        # self.color_by = 'relative_duration'
+        self.color_by = 'total_kb'
         self.create_style()
    
     def create_style(self):
@@ -42,7 +43,10 @@ class RWDefaultPerspective(Perspective):
         else:
             process_data_rate_str = f"{row.process_data_rate:.2f} KB/s"
 
-        return f"{row.activity}\nLoad: {row.relative_duration:.2f} ({total_bytes_str})\nDR: {row['max_parallel']}x{process_data_rate_str}"
+        if 'mmap' in row.activity.split('+')[0]:
+            return f"{row.activity}\nLoad: {row.relative_duration:.2f} ({total_bytes_str})"
+        else:    
+            return f"{row.activity}\nLoad: {row.relative_duration:.2f} ({total_bytes_str})\nDR: {row['max_parallel']}x{process_data_rate_str}"
        
     
     def _get_node_color(self, trans_count, min_trans_count, max_trans_count):
@@ -71,12 +75,18 @@ if __name__ == "__main__":
     from ..activity_log import ActivityLog
     from ..dfg import DFG
     from ..mappings.pathstrings import f_pathstrings
+    # paths = [
+    #     # ("/proj/nobackup/", "/proj"),
+    #     ("/home/", "/home"),
+    #     ("/dev/shm/", "/dev/shm"),
+    #     ("/sys/", "/sys"),
+    #     ("/proc/", "/proc"),
+    # ]
+    
     paths = [
-        # ("/proj/nobackup/", "/proj"),
+        ("laab-foundationmodels/data/", "/proj/../falcon-40b"),
         ("/home/", "/home"),
         ("/dev/shm/", "/dev/shm"),
-        ("/sys/", "/sys"),
-        ("/proc/", "/proc"),
     ]
 
         
@@ -91,6 +101,6 @@ if __name__ == "__main__":
     graph = perspective.prepare_digraph(rankdir='TD')
     print(graph)
     #svg_output = graph.pipe(format='svg').decode('utf-8')
-    graph.render('sample_dfg', format='png', cleanup=True)
+    graph.render('sample_dfg', format='svg', cleanup=True)
     
     ## Next class sshould save digraph aas htnml and relevant data for plotly?

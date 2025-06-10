@@ -57,12 +57,13 @@ if __name__ == "__main__":
     import glob
     import time
     
-    parser = ParserControl(Mode.RW).parser
-    log_paths = ['tests/logs/sample1.log','tests/logs/sample2.log','tests/logs/sample3.log'] 
+    parser = ParserControl(Mode.RWM).parser
+    # log_paths = ['tests/logs/sample1.log','tests/logs/sample2.log','tests/logs/sample3.log'] 
     #log_paths = ['tests/logs/sample3.log'] 
     #log_paths = glob.glob('tests/logs/ior_mpiio_l0/*.st') # 96 logs
     # log_paths = ['tests/logs/vitb16_kebnekaise.st'] # 1 log
     #log_paths = ['tests/logs/empty.log','tests/logs/empty.log']
+    log_paths = ['tests/logs/stio.falcon_40b.st']
     #log_paths = []
     np_logs = 6
     np_parse = 3

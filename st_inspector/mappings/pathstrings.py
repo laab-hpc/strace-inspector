@@ -1,5 +1,7 @@
 def f_pathstrings(event, **kwargs):
     activity = None
+    if not event.filepath:
+        return activity
     for path in kwargs.get("paths", []):
         if path[0] in event.filepath:
             activity = f"{event.call}+{path[1]}"
@@ -8,6 +10,8 @@ def f_pathstrings(event, **kwargs):
 
 def f_pathstrings_fname(event, **kwargs):
     activity = None
+    if not event.filepath:
+        return activity
     for path in kwargs.get("paths", []):
         if path[0] in event.filepath:
             fname = event.filepath.split("/")[-1]

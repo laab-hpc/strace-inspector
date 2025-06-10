@@ -1,5 +1,6 @@
 from enum import Enum
 from .rw_parser import RWParser
+from .rwm_parser import RWMParser
 
 class Mode(Enum):
     RW = "rw"
@@ -27,6 +28,9 @@ class ParserControl:
         if mode == Mode.RW:
              self.parser = RWParser()
              self.accepted_calls = self.parser.accepted_calls
+        elif mode == Mode.RWM:
+            self.parser = RWMParser()
+            self.accepted_calls = self.parser.accepted_calls
              
         if not self.parser:
             raise ValueError(f"Unsupported mode: {mode}. Supported modes: {list(Mode)}")             
@@ -36,7 +40,7 @@ class ParserControl:
 if __name__ == "__main__":
     
     
-    parser = ParserControl(Mode.RW).parser
+    parser = ParserControl(Mode.RWM).parser
     print(parser.accepted_calls)
     
     
