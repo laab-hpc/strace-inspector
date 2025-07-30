@@ -10,7 +10,7 @@
 
 int main(int argc, char *argv[]) {
     if (argc < 2) {
-        fprintf(stderr, "Usage: %s <command> [args...]\n", argv[0]);
+        fprintf(stderr, "Usage: %s [-t TAG] <command> [args...]\n", argv[0]);
         return EXIT_FAILURE;
     }
 
@@ -30,6 +30,7 @@ int main(int argc, char *argv[]) {
         }
     }
 
+    int cmd_start = 1;
     // Get hostname
     char hostname[HOST_NAME_MAX + 1];
     if (gethostname(hostname, sizeof(hostname)) != 0) {
@@ -40,16 +41,10 @@ int main(int argc, char *argv[]) {
     // Construct full log path
     char log_path[PATH_MAX];
     snprintf(log_path, sizeof(log_path), "%s/stio.%s.st", log_dir, hostname);
-    //fprintf(stderr, "[strace_wrap] Logging to: %s\n", log_path);
-
 
     // Define syscall filter with I/O + network
-    // const char *trace_filter =
-    //     "trace=\%desc";
-
     const char *trace_filter =
-        "trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64,"
-        "openat";
+        "trace=read,write";
 
     // Define strace base and arguments
     const char *strace = "strace";
@@ -69,7 +64,8 @@ int main(int argc, char *argv[]) {
     int strace_argc = 12;
 
     // Allocate memory for full command
-    char **exec_args = malloc((strace_argc + argc) * sizeof(char *));
+    int user_argc = argc - cmd_start;
+    char **exec_args = malloc((strace_argc + user_argc + 1) * sizeof(char *));
     if (!exec_args) {
         perror("malloc");
         return EXIT_FAILURE;
@@ -81,13 +77,13 @@ int main(int argc, char *argv[]) {
     }
 
     // Append user's command and arguments
-    for (int i = 1; i < argc; ++i) {
-        exec_args[strace_argc + i - 1] = argv[i];
+    for (int i = 0; i < user_argc; ++i) {
+        exec_args[strace_argc + i] = argv[cmd_start + i];
     }
-    exec_args[strace_argc + argc - 1] = NULL;
+    exec_args[strace_argc + user_argc] = NULL;
 
     // Print full command
-    fprintf(stderr, "[STIO]  host=%s | pid=%d | Executing:", hostname, getpid());
+    fprintf(stderr, "[LAAB] STIO | host=%s | pid=%d | Executing:", hostname, getpid());
     for (int i = 0; exec_args[i] != NULL; ++i) {
         fprintf(stderr, " %s", exec_args[i]);
     }
