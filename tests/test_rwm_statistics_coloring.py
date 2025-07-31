@@ -7,11 +7,8 @@ if __name__ == "__main__":
     data_dir = sys.argv[1]
     
     dfg = DFG()
-    ready = dfg.restore(data_dir)
+    dfg.restore(data_dir)
     
-    if not ready:
-        print("DFG restoration failed. Please check the data directory.")
-        sys.exit(1)
         
     perspective = RWMStatisticsColoring(dfg)
     perspective.create_style()
