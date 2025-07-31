@@ -5,10 +5,10 @@ from .logging_config import logger
 
 
 
-def compute_stats_rw(inv_mapping):
+def compute_rwm_stats(inv_mapping):
     start = time.time()
     result = []
-    for activity, df in inv_mapping:
+    for activity, df in inv_mapping.items():
         if not 'bytes' in df.columns:
             logger.error(f"[COMPUTE_STATS_RW] Activity {activity} does not have 'bytes' column.")
             return None

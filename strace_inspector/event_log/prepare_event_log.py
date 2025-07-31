@@ -1,11 +1,13 @@
 import pandas as pd
 import time
+from .process_data import process_data
 from .logging_config import logger
 
-def prepare_event_log(data, use_pid_for_case=True):
+def prepare_event_log(log_paths,parser,np_logs=2, np_parse=2, use_pid_for_case=True):
     """
     Prepare Event log
     """
+    data = process_data(log_paths,parser,np_logs, np_parse)
     if not data:
         logger.error("[PREPARE_EVENT_LOG] No data was provided.")
         return None
@@ -28,9 +30,8 @@ def prepare_event_log(data, use_pid_for_case=True):
     
     event_log = pd.concat(tmp, ignore_index=True)
     event_log = event_log.sort_values(by='time', ascending=True)
-    #event_log['time'] = event_log['time'].dt.strftime('%Y-%m-%d %H:%M:%S.%f')
+    event_log['time'] =  pd.to_datetime(event_log['time'].astype(float), unit='s')
 
-    #event_log['time'] = pd.to_datetime(event_log['time'])
     
     end_time = time.perf_counter()
     elapsed = end_time - start_time

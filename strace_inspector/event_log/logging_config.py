@@ -1,2 +1,2 @@
 import logging
-logger = logging.getLogger('st_parser')
+logger = logging.getLogger('st_event_log')

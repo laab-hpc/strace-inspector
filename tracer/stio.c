@@ -15,9 +15,9 @@ int main(int argc, char *argv[]) {
     }
 
     // Get log directory from environment
-    const char *log_dir = getenv("ST_LOG_DIR");
+    const char *log_dir = getenv("LAAB_LOG_DIR");
     if (!log_dir) {
-        fprintf(stderr, "Environment variable ST_LOG_DIR is not set.\n");
+        fprintf(stderr, "Environment variable LAAB_LOG_DIR is not set.\n");
         return EXIT_FAILURE;
     }
 
@@ -30,7 +30,18 @@ int main(int argc, char *argv[]) {
         }
     }
 
+    // Parse optional -t TAG argument
+    const char *tag = "0";
     int cmd_start = 1;
+    if (argc >= 3 && strcmp(argv[1], "-t") == 0) {
+        tag = argv[2];
+        cmd_start = 3;
+        if (argc <= cmd_start) {
+            fprintf(stderr, "Error: Missing command after -t <TAG>\n");
+            return EXIT_FAILURE;
+        }
+    }
+
     // Get hostname
     char hostname[HOST_NAME_MAX + 1];
     if (gethostname(hostname, sizeof(hostname)) != 0) {
@@ -40,12 +51,12 @@ int main(int argc, char *argv[]) {
 
     // Construct full log path
     char log_path[PATH_MAX];
-    snprintf(log_path, sizeof(log_path), "%s/stio.%s.st", log_dir, hostname);
+    snprintf(log_path, sizeof(log_path), "%s/stio.%s.%s.st", log_dir, tag, hostname);
 
     // Define syscall filter with I/O + network
     const char *trace_filter =
         "trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64,"
-        "openat,open,mmap";
+        "openat,open";
 
     // Define strace base and arguments
     const char *strace = "strace";
@@ -84,7 +95,7 @@ int main(int argc, char *argv[]) {
     exec_args[strace_argc + user_argc] = NULL;
 
     // Print full command
-    fprintf(stderr, "[LAAB] STIO | host=%s | pid=%d | Executing:", hostname, getpid());
+    fprintf(stderr, "[LAAB] STIO | tag=%s | host=%s | pid=%d | Executing:", tag, hostname, getpid());
     for (int i = 0; exec_args[i] != NULL; ++i) {
         fprintf(stderr, " %s", exec_args[i]);
     }
@@ -98,3 +109,4 @@ int main(int argc, char *argv[]) {
     free(exec_args);
     return EXIT_FAILURE;
 }
+
