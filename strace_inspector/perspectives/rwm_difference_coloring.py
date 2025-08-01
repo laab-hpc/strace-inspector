@@ -36,4 +36,4 @@ class RWMDifferenceColoring(DifferenceColoring):
             process_data_rate_str = f"{row.process_data_rate:.2f} KB/s"
 
 
-        return f"{row.activity}\nLoad: {row.relative_duration:.2f} ({total_bytes_str})\nDR:{process_data_rate_str}\nRanks: {self.ranks[row.activity]['rank_str']}"
+        return f"{row.activity}\nLoad: {row.relative_duration:.2f} ({total_bytes_str})\nDR:{process_data_rate_str}\nnPRanks: {self.ranks[row.activity]['rank_str']}"
