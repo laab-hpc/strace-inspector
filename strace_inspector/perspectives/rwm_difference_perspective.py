@@ -1,20 +1,20 @@
 import pandas as pd
 from process_inspector.difference_coloring import DifferenceColoring
-from process_inspector.compute_partial_ranks import compute_partial_ranks
+from process_inspector.compute_ranks import compute_activity_ranks
 from .compute_rwm_stats import compute_rwm_stats
 
 
-class RWMDifferenceColoring(DifferenceColoring):
+class RWMDifferencePerspective(DifferenceColoring):
     def __init__(self,dfg1, dfg2, dfg_combined=None):
         super().__init__(dfg1, dfg2, dfg_combined)
-        self.ranks = None
+        self.activity_ranks = None
    
 
     def compute_stats(self, inv_mapping):
         self.stats = compute_rwm_stats(inv_mapping) #adds bw to inv_mapping
         if self.stats is None:
             raise ValueError("Failed to compute RWM statistics.")
-        self.ranks = compute_partial_ranks(inv_mapping, group_by='id', on='perf')
+        self.activity_ranks = compute_activity_ranks(inv_mapping, group_by='id', on='perf')
         
         
             
@@ -36,4 +36,5 @@ class RWMDifferenceColoring(DifferenceColoring):
             process_data_rate_str = f"{row.process_data_rate:.2f} KB/s"
 
 
-        return f"{row.activity}\nLoad: {row.relative_duration:.2f} ({total_bytes_str})\nDR:{process_data_rate_str}\nnPRanks: {self.ranks[row.activity]['rank_str']}"
+        return f"{row.activity}\nLoad: {row.relative_duration:.2f} ({total_bytes_str})\nDR:{process_data_rate_str}\nnPRanks: {self.activity_ranks[row.activity]['nranks']}"
+        #return f"<<B>{row.activity.rstrip()}</B><BR/>Load: {row.relative_duration:.2f} ({total_bytes_str})<BR/>DR: {process_data_rate_str}<BR/>nPRanks: {self.activity_ranks[row.activity]['nranks']}>"

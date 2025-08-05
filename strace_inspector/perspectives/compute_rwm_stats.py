@@ -19,9 +19,13 @@ def compute_rwm_stats(inv_mapping):
         
         total_bytes = df['bytes'].sum()*1e-3
         
-        df['bw'] = (df['bytes'] / df['duration'])*1e-3 #Kb/s
-        df['perf'] = np.where(df['bytes'] == 0, np.nan, (df['bytes'] / df['duration'])*1e-3) 
-        process_data_rate = df['bw'].mean()
+        # df['bw'] = (df['bytes'] / df['duration'])*1e-3 #Kb/s
+        df['perf'] = np.where(df['duration'] == 0, np.nan, (df['bytes'] / df['duration'])*1e-3)
+        # drop zero
+        df['perf'] = df['perf'].replace(0, np.nan)
+        #compute mean without nans
+        process_data_rate = df['perf'].mean()
+        # process_data_rate = df['bw'].mean()
         max_parallel = _get_max_parallel(df)
         
         count = int(df.shape[0])

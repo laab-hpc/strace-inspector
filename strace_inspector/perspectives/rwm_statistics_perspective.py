@@ -3,7 +3,7 @@ from process_inspector.statistics_coloring import StatisticsColoring
 from .compute_rwm_stats import compute_rwm_stats
 
 
-class RWMStatisticsColoring(StatisticsColoring):
+class RWMStatisticsPerspective(StatisticsColoring):
     def __init__(self,dfg):
         super().__init__(dfg)
         self.color_by = 'total_kb'
