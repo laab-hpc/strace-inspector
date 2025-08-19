@@ -1,9 +1,9 @@
 import pandas as pd
 import time
-from .process_data import process_data
+from .parsers.process_data import process_data
 from .logging_config import logger
 
-def prepare_event_log(log_paths,parser,np_logs=2, np_parse=2, use_pid_for_case=True):
+def prepare(log_paths,parser,np_logs=2, np_parse=2, use_pid_for_case=True):
     """
     Prepare Event log
     """
