@@ -9,15 +9,15 @@
 #include <sys/types.h>
 
 int main(int argc, char *argv[]) {
-    if (argc < 2) {
-        fprintf(stderr, "Usage: %s [-t TAG] <command> [args...]\n", argv[0]);
+    if (argc < 2 || strcmp(argv[1], "-h") == 0) {
+        fprintf(stderr, "Usage: %s [-t TAG] <command> [args...]\nSet path to log dir in the env ST_LOG_DIR.\n", argv[0]);
         return EXIT_FAILURE;
     }
 
     // Get log directory from environment
-    const char *log_dir = getenv("LAAB_LOG_DIR");
+    const char *log_dir = getenv("ST_LOG_DIR");
     if (!log_dir) {
-        fprintf(stderr, "Environment variable LAAB_LOG_DIR is not set.\n");
+        fprintf(stderr, "Environment variable ST_LOG_DIR is not set.\n");
         return EXIT_FAILURE;
     }
 
