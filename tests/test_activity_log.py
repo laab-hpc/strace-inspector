@@ -7,7 +7,7 @@ from strace_inspector.classifiers.pathstrings import f_pathstrings_toptwo
 import glob
 
 def test1():
-    log_dir = "examples/data/rw_ls_l/"
+    log_dir = "tests/traces/rw_ls_l/"
     
     if not log_dir[-1] == '/':
         log_dir += '/'
@@ -16,21 +16,23 @@ def test1():
     print(log_files)
     
     parser = ParserControl(Mode.RW).parser
-    event_data = prepare(log_files, parser, np_logs=2, np_parse=2, use_pid_for_case=True)
-    event_log = EventLog(event_data, case_key=['case'], order_key='time', obj_key='case')
+    event_data = prepare(log_files, parser, np_logs=2, np_parse=2)
+    event_log = EventLog(event_data, case_key=['cmd','hostname','pid'], order_key='time', obj_key='cmd')
     print(f"Num events: {event_log.n_events}, Num cases: {event_log.n_cases}, Num objects: {event_log.n_objs}")
     
-    activity_log = ActivityLog(event_log, 4, f_pathstrings_toptwo) 
+    activity_log = ActivityLog(event_log, f_pathstrings_toptwo) 
 
-    print(activity_log.activity_log)
-    activity_events = activity_log.activity_events
-    for activity, df in activity_events.items():
-        print(f"Activity: {activity}, DataFrame:\n {df}")
-        break  
+    for case, classified_trace in activity_log.c_event_log.items():
+        print(case)
+        print(classified_trace)
+        break
+    
+    print(activity_log.activity_language)
+    print(activity_log.activities)
     
         
-    print(f"Num activities: {activity_log.n_activities}, Num variants: {activity_log.n_variants}")
-    print("SUCCESS")
+    print(f"Num activities: {len(activity_log.activities)}, Num variants: {activity_log.n_variants}")
+    print("SUCCESS") 
 
 
 

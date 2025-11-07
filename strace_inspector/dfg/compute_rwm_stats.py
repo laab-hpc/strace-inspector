@@ -6,10 +6,10 @@ import numpy as np
 
 
 
-def compute_rwm_stats(activity_events):
+def compute_rwm_stats(reverse_maps):
     start = time.time()
     result = []
-    for activity, df in activity_events.items():
+    for activity, df in reverse_maps.activities_map.items():
         if not 'bytes' in df.columns:
             logger.error(f"[COMPUTE_STATS_RW] Activity {activity} does not have 'bytes' column.")
             return None

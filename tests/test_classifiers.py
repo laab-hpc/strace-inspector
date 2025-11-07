@@ -5,7 +5,7 @@ from strace_inspector.classifiers.pathstrings import f_pathstrings, f_pathstring
 import glob
 
 def test_f_swlibs():
-    log_dir = "examples/data/rw_ls_l/"
+    log_dir = "tests/traces/rw_ls_l/"
     
     if not log_dir[-1] == '/':
         log_dir += '/'
@@ -13,7 +13,7 @@ def test_f_swlibs():
     log_files = glob.glob(f'{log_dir}*.st')
     
     parser = ParserControl(Mode.RW).parser
-    event_data = prepare(log_files, parser, np_logs=2, np_parse=2, use_pid_for_case=True)
+    event_data = prepare(log_files, parser, np_logs=2, np_parse=2)
 
     event_data['el:activity'] = event_data.apply(lambda row: f_swlibs(row), axis=1)
     print(event_data.head())
@@ -21,7 +21,7 @@ def test_f_swlibs():
     
 def test_f_pathstrings():
     
-    log_dir = "examples/data/rw_ls_l/"
+    log_dir = "tests/traces/rw_ls_l/"
     
     if not log_dir[-1] == '/':
         log_dir += '/'
@@ -29,7 +29,7 @@ def test_f_pathstrings():
     log_files = glob.glob(f'{log_dir}*.st')
     
     parser = ParserControl(Mode.RW).parser
-    event_data = prepare(log_files, parser, np_logs=2, np_parse=2, use_pid_for_case=True)
+    event_data = prepare(log_files, parser, np_logs=2, np_parse=2)
     
     paths = [
         ("/usr/", "/usr/"),

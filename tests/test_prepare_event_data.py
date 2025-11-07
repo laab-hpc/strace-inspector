@@ -6,7 +6,7 @@ from strace_inspector.parsers.process_data import process_data
 import glob
 
 def _test_process_data():
-    log_dir = "examples/data/rw_ls_l/"
+    log_dir = "tests/traces/rw_ls_l/"
     
     if not log_dir[-1] == '/':
         log_dir += '/'
@@ -23,14 +23,14 @@ def _test_process_data():
 def __test_process_file():
    
     parser = ParserControl(Mode.RW).parser
-    log_path = 'examples/data/rw_ls_l/stio.0.jwc00n234.juwels.st'
+    log_path = 'tests/traces/rw_ls_l/stiorw.ls_l.jwc00n234.juwels.st'
     np = 4
     data = process_file(log_path,parser,np)
     print(data)
     print("SUCCESS")
 
 def test_prepare_event_data():
-    log_dir = "examples/data/rw_ls_l/"
+    log_dir = "tests/traces/rw_ls_l/"
     
     if not log_dir[-1] == '/':
         log_dir += '/'
@@ -39,7 +39,7 @@ def test_prepare_event_data():
     print(log_files)
     
     parser = ParserControl(Mode.RW).parser
-    event_data = prepare(log_files, parser, np_logs=2, np_parse=2, use_pid_for_case=True)
+    event_data = prepare(log_files, parser, np_logs=2, np_parse=2)
     
     print(event_data.head())
     

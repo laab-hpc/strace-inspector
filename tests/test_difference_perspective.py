@@ -14,18 +14,18 @@ def test1():
     parser = ParserControl(Mode.RW).parser
     
     
-    log_dir1 = "examples/data/rw_ls_l/"     
+    log_dir1 = "tests/traces/rw_ls_l/"    
     log_files1 = glob.glob(f'{log_dir1}*.st')
-    event_data = prepare(log_files1, parser, np_logs=2, np_parse=2, use_pid_for_case=True)
-    event_log = EventLog(event_data, case_key=['case'], order_key='time', obj_key='case')    
-    activity_log = ActivityLog(event_log, 4, f_pathstrings_toptwo) 
+    event_data = prepare(log_files1, parser, np_logs=2, np_parse=2)
+    event_log = EventLog(event_data, case_key=['cmd','hostname','pid'], order_key='time', obj_key='cmd')
+    activity_log = ActivityLog(event_log, f_pathstrings_toptwo) 
     dfg1 = DFG(activity_log)
     
-    log_dir2 = "examples/data/rw_ls/"     
+    log_dir2 = "tests/traces/rw_ls/"    
     log_files2 = glob.glob(f'{log_dir2}*.st')
-    event_data = prepare(log_files2, parser, np_logs=2, np_parse=2, use_pid_for_case=True)
-    event_log = EventLog(event_data, case_key=['case'], order_key='time', obj_key='case')    
-    activity_log = ActivityLog(event_log, 4, f_pathstrings_toptwo) 
+    event_data = prepare(log_files2, parser, np_logs=2, np_parse=2)
+    event_log = EventLog(event_data, case_key=['cmd','hostname','pid'], order_key='time', obj_key='cmd')    
+    activity_log = ActivityLog(event_log, f_pathstrings_toptwo) 
     dfg2 = DFG(activity_log)
     
 
@@ -33,7 +33,7 @@ def test1():
     perspective.create_style()
     graph = perspective.prepare_digraph(rankdir='TD')
     print(graph)
-    graph.render(os.path.join('tmp', 'dfg_diff'), format='svg', cleanup=True)
+    graph.render(os.path.join('tests/dfgs/', 'dfg_diff'), format='svg', cleanup=True)
     print("SUCCESS")
     
         

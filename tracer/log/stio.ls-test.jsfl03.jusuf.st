@@ -1,0 +1,44 @@
+1532462 1762526931.880143 (+     0.000110) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/etc/ld.so.cache", O_RDONLY|O_CLOEXEC) = 3</etc/ld.so.cache> <0.000017>
+1532462 1762526931.880545 (+     0.000405) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib64/libselinux.so.1", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libselinux.so.1> <0.000016>
+1532462 1762526931.880645 (+     0.000098) read(3</usr/lib64/libselinux.so.1>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0pp\0\0\0\0\0\0"..., 832) = 832 <0.000013>
+1532462 1762526931.883930 (+     0.000074) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib64/libcap.so.2", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libcap.so.2.48> <0.000018>
+1532462 1762526931.884028 (+     0.000099) read(3</usr/lib64/libcap.so.2.48>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0P'\0\0\0\0\0\0"..., 832) = 832 <0.000014>
+1532462 1762526931.887135 (+     0.000074) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib64/libc.so.6", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libc.so.6> <0.000022>
+1532462 1762526931.887249 (+     0.000115) read(3</usr/lib64/libc.so.6>, "\177ELF\2\1\1\3\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\220\227\2\0\0\0\0\0"..., 832) = 832 <0.000017>
+1532462 1762526931.887409 (+     0.000158) pread64(3</usr/lib64/libc.so.6>, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0"..., 784, 64) = 784 <0.000026>
+1532462 1762526931.887539 (+     0.000130) pread64(3</usr/lib64/libc.so.6>, "\4\0\0\0 \0\0\0\5\0\0\0GNU\0\2\0\0\300\4\0\0\0\3\0\0\0\0\0\0\0"..., 48, 848) = 48 <0.000015>
+1532462 1762526931.887627 (+     0.000087) pread64(3</usr/lib64/libc.so.6>, "\4\0\0\0\24\0\0\0\3\0\0\0GNU\084}\317\350a\266e\340\216\213\22c!_b"..., 68, 896) = 68 <0.000015>
+1532462 1762526931.887735 (+     0.000107) pread64(3</usr/lib64/libc.so.6>, "\6\0\0\0\4\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0@\0\0\0\0\0\0\0"..., 784, 64) = 784 <0.000015>
+1532462 1762526931.891119 (+     0.000067) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib64/libpcre2-8.so.0", O_RDONLY|O_CLOEXEC) = 3</usr/lib64/libpcre2-8.so.0.11.0> <0.000017>
+1532462 1762526931.891216 (+     0.000098) read(3</usr/lib64/libpcre2-8.so.0.11.0>, "\177ELF\2\1\1\0\0\0\0\0\0\0\0\0\3\0>\0\1\0\0\0\220$\0\0\0\0\0\0"..., 832) = 832 <0.000013>
+1532462 1762526931.892475 (+     0.001261) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/proc/filesystems", O_RDONLY|O_CLOEXEC) = 3</proc/filesystems> <0.000023>
+1532462 1762526931.892619 (+     0.000142) read(3</proc/filesystems>, "nodev\tsysfs\nnodev\ttmpfs\nnodev\tbd"..., 1024) = 421 <0.000026>
+1532462 1762526931.892735 (+     0.000115) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/proc/mounts", O_RDONLY|O_CLOEXEC) = 3</proc/1532462/mounts> <0.000029>
+1532462 1762526931.892873 (+     0.000137) read(3</proc/1532462/mounts>, "proc /proc proc rw,nosuid,nodev,"..., 1024) = 1024 <0.000051>
+1532462 1762526931.892993 (+     0.000120) read(3</proc/1532462/mounts>, "esize=2M 0 0\nmqueue /dev/mqueue "..., 1024) = 1024 <0.000051>
+1532462 1762526931.893117 (+     0.000126) read(3</proc/1532462/mounts>, ",mode=700 0 0\nbinfmt_misc /proc/"..., 1024) = 1024 <0.000050>
+1532462 1762526931.893231 (+     0.000110) read(3</proc/1532462/mounts>, "/largedata2 gpfs rw,nosuid,nodev"..., 1024) = 1024 <0.000051>
+1532462 1762526931.893343 (+     0.000112) read(3</proc/1532462/mounts>, "=7570,gid=7570,inode64 0 0\ntmpfs"..., 1024) = 1024 <0.000040>
+1532462 1762526931.893441 (+     0.000097) read(3</proc/1532462/mounts>, "=31360,inode64 0 0\ntmpfs /run/us"..., 1024) = 1024 <0.000039>
+1532462 1762526931.893540 (+     0.000099) read(3</proc/1532462/mounts>, "e64 0 0\ntmpfs /run/user/9307 tmp"..., 1024) = 513 <0.000026>
+1532462 1762526931.894324 (+     0.000784) read(3</proc/1532462/mounts>, "", 1024) = 0 <0.000014>
+1532462 1762526931.894573 (+     0.000065) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/share/locale/locale.alias", O_RDONLY|O_CLOEXEC) = 3</usr/share/locale/locale.alias> <0.000017>
+1532462 1762526931.894689 (+     0.000116) read(3</usr/share/locale/locale.alias>, "# Locale name alias data base.\n#"..., 4096) = 2998 <0.000013>
+1532462 1762526931.894776 (+     0.000086) read(3</usr/share/locale/locale.alias>, "", 4096) = 0 <0.000012>
+1532462 1762526931.894953 (+     0.000066) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib/locale/en_US.utf8/LC_IDENTIFICATION", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_IDENTIFICATION> <0.000016>
+1532462 1762526931.895154 (+     0.000202) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib64/gconv/gconv-modules.cache", O_RDONLY) = 3</usr/lib64/gconv/gconv-modules.cache> <0.000016>
+1532462 1762526931.895446 (+     0.000058) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib/locale/en_US.utf8/LC_MEASUREMENT", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_MEASUREMENT> <0.000016>
+1532462 1762526931.895678 (+     0.000056) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib/locale/en_US.utf8/LC_TELEPHONE", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_TELEPHONE> <0.000016>
+1532462 1762526931.895935 (+     0.000058) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib/locale/en_US.utf8/LC_ADDRESS", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_ADDRESS> <0.000016>
+1532462 1762526931.896172 (+     0.000056) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib/locale/en_US.utf8/LC_NAME", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_NAME> <0.000017>
+1532462 1762526931.896445 (+     0.000063) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib/locale/en_US.utf8/LC_PAPER", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_PAPER> <0.000017>
+1532462 1762526931.896728 (+     0.000070) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib/locale/en_US.utf8/LC_MESSAGES", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_MESSAGES> <0.000021>
+1532462 1762526931.896896 (+     0.000168) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib/locale/en_US.utf8/LC_MESSAGES/SYS_LC_MESSAGES", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_MESSAGES/SYS_LC_MESSAGES> <0.000021>
+1532462 1762526931.897187 (+     0.000060) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib/locale/en_US.utf8/LC_MONETARY", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_MONETARY> <0.000017>
+1532462 1762526931.897465 (+     0.000058) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib/locale/en_US.utf8/LC_COLLATE", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_COLLATE> <0.000016>
+1532462 1762526931.897710 (+     0.000057) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib/locale/en_US.utf8/LC_TIME", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_TIME> <0.000017>
+1532462 1762526931.897946 (+     0.000056) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib/locale/en_US.utf8/LC_NUMERIC", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/en_US.utf8/LC_NUMERIC> <0.000017>
+1532462 1762526931.898177 (+     0.000057) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, "/usr/lib/locale/en_US.utf8/LC_CTYPE", O_RDONLY|O_CLOEXEC) = 3</usr/lib/locale/C.utf8/LC_CTYPE> <0.000018>
+1532462 1762526931.898436 (+     0.000260) openat(AT_FDCWD</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer>, ".", O_RDONLY|O_NONBLOCK|O_CLOEXEC|O_DIRECTORY) = 3</p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer> <0.000042>
+1532462 1762526931.898819 (+     0.000383) write(1</dev/pts/48>, "bin  example.sh  log  Makefile\ts"..., 71) = 71 <0.000021>
+1532462 1762526931.899314 (+     0.000495) +++ exited with 0 +++

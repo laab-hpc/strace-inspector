@@ -5,7 +5,7 @@ from strace_inspector.event_data import prepare
 import glob
 
 def test1():
-    log_dir = "examples/data/rw_ls_l/"
+    log_dir = "tests/traces/rw_ls_l/"
     
     if not log_dir[-1] == '/':
         log_dir += '/'
@@ -14,11 +14,11 @@ def test1():
     print(log_files)
     
     parser = ParserControl(Mode.RW).parser
-    event_data = prepare(log_files, parser, np_logs=2, np_parse=2, use_pid_for_case=True)
-    event_log = EventLog(event_data, case_key=['case'], order_key='time', obj_key='case')
+    event_data = prepare(log_files, parser, np_logs=2, np_parse=2)
+    event_log = EventLog(event_data, case_key=['cmd','hostname','pid'], order_key='time', obj_key='cmd')
     
     i = 0
-    for case, trace in event_log.event_log:
+    for case, trace in event_log.event_traces.items():
             print(f"Case: {case}")
             print(trace)
             i += 1

@@ -51,7 +51,7 @@ int main(int argc, char *argv[]) {
 
     // Construct full log path
     char log_path[PATH_MAX];
-    snprintf(log_path, sizeof(log_path), "%s/stio.%s.%s.st", log_dir, tag, hostname);
+    snprintf(log_path, sizeof(log_path), "%s/stiorwm.%s.%s.st", log_dir, tag, hostname);
 
     // Define syscall filter with I/O + network
     const char *trace_filter =

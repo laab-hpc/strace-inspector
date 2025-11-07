@@ -4,17 +4,17 @@ import numpy as np
 from .compute_rwm_stats import compute_rwm_stats
 
 class StDFGStatisticsPerspective(DFGStatisticsPerspective):
-    def __init__(self,dfg, activity_events):    
-        super().__init__(dfg, activity_events)
+    def __init__(self,dfg, reverse_maps):
+        super().__init__(dfg, reverse_maps)
         self.color_by = "total_kb"
    
 
-    def _compute_stats(self, activity_events):
-        df = compute_rwm_stats(activity_events) 
+    def _compute_activities_stats(self, reverse_maps):
+        df = compute_rwm_stats(reverse_maps) 
         return df
         
             
-    def _format_label_str(self, row):
+    def _format_activity_label_str(self, row):
         # Format total_bytes
         if row.total_kb > 999999:
             total_bytes_str = f"{row.total_kb * 1e-6:.2f} GB"
