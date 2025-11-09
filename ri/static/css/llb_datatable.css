@@ -1,0 +1,22 @@
+/* Style the filter input fields */
+.interactiveTable .filters input {
+    width: 90%;
+    padding: 6px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.interactiveTable thead th {
+  position: sticky !important;
+  top: 0px;
+  font-weight: bold;
+  background-color: var(--fzj-color-blue);
+  border-color: var(--fzj-color-blue) !important;
+  color: #fff;
+  text-align: left !important;
+}
+
+.interactiveTable th input:not(:placeholder-shown) {
+  background-color: var(--fzj-color-green);
+}
