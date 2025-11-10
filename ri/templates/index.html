@@ -2,7 +2,7 @@
 
 {% block styles %}
 <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css">
-<link rel="stylesheet" href="{{ url_for('main.static', filename='css/llb_datatable.css') }}">
+<link rel="stylesheet" href="{{ url_for('main.static', filename='css/llb_dt_jsc.css') }}">
 <style>
     .start-btn{
         background-color: var(--fzj-color-gray);
@@ -34,7 +34,7 @@
       </h5>
     </div>
     <div class="card-body">
-      <table  class="interactiveTable display" style="width:100%;font-size: 14px;">
+      <table  id="st_table" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
         <thead>
             <tr>
                 <th>Directory</th>
@@ -59,7 +59,7 @@
 
 {% if trace_files %}
 <div class="container d-flex justify-content-center">
-    <a href="{{ url_for('main.event_log') }}" class="btn start-btn">
+    <a href="{{ url_for('main.configure') }}" class="btn start-btn">
         <img src="{{ url_for('main.static', filename='img/st_icon.svg') }}" alt="">
         Inspect
     </a>
@@ -82,5 +82,9 @@
 
 {% block scripts %}
     <script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
-    <script src="{{ url_for('main.static', filename='js/llb_datatable.js') }}"></script>
+    <script>
+          $(document).ready( function () {
+            $('#st_table').DataTable();
+          });
+    </script>
 {% endblock scripts %}

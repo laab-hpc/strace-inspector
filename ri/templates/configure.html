@@ -1,0 +1,327 @@
+{% extends 'base.html' %}
+
+{% block styles %}
+<link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css">
+<link rel="stylesheet" href="{{ url_for('main.static', filename='css/llb_dt_jsc.css') }}">
+<style>
+  .code-font {
+    font-family: "Courier New", Courier, monospace;
+  }
+  
+</style>
+{% endblock %}
+
+{% block title %}Strace Inspector{% endblock %}
+
+
+{% block navbar %}
+{% endblock navbar %}
+    
+{% block content %}
+<div class="container py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white" style="background-color: var(--fzj-color-blue);">
+      <h5 class="mb-0">Perspective</h5>
+    </div>
+    <div class="card-body" style="font-size: 16px;">
+        <table class="table table-borderless align-top">
+          <tr>
+            <td><strong>Case identifier: </strong></td>
+            <td class="code-font">command/host/pid</td>
+          </tr>
+          <tr>
+            <td><strong>Perspective: </strong></td>
+            <td class="code-font">
+                  <label><input type="radio" name="perspective" value="stats" checked> stats</label>
+                  &nbsp;&nbsp;&nbsp;
+                  <label><input type="radio" name="perspective" value="diff"> diff</label>
+                  &nbsp;&nbsp;
+                  <label><input type="radio" name="perspective" value="ranks"> ranks</label>
+
+            </td>
+          </tr>
+          <tr id="objectRow">
+            <td><strong>Object identifier: </strong></td>
+            <td class="code-font">
+                  <label><input type="radio" name="compare_by" value="command" checked> command</label>
+                  &nbsp;
+                  <label><input type="radio" name="compare_by" value="host"> host</label>
+            </td>
+          </tr>
+        </table>
+    </div>
+  </div>
+</div>
+
+
+<div class="container py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white d-flex justify-content-between" style="background-color: var(--fzj-color-blue);">
+      <h5 class="mb-0">
+        Filters
+      </h5>
+      <button id="toggleO1" class="btn btn-light" style="background-color: var(--fzj-color-gray);">set</button>
+    </div>
+    <div class="card-body">
+
+      <div class="row">
+        <div class="col-6">
+          <table id="cmd_table" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
+              <thead>
+                  <tr>
+                      <th>Command</th>
+                  </tr>
+                  <tr>
+                    <th><input class="o1" type="text" data-col="0" placeholder="filter"></th>
+                  </tr>
+              </thead>
+              <tbody>
+                {% if el_prepared %}
+                    {% for cmd in attrs['cmds'] %}
+                      <tr>
+                        <td>{{ cmd }}</td>
+                      </tr>
+                    {% endfor %}
+                {% endif %}
+              </tbody>
+            </table>
+        </div>
+
+        <div class="col-6">
+            <table id="host_table" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
+              <thead>
+                  <tr>
+                      <th>Host</th>
+                  </tr>
+                  <tr>
+                    <th><input class="o1" type="text" data-col="0" placeholder="filter"></th>
+                  </tr>
+              </thead>
+              <tbody>
+                {% if el_prepared %}
+                    {% for host in attrs['hostnames'] %}
+                      <tr>
+                        <td>{{ host }}</td>
+                      </tr>
+                    {% endfor %}
+                {% endif %}
+              </tbody>
+            </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white d-flex justify-content-between" style="background-color: var(--fzj-color-blue);">
+      <h5 class="mb-0">
+        Filters (RED)
+      </h5>
+      <button id="toggleO2" class="btn btn-light" style="background-color: var(--fzj-color-gray);">set</button>
+    </div>
+    <div class="card-body">
+
+      <div class="row">
+        <div class="col-6">
+          <table id="cmd_table_red" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
+              <thead>
+                  <tr>
+                      <th>Command</th>
+                  </tr>
+                  <tr>
+                    <th><input class="o2" type="text" data-col="0" placeholder="filter"></th>
+                  </tr>
+              </thead>
+              <tbody>
+                {% if el_prepared %}
+                    {% for cmd in attrs['cmds'] %}
+                      <tr>
+                        <td>{{ cmd }}</td>
+                      </tr>
+                    {% endfor %}
+                {% endif %}
+              </tbody>
+            </table>
+        </div>
+
+        <div class="col-6">
+            <table id="host_table_red" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
+              <thead>
+                  <tr>
+                      <th>Host</th>
+                  </tr>
+                  <tr>
+                    <th><input class="o2" type="text" data-col="0" placeholder="filter"></th>
+                  </tr>
+              </thead>
+              <tbody>
+                {% if el_prepared %}
+                    {% for host in attrs['hostnames'] %}
+                      <tr>
+                        <td>{{ host }}</td>
+                      </tr>
+                    {% endfor %}
+                {% endif %}
+              </tbody>
+            </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-4">
+  <div class="card shadow-sm border-0">
+      <div class="card-header text-white" style="background-color: var(--fzj-color-blue);">
+        <h5 class="mb-0">
+          Classifier
+        </h5>
+      </div>
+      <div class="card-body" style="font-size: 16px;">
+        Classifier radio buttons
+    </div>
+  </div>
+</div>
+
+{% endblock content %}
+
+{% block footer_left %}
+    {% if el_prepared %}
+        <span style="color: var(--fzj-color-green);"> Event-log successfully prepared</span>
+    {% else %}
+        <span style="color: var(--fzj-color-red);"> Error preparing event-log</span>
+    {% endif %}
+{% endblock footer_left %}
+
+{% block scripts %}
+    <script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
+    <script src="{{ url_for('main.static', filename='js/llb_datatable_filter.js') }}"></script>
+    <script>
+    $(document).ready( function () {
+
+            var table_cmd = $('#cmd_table').DataTable({
+                "orderCellsTop": true, 
+                "pageLength": 5,
+            });
+            
+            $.fn.dataTable.ext.search.push(makeDtFilter('#cmd_table'));
+
+            $('#cmd_table_wrapper').find('.dt-search').hide(); // hide the global search box
+            $('#cmd_table_wrapper').find('.dt-length').hide(); // hide the global search box
+            $('#cmd_table').find('thead input').on('keyup change', function () {
+                table_cmd.draw();
+            });
+
+            var table_host = $('#host_table').DataTable({
+                "orderCellsTop": true, 
+                "pageLength": 5,
+            });
+
+            $.fn.dataTable.ext.search.push(makeDtFilter('#host_table'));
+            $('#host_table_wrapper').find('.dt-search').hide(); // hide the global search box
+            $('#host_table_wrapper').find('.dt-length').hide(); // hide the global search box
+            $('#host_table').find('thead input').on('keyup change', function () {
+                table_host.draw();
+            });
+
+          
+
+          $('#toggleO1').on('click', function () {
+                var inputs = $('.o1');
+                var isDisabled = inputs.first().is(':disabled');
+                inputs.each(function() {
+                    // just check if disabled
+                    if (isDisabled) {
+                        $(this).prop('disabled', false);
+                    } else {
+                        $(this).prop('disabled', true);
+                    }
+                });
+                // update button text
+                if (isDisabled) {
+                    $('#toggleO1').text('set');
+                    $('.o1').css('background-color', 'white');
+                    $('#toggleO1').css('background-color', 'var(--fzj-color-gray)');
+                } else {
+                    $('#toggleO1').html('<i class="fas fa-redo" style="color: var(--fzj-color-blue);"></i>');
+                    $('#toggleO1').css('background-color', 'var(--fzj-color-green)');
+                    //set bg color of o1 elems light gray
+                    $('.o1').css('background-color', 'var(--fzj-color-gray)');
+                }
+                
+              });
+
+            
+            var table_cmd_red = $('#cmd_table_red').DataTable({
+                "orderCellsTop": true, 
+                "pageLength": 5,
+            });
+            
+            $.fn.dataTable.ext.search.push(makeDtFilter('#cmd_table_red'));
+
+            $('#cmd_table_red_wrapper').find('.dt-search').hide(); // hide the global search box
+            $('#cmd_table_red_wrapper').find('.dt-length').hide(); // hide the global search box
+            $('#cmd_table_red').find('thead input').on('keyup change', function () {
+                table_cmd_red.draw();
+            });
+
+            var table_host_red = $('#host_table_red').DataTable({
+                "orderCellsTop": true, 
+                "pageLength": 5,
+            });
+
+            $.fn.dataTable.ext.search.push(makeDtFilter('#host_table_red'));
+            $('#host_table_red_wrapper').find('.dt-search').hide(); // hide the global search box
+            $('#host_table_red_wrapper').find('.dt-length').hide(); // hide the global search box
+            $('#host_table_red').find('thead input').on('keyup change', function () {
+                table_host_red.draw();
+            });
+
+          
+
+            $('#toggleO2').on('click', function () {
+                var inputs = $('.o2');
+                var isDisabled = inputs.first().is(':disabled');
+                inputs.each(function() {
+                    // just check if disabled
+                    if (isDisabled) {
+                        $(this).prop('disabled', false);
+                    } else {
+                        $(this).prop('disabled', true);
+                    }
+                });
+                // update button text
+                if (isDisabled) {
+                    $('#toggleO2').text('set');
+                    $('.o2').css('background-color', 'white');
+                    $('#toggleO2').css('background-color', 'var(--fzj-color-gray)');
+                } else {
+                    $('#toggleO2').html('<i class="fas fa-redo" style="color: var(--fzj-color-blue);"></i>');
+                    $('#toggleO2').css('background-color', 'var(--fzj-color-green)');
+                    //set bg color of o1 elems light gray
+                    $('.o2').css('background-color', 'var(--fzj-color-gray)');
+                }
+                
+              });
+
+
+              function toggleObjectRow() {
+                const value = $('input[name="perspective"]:checked').val();
+                if (value === 'diff' || value === 'ranks') {
+                  $('#objectRow').show();
+                } else {
+                  $('#objectRow').hide();
+                }
+              }
+
+              // Bind listener
+              $('input[name="perspective"]').on('change', toggleObjectRow);
+
+              // Run once on load to set initial state
+              toggleObjectRow();
+
+    });
+    </script>
+{% endblock scripts %}

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataTables Example</title>
+
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+
+    <script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js"></script>
+
+</head>
+<body>
+    <h1>My DataTables Page</h1>
+    <table id="myTable" class="stripe hover cell-border order-column">
+        <thead>
+            <tr>
+                <th>Directory</th>
+                <th>File</th>
+                <th>size</th>
+            </tr>
+            <tr>
+                <th><input type="text" data-col="0" class="llb-dt-filter" placeholder="filter"></th>
+                <th><input type="text" data-col="1" class="llb-dt-filter" placeholder="filter"></th>
+                <th><input type="text" data-col="2" class="llb-dt-filter" placeholder="filter"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>/x/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
+                <td>stionw.ls.jwc00n236.juvels.st</td>
+                <td>5</td>
+            </tr>
+            <tr>
+                <td>/y/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
+                <td>stionw.ls.jwc00n234.juvels.st</td>
+                <td>6</td>
+            </tr>
+            <tr>
+                <td>/z/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
+                <td>stionw.ls.jwc00n234.juvels.stxx</td>
+                <td>6</td>
+            </tr>
+            <tr>
+                <td>/p/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
+                <td>stionw.ls.jwc00n236.juvels.st</td>
+                <td>7</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <table id="myTable2" class="stripe hover cell-border order-column">
+        <thead>
+            <tr>
+                <th>Directory</th>
+                <th>File</th>
+                <th>size</th>
+            </tr>
+            <tr>
+                <th><input type="text" data-col="0" class="llb-dt-filter2" placeholder="filter"></th>
+                <th><input type="text" data-col="1" class="llb-dt-filter2" placeholder="filter"></th>
+                <th><input type="text" data-col="2" class="llb-dt-filter2" placeholder="filter"></th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>/x/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
+                <td>stionw.ls.jwc00n236.juvels.st</td>
+                <td>5</td>
+            </tr>
+            <tr>
+                <td>/y/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
+                <td>stionw.ls.jwc00n234.juvels.st</td>
+                <td>6</td>
+            </tr>
+            <tr>
+                <td>/z/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
+                <td>stionw.ls.jwc00n234.juvels.stxx</td>
+                <td>6</td>
+            </tr>
+            <tr>
+                <td>/p/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
+                <td>stionw.ls.jwc00n236.juvels.st</td>
+                <td>7</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button id="toggleFilterBtn">Set</button>
+    <script src="{{ url_for('main.static', filename='js/llb_datatable_filter.js') }}"></script>
+    <script>
+
+        $(document).ready( function () {
+
+            var table = $('#myTable').DataTable({
+                "orderCellsTop": true, // needed when using multiple header rows (e.g, we have filter inputs in header). This will make sure sorting works on first header.
+                "paging": false, // disable pagination
+                "info": false, // disable bottom left "Showing x to y of z entries"
+                // "searching": false, // disable top right search box
+                // "scrollY": "100px",
+                // "pageLength": 2,
+                // "lengthMenu": [[2, 5, 10, 25, 50, -1],[2, 5, 10, 25, 50, "All"]] 
+            });
+
+            $.fn.dataTable.ext.search.push(makeDtFilter('#myTable')); // 1. add our custom filter function
+            $('#myTable_filter').hide(); // hide the default search box
+
+
+            $('.llb-dt-filter').on('keyup change', function () {
+                table.draw();
+            });
+
+            // $('.izz').on('keyup change', function () {
+            //     var columnIndex = $(this).parent().index();
+            //     table
+            //         .column(columnIndex)
+            //         .search(this.value)
+            //         .draw();
+            // });
+
+            // 3. Stop clicks in the filter row from triggering a sort
+            $('#myTable thead tr:eq(1) th').on('click', function (e) {
+                e.stopPropagation();
+            });
+
+            $('#toggleFilterBtn').on('click', function () {
+                var inputs = $('.fzz');
+                var isDisabled = inputs.first().is(':disabled');
+                inputs.each(function() {
+                    // just check if disabled
+                    if (isDisabled) {
+                        $(this).prop('disabled', false);
+                    } else {
+                        $(this).prop('disabled', true);
+                    }
+                });
+                // update button text
+                if (isDisabled) {
+                    $('#toggleFilterBtn').text('Set');
+                } else {
+                    $('#toggleFilterBtn').text('Update');
+                }
+            });
+
+            
+            var table2 = $('#myTable2').DataTable({
+                "orderCellsTop": true, // needed when using multiple header rows (e.g, we have filter inputs in header). This will make sure sorting works on first header.
+                "paging": false, // disable pagination
+                "info": false, // disable bottom left "Showing x to y of z entries"
+                // "searching": false, // disable top right search box
+                // "scrollY": "100px",
+                // "pageLength": 2,
+                // "lengthMenu": [[2, 5, 10, 25, 50, -1],[2, 5, 10, 25, 50, "All"]] 
+            });
+
+            $.fn.dataTable.ext.search.push(makeDtFilter('#myTable2')); // 1. add our custom filter function
+            $('#myTable2_filter').hide(); // hide the default search box
+
+
+            $('.llb-dt-filter2').on('keyup change', function () {
+                table2.draw();
+            });
+
+
+        } );
+
+        // $(document).ready( function () {
+        //     $('#myTable').DataTable({
+        //         "paging": false, // disable pagination
+        //         "info": false, // disable bottom left "Showing x to y of z entries"
+        //         "searching": false, // disable top right search box
+        //         "ordering": false // disable column sorting
+        //     });
+        // } );
+    </script>
+</body>
+</html>

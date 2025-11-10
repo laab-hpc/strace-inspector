@@ -1,5 +1,5 @@
 /* Style the filter input fields */
-.interactiveTable .filters input {
+.llb_dt_jsc thead input {
     width: 90%;
     padding: 6px;
     box-sizing: border-box;
@@ -7,7 +7,7 @@
     border-radius: 4px;
 }
 
-.interactiveTable thead th {
+.llb_dt_jsc thead th {
   position: sticky !important;
   top: 0px;
   font-weight: bold;
@@ -17,6 +17,6 @@
   text-align: left !important;
 }
 
-.interactiveTable th input:not(:placeholder-shown) {
+/* .llb_dt_jsc th input:not(:placeholder-shown) {
   background-color: var(--fzj-color-green);
-}
+} */

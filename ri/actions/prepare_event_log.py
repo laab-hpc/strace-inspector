@@ -13,14 +13,25 @@ def prepare_event_log(trace_files, mode):
         raise ValueError(f'This should not happen! Unsupported mode was passed: {mode}')
     
     event_data = prepare(trace_files, parser, np_logs=2, np_parse=2)
-    #TODO: obj key is not needed for preparing the event log
-    event_log = EventLog(event_data, case_key=['cmd','hostname','pid'], order_key='time', obj_key='cmd')
+    cmds = []
+    hostnames = []
     
-    if event_log.event_traces: 
+    # find unique elements in col 'cmd' and 'hostname'
+    if not event_data.empty:
+        cmds = event_data['cmd'].unique().tolist()
+        hostnames = event_data['hostname'].unique().tolist()
+    
+        #TODO: obj key is not needed for preparing the event log
+        event_log = EventLog(event_data, case_key=['cmd','hostname','pid'], order_key='time', obj_key='cmd')
+    
+
         attrs = {
             'n_cases': event_log.n_cases,
             'n_events': event_log.n_events,
+            'cmds': cmds,
+            'hostnames': hostnames
         }
+        
         return attrs, event_log
     else:
         raise ValueError('No event traces were found in the provided trace files.')

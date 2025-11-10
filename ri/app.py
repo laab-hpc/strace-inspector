@@ -15,6 +15,7 @@ bp = Blueprint(
 MODE = None
 TRACE_FILES = []
 EVENT_LOG = None
+EVENT_LOG_ATTRS = {}
 EVENT_LOG_PREPARED = False
 
 def get_traces(data_dir):
@@ -32,20 +33,26 @@ def get_traces(data_dir):
 def index():
     return render_template('index.html', mode=MODE, trace_files=TRACE_FILES)
 
-@bp.route('/event_log')
-def event_log():
+@bp.route('/configure')
+def configure():
     if not TRACE_FILES:
         return redirect(url_for('main.index'))
     
     global EVENT_LOG_PREPARED
+    global EVENT_LOG_ATTRS
+    attrs = {}
     if not EVENT_LOG_PREPARED:
         try:
-            attrs, EVENT_LOG = prepare_event_log(TRACE_FILES, MODE)
+            EVENT_LOG_ATTRS, EVENT_LOG = prepare_event_log(TRACE_FILES, MODE)
             EVENT_LOG_PREPARED = True
         except ValueError as e:
             EVENT_LOG_PREPARED = False
 
-    return render_template('event_log.html', mode=MODE, el_prepared=EVENT_LOG_PREPARED)
+    return render_template('configure.html', mode=MODE, el_prepared=EVENT_LOG_PREPARED, attrs=EVENT_LOG_ATTRS)
+
+@bp.route('/test')
+def test():
+    return render_template('test.html')
 
 app = Flask(__name__)
 
