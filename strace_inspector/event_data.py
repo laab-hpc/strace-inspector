@@ -18,8 +18,8 @@ def prepare(log_paths,parser,np_logs=2, np_parse=2):
 
     for log_name, df in data.items():
         if 'pid' in df.columns: #else it should be an empty dataframe
-            df['cmd'] = log_name.split('.')[1]  # extract command from log name
-            df['hostname'] = log_name.split('.')[2]
+            df['cmd'] = log_name.split('.')[1]+';'  # extract command from log name
+            df['hostname'] = log_name.split('.')[2]+';'
             tmp.append(df)
     
     if not tmp: # every df was empty

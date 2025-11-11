@@ -57,12 +57,13 @@ def construct_dfg():
     if not EVENT_LOG_PREPARED:
         return redirect(url_for('main.configure'))
     
-    dfg_path = process_dfg(EVENT_LOG, request.form)
+    dfg_path, msg = process_dfg(EVENT_LOG, request.form)
     
     if dfg_path is None:
-        return render_template('dfg.html', mode=MODE, dfg_constructed=False, dfg_path=None)
-    
-    return render_template('dfg.html', mode=MODE, dfg_constructed=True, dfg_path=dfg_path)
+        return render_template('errorConfigure.html', mode=MODE, msg=msg)
+            
+    return render_template('dfg.html', mode=MODE, dfg_path=dfg_path, msg=msg)
+
 
 @bp.route('/test')
 def test():

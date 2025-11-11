@@ -24,7 +24,7 @@
 
 <div class="container-fluid">
   
-  {% if dfg_constructed %}
+  {% if dfg_path %}
     <iframe src="{{ url_for('main.static', filename=dfg_path) }}" frameborder="0"></iframe>
   {% endif %}
     
@@ -35,10 +35,10 @@
 
 {% block footer_left %}
 
-    {% if dfg_constructed %}
-        <span style="color: var(--fzj-color-green);"> DFG successfully constructed</span>
+    {% if dfg_path %}
+        <span style="color: var(--fzj-color-green);"> {{ msg }}</span>
     {% else %}
-        <span style="color: var(--fzj-color-red);"> Error constructing DFG</span>
+        <span style="color: var(--fzj-color-red);"> {{ msg }} </span>
     {% endif %}
     
 {% endblock footer_left %}     
