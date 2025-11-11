@@ -8,6 +8,18 @@
     font-family: "Courier New", Courier, monospace;
   }
   
+  .start-btn{
+        background-color: var(--fzj-color-gray);
+        font-family:sans-serif
+  }
+  .start-btn:hover{
+      background-color: var(--fzj-color-green);
+  }
+
+  .start-btn img{
+      height: 30px;
+      width: 30px;
+  }
 </style>
 {% endblock %}
 
@@ -18,6 +30,8 @@
 {% endblock navbar %}
     
 {% block content %}
+
+<form action="{{ url_for('main.construct_dfg') }}" method="POST">
 <div class="container py-4">
   <div class="card shadow-sm border-0">
     <div class="card-header text-white" style="background-color: var(--fzj-color-blue);">
@@ -30,6 +44,14 @@
             <td class="code-font">command/host/pid</td>
           </tr>
           <tr>
+            <td><strong>Object identifier: </strong></td>
+            <td class="code-font">
+                  <label><input type="radio" name="obj_id" value="cmd" checked> command</label>
+                  &nbsp;
+                  <label><input type="radio" name="obj_id" value="hostname"> host</label>
+            </td>
+          </tr>
+          <tr>
             <td><strong>Perspective: </strong></td>
             <td class="code-font">
                   <label><input type="radio" name="perspective" value="stats" checked> stats</label>
@@ -38,14 +60,6 @@
                   &nbsp;&nbsp;
                   <label><input type="radio" name="perspective" value="ranks"> ranks</label>
 
-            </td>
-          </tr>
-          <tr id="objectRow">
-            <td><strong>Object identifier: </strong></td>
-            <td class="code-font">
-                  <label><input type="radio" name="compare_by" value="command" checked> command</label>
-                  &nbsp;
-                  <label><input type="radio" name="compare_by" value="host"> host</label>
             </td>
           </tr>
         </table>
@@ -60,19 +74,19 @@
       <h5 class="mb-0">
         Filters
       </h5>
-      <button id="toggleO1" class="btn btn-light" style="background-color: var(--fzj-color-gray);">set</button>
+      <!-- <button id="toggleO1" type="button" class="btn btn-light" style="background-color: var(--fzj-color-gray);">set</button> -->
     </div>
     <div class="card-body">
 
       <div class="row">
-        <div class="col-6">
+        <div id="cmd_div" class="col-6">
           <table id="cmd_table" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
               <thead>
                   <tr>
                       <th>Command</th>
                   </tr>
                   <tr>
-                    <th><input class="o1" type="text" data-col="0" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="0" placeholder="filter" name="cmd_filter"></th>
                   </tr>
               </thead>
               <tbody>
@@ -87,14 +101,14 @@
             </table>
         </div>
 
-        <div class="col-6">
+        <div id="host_div" class="col-6">
             <table id="host_table" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
               <thead>
                   <tr>
                       <th>Host</th>
                   </tr>
                   <tr>
-                    <th><input class="o1" type="text" data-col="0" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="0" placeholder="filter" name="host_filter"></th>
                   </tr>
               </thead>
               <tbody>
@@ -108,30 +122,15 @@
               </tbody>
             </table>
         </div>
-      </div>
-    </div>
-  </div>
-</div>
 
-<div class="container py-4">
-  <div class="card shadow-sm border-0">
-    <div class="card-header text-white d-flex justify-content-between" style="background-color: var(--fzj-color-blue);">
-      <h5 class="mb-0">
-        Filters (RED)
-      </h5>
-      <button id="toggleO2" class="btn btn-light" style="background-color: var(--fzj-color-gray);">set</button>
-    </div>
-    <div class="card-body">
-
-      <div class="row">
-        <div class="col-6">
+        <div id="cmd_div_red" class="col-6">
           <table id="cmd_table_red" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
               <thead>
                   <tr>
-                      <th>Command</th>
+                      <th>Command (Red)</th>
                   </tr>
                   <tr>
-                    <th><input class="o2" type="text" data-col="0" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="0" placeholder="filter" name="cmd_filter_red"></th>
                   </tr>
               </thead>
               <tbody>
@@ -146,14 +145,14 @@
             </table>
         </div>
 
-        <div class="col-6">
+        <div id="host_div_red" class="col-6">
             <table id="host_table_red" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
               <thead>
                   <tr>
-                      <th>Host</th>
+                      <th>Host (Red)</th>
                   </tr>
                   <tr>
-                    <th><input class="o2" type="text" data-col="0" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="0" placeholder="filter" name="host_filter_red"></th>
                   </tr>
               </thead>
               <tbody>
@@ -180,10 +179,32 @@
         </h5>
       </div>
       <div class="card-body" style="font-size: 16px;">
-        Classifier radio buttons
+        <table class="table table-borderless align-top">
+          <tr>
+            <td><strong>Select classifier: </strong></td>
+            <td class="code-font">
+                  <label><input type="radio" name="classifier" value="swlibs" checked> Software libraries</label>
+                  &nbsp;
+                  <label><input type="radio" name="classifier" value="jsc_fs"> JSC File systems</label>
+            </td>
+          </tr>
+        </table>
     </div>
   </div>
 </div>
+
+
+{% if el_prepared %}
+  <div class="container d-flex justify-content-center">
+    <button type="submit" class="btn start-btn">
+        <img src="{{ url_for('main.static', filename='img/st_icon.svg') }}" alt="">
+        Construct DFG
+    </button>
+</div>
+{% endif %}
+
+</form>
+  
 
 {% endblock content %}
 
@@ -226,33 +247,6 @@
                 table_host.draw();
             });
 
-          
-
-          $('#toggleO1').on('click', function () {
-                var inputs = $('.o1');
-                var isDisabled = inputs.first().is(':disabled');
-                inputs.each(function() {
-                    // just check if disabled
-                    if (isDisabled) {
-                        $(this).prop('disabled', false);
-                    } else {
-                        $(this).prop('disabled', true);
-                    }
-                });
-                // update button text
-                if (isDisabled) {
-                    $('#toggleO1').text('set');
-                    $('.o1').css('background-color', 'white');
-                    $('#toggleO1').css('background-color', 'var(--fzj-color-gray)');
-                } else {
-                    $('#toggleO1').html('<i class="fas fa-redo" style="color: var(--fzj-color-blue);"></i>');
-                    $('#toggleO1').css('background-color', 'var(--fzj-color-green)');
-                    //set bg color of o1 elems light gray
-                    $('.o1').css('background-color', 'var(--fzj-color-gray)');
-                }
-                
-              });
-
             
             var table_cmd_red = $('#cmd_table_red').DataTable({
                 "orderCellsTop": true, 
@@ -279,48 +273,52 @@
                 table_host_red.draw();
             });
 
-          
-
-            $('#toggleO2').on('click', function () {
-                var inputs = $('.o2');
-                var isDisabled = inputs.first().is(':disabled');
+            $('#toggleO1').on('click', function () {
+                var inputs = $('.o1');
+                var isDisabled = inputs.first().is('[readonly]');
                 inputs.each(function() {
                     // just check if disabled
                     if (isDisabled) {
-                        $(this).prop('disabled', false);
+                        $(this).prop('readonly', false);
                     } else {
-                        $(this).prop('disabled', true);
+                        $(this).prop('readonly', true);
                     }
                 });
                 // update button text
                 if (isDisabled) {
-                    $('#toggleO2').text('set');
-                    $('.o2').css('background-color', 'white');
-                    $('#toggleO2').css('background-color', 'var(--fzj-color-gray)');
+                    $('#toggleO1').text('set');
+                    $('.o1').css('background-color', 'white');
+                    $('#toggleO1').css('background-color', 'var(--fzj-color-gray)');
                 } else {
-                    $('#toggleO2').html('<i class="fas fa-redo" style="color: var(--fzj-color-blue);"></i>');
-                    $('#toggleO2').css('background-color', 'var(--fzj-color-green)');
+                    $('#toggleO1').html('<i class="fas fa-redo" style="color: var(--fzj-color-blue);"></i>');
+                    $('#toggleO1').css('background-color', 'var(--fzj-color-green)');
                     //set bg color of o1 elems light gray
-                    $('.o2').css('background-color', 'var(--fzj-color-gray)');
+                    $('.o1').css('background-color', 'var(--fzj-color-gray)');
                 }
                 
               });
 
+            function toggleSections() {
+              const obj_id = $('input[name="obj_id"]:checked').val();
+              const perspective = $('input[name="perspective"]:checked').val();
 
-              function toggleObjectRow() {
-                const value = $('input[name="perspective"]:checked').val();
-                if (value === 'diff' || value === 'ranks') {
-                  $('#objectRow').show();
-                } else {
-                  $('#objectRow').hide();
-                }
-              }
+              const isCmd = obj_id === 'cmd';
+              const isDiff = perspective === 'diff';
 
-              // Bind listener
-              $('input[name="perspective"]').on('change', toggleObjectRow);
+              // base sections
+              $('#cmd_div').toggle(isCmd).find(':input').prop('disabled', !isCmd);
+              $('#host_div').toggle(!isCmd).find(':input').prop('disabled', isCmd);
 
-              // Run once on load to set initial state
-              toggleObjectRow();
+              // diff sections
+              $('#cmd_div_red').toggle(isCmd && isDiff).find(':input').prop('disabled', !(isCmd && isDiff));
+              $('#host_div_red').toggle(!isCmd && isDiff).find(':input').prop('disabled', !(!isCmd && isDiff));
+            }
+
+            // Bind listeners
+            $('input[name="obj_id"], input[name="perspective"]').on('change', toggleSections);
+
+            // Run once on load
+            toggleSections();
 
     });
     </script>

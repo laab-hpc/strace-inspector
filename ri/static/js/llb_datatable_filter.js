@@ -13,14 +13,14 @@ function makeDtFilter(selector) {
                 continue;
             }
 
-            var rawVal = input.val().toLowerCase().trim();
+            var rawVal = input.val().toLowerCase().trimStart();
             if (!rawVal) continue; // skip empty filters
 
             // Each data corresponds to a row. Each index of data corresponds to a column
             var cellData = (data[colIdx] || '').toString().toLowerCase(); // cell value
 
             // Split by OR (|)
-            var orGroups = rawVal.split('|').map(v => v.trim());
+            var orGroups = rawVal.split('|').map(v => v.trimStart());
             var matchedAny = false;
 
             // For each OR group (each can contain multiple AND conditions)
@@ -36,7 +36,8 @@ function makeDtFilter(selector) {
 
                     // --- Text match ---
                     if (!filter.startsWith('>') && !filter.startsWith('<') && !filter.startsWith('=')) {
-                        if (cellData.includes(filter)) match = true;
+                        if (cellData.includes(filter)) 
+                            match = true;
                     }
 
                     // --- Numeric comparisons ---

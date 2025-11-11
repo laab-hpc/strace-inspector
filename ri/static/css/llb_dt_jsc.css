@@ -1,6 +1,6 @@
 /* Style the filter input fields */
 .llb_dt_jsc thead input {
-    width: 90%;
+    /* width: 90%; */
     padding: 6px;
     box-sizing: border-box;
     border: 1px solid #ccc;

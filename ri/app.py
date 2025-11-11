@@ -1,7 +1,8 @@
-from flask import Flask, Blueprint, render_template, redirect, url_for
+from flask import Flask, Blueprint, render_template, redirect, url_for, request
 import os
 import glob
 from actions.prepare_event_log import prepare_event_log
+from actions.construct_dfg import process_dfg
 
 bp = Blueprint(
     "main",
@@ -40,6 +41,7 @@ def configure():
     
     global EVENT_LOG_PREPARED
     global EVENT_LOG_ATTRS
+    global EVENT_LOG
     attrs = {}
     if not EVENT_LOG_PREPARED:
         try:
@@ -49,6 +51,18 @@ def configure():
             EVENT_LOG_PREPARED = False
 
     return render_template('configure.html', mode=MODE, el_prepared=EVENT_LOG_PREPARED, attrs=EVENT_LOG_ATTRS)
+
+@bp.route('/construct_dfg', methods=['POST'])
+def construct_dfg():
+    if not EVENT_LOG_PREPARED:
+        return redirect(url_for('main.configure'))
+    
+    dfg_path = process_dfg(EVENT_LOG, request.form)
+    
+    if dfg_path is None:
+        return render_template('dfg.html', mode=MODE, dfg_constructed=False, dfg_path=None)
+    
+    return render_template('dfg.html', mode=MODE, dfg_constructed=True, dfg_path=dfg_path)
 
 @bp.route('/test')
 def test():

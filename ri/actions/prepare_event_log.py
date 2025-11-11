@@ -18,7 +18,7 @@ def prepare_event_log(trace_files, mode):
     
     # find unique elements in col 'cmd' and 'hostname'
     if not event_data.empty:
-        cmds = event_data['cmd'].unique().tolist()
+        cmds = [cmd + ';' for cmd in event_data['cmd'].unique().tolist()]
         hostnames = event_data['hostname'].unique().tolist()
     
         #TODO: obj key is not needed for preparing the event log
