@@ -1,7 +1,7 @@
 from strace_inspector.parsers.parser_control import ParserControl, Mode
 from strace_inspector.event_data import prepare
 from strace_inspector.classifiers.swlibs import f_swlibs
-from strace_inspector.classifiers.pathstrings import f_pathstrings, f_pathstrings_fname, f_pathstrings_toptwo
+from strace_inspector.classifiers.pathstrings import f_pathstrings, f_pathstrings_fname, f_top_dir
 import glob
 
 def test_f_swlibs():
@@ -38,7 +38,7 @@ def test_f_pathstrings():
     ]
         
     for event in event_data.itertuples():
-        print(f'{f_pathstrings(event,paths=paths)}, {f_pathstrings_fname(event,paths=paths)}, {f_pathstrings_toptwo(event)} {f_pathstrings_toptwo(event,root_path='/usr/lib64')}')
+        print(f'{f_pathstrings(event,paths=paths)}, {f_pathstrings_fname(event,paths=paths)}, {f_top_dir(event)} {f_top_dir(event,root_path='/usr/lib64')}')
     
     print("SUCCESS")
     

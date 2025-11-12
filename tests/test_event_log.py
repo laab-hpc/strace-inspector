@@ -15,7 +15,7 @@ def test1():
     
     parser = ParserControl(Mode.RW).parser
     event_data = prepare(log_files, parser, np_logs=2, np_parse=2)
-    event_log = EventLog(event_data, case_key=['cmd','hostname','pid'], order_key='time', obj_key='cmd')
+    event_log = EventLog(event_data, case_key=['cmd', 'iter', 'hostname','pid'], order_key='time', obj_key='cmd')
     
     i = 0
     for case, trace in event_log.event_traces.items():

@@ -22,7 +22,7 @@ def prepare_event_log(trace_files, mode):
         hostnames = event_data['hostname'].unique().tolist()
     
         #TODO: obj key is not needed for preparing the event log
-        event_log = EventLog(event_data, case_key=['cmd','hostname','pid'], order_key='time', obj_key='cmd')
+        event_log = EventLog(event_data, case_key=['cmd','iter','hostname','pid'], order_key='time', obj_key='cmd')
     
 
         attrs = {

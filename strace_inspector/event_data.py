@@ -3,6 +3,9 @@ import time
 from .parsers.process_data import process_data
 from .logging_config import logger
 
+def prepare_meta_data():
+    pass
+
 def prepare(log_paths,parser,np_logs=2, np_parse=2):
     """
     Prepare Event data
@@ -19,7 +22,8 @@ def prepare(log_paths,parser,np_logs=2, np_parse=2):
     for log_name, df in data.items():
         if 'pid' in df.columns: #else it should be an empty dataframe
             df['cmd'] = log_name.split('.')[1]+';'  # extract command from log name
-            df['hostname'] = log_name.split('.')[2]+';'
+            df['iter'] = log_name.split('.')[2]+';'
+            df['hostname'] = log_name.split('.')[3]+';'
             tmp.append(df)
     
     if not tmp: # every df was empty

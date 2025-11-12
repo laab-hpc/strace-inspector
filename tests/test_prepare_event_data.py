@@ -23,7 +23,7 @@ def _test_process_data():
 def __test_process_file():
    
     parser = ParserControl(Mode.RW).parser
-    log_path = 'tests/traces/rw_ls_l/stiorw.ls_l.jwc00n234.juwels.st'
+    log_path = 'tests/traces/rw_ls_l/stiorw.ls_l.0.jsfc095.st'
     np = 4
     data = process_file(log_path,parser,np)
     print(data)

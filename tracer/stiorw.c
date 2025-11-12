@@ -10,7 +10,11 @@
 
 int main(int argc, char *argv[]) {
     if (argc < 2 || strcmp(argv[1], "-h") == 0) {
-        fprintf(stderr, "Usage: %s [-t TAG] <command> [args...]\nSet path to log dir in the env ST_LOG_DIR.\n", argv[0]);
+        fprintf(stderr,
+            "Usage: %s [-t TAG] [-i ITER] <command> [args...]\n"
+            "Set path to log dir in the env ST_LOG_DIR.\n"
+            "Defaults: TAG=x, ITER=0\n",
+            argv[0]);
         return EXIT_FAILURE;
     }
 
@@ -30,16 +34,27 @@ int main(int argc, char *argv[]) {
         }
     }
 
-    // Parse optional -t TAG argument
-    const char *tag = "0";
+    // Default values
+    const char *tag = "x";
+    const char *iter = "0";
+
+    // Parse optional args
     int cmd_start = 1;
-    if (argc >= 3 && strcmp(argv[1], "-t") == 0) {
-        tag = argv[2];
-        cmd_start = 3;
-        if (argc <= cmd_start) {
-            fprintf(stderr, "Error: Missing command after -t <TAG>\n");
-            return EXIT_FAILURE;
+    while (cmd_start < argc) {
+        if (strcmp(argv[cmd_start], "-t") == 0 && cmd_start + 1 < argc) {
+            tag = argv[cmd_start + 1];
+            cmd_start += 2;
+        } else if (strcmp(argv[cmd_start], "-i") == 0 && cmd_start + 1 < argc) {
+            iter = argv[cmd_start + 1];
+            cmd_start += 2;
+        } else {
+            break;
         }
+    }
+
+    if (cmd_start >= argc) {
+        fprintf(stderr, "Error: Missing command after options.\n");
+        return EXIT_FAILURE;
     }
 
     // Get hostname
@@ -49,15 +64,14 @@ int main(int argc, char *argv[]) {
         return EXIT_FAILURE;
     }
 
-    // Construct full log path
+    // Construct full log path: stiorw.<tag>.<iter>.<hostname>.st
     char log_path[PATH_MAX];
-    snprintf(log_path, sizeof(log_path), "%s/stiorw.%s.%s.st", log_dir, tag, hostname);
+    snprintf(log_path, sizeof(log_path), "%s/stiorw.%s.%s.%s.st", log_dir, tag, iter, hostname);
 
-    // Define syscall filter with I/O + network
-    const char *trace_filter =
-        "trace=read,write";
+    // Define syscall filter
+    const char *trace_filter = "trace=read,write";
 
-    // Define strace base and arguments
+    // Base strace arguments
     const char *strace = "strace";
     const char *strace_args[] = {
         "strace",
@@ -74,7 +88,7 @@ int main(int argc, char *argv[]) {
     };
     int strace_argc = 12;
 
-    // Allocate memory for full command
+    // Combine strace + user command
     int user_argc = argc - cmd_start;
     char **exec_args = malloc((strace_argc + user_argc + 1) * sizeof(char *));
     if (!exec_args) {
@@ -82,25 +96,22 @@ int main(int argc, char *argv[]) {
         return EXIT_FAILURE;
     }
 
-    // Populate strace arguments
-    for (int i = 0; i < strace_argc; ++i) {
+    for (int i = 0; i < strace_argc; ++i)
         exec_args[i] = (char *)strace_args[i];
-    }
 
-    // Append user's command and arguments
-    for (int i = 0; i < user_argc; ++i) {
+    for (int i = 0; i < user_argc; ++i)
         exec_args[strace_argc + i] = argv[cmd_start + i];
-    }
+
     exec_args[strace_argc + user_argc] = NULL;
 
-    // Print full command
-    fprintf(stderr, "[LAAB] STIO | tag=%s | host=%s | pid=%d | Executing:", tag, hostname, getpid());
-    for (int i = 0; exec_args[i] != NULL; ++i) {
+    // Print command info
+    fprintf(stderr, "[ST] STIO | tag=%s | iter=%s | host=%s | pid=%d | Executing:",
+            tag, iter, hostname, getpid());
+    for (int i = 0; exec_args[i] != NULL; ++i)
         fprintf(stderr, " %s", exec_args[i]);
-    }
     fprintf(stderr, "\n");
 
-    // Execute strace-wrapped command
+    // Execute
     execvp(strace, exec_args);
 
     // Only reached on error
@@ -108,4 +119,3 @@ int main(int argc, char *argv[]) {
     free(exec_args);
     return EXIT_FAILURE;
 }
-
