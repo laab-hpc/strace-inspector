@@ -1,4 +1,4 @@
-from .process_file import process_file, get_chunks
+from .parse_file import parse_file, get_chunks
 import os
 from pathlib import Path
 import multiprocessing as mp
@@ -6,7 +6,7 @@ from datetime import datetime
 import time
 from .logging_config import logger
 
-def process_data(log_paths, parser, np_logs, np_parse):
+def parse_files(log_paths, parser, np_logs, np_parse):
     """
     Read and parse multiple log files, returning a list of parsed syscall data.
     """
@@ -64,43 +64,10 @@ def _process_file_wrapper(results,idx,paths_chunk,parser,np):
         log_name = Path(log_path).name
         log_size = os.path.getsize(log_path)
         try:
-            df = process_file(log_path, parser, np)
+            df = parse_file(log_path, parser, np)
         except Exception as e:
             logger.error(f"[READ_LOGS] Error parsing log file {log_name}: {e}")
             df = None
         data.append((log_name, log_size, df))
     results[idx] = data
-    
-
-if __name__ == "__main__":
-    import logging
-    logging.basicConfig(level=logging.INFO, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-    from .parser_control import ParserControl, Mode
-    import glob
-    import time
-    
-    parser = ParserControl(Mode.RW).parser
-    #log_paths = ['tests/logs/empty.log','tests/logs/empty.log']
-    #log_paths = []
-    log_paths = ['tests/logs/sample1.log','tests/logs/sample2.log','tests/logs/sample3.log']
-    # log_paths = glob.glob('tests/logs/ior_mpiio_l0/*.st') # 96 logs
-    #np_logs = 9
-    #np_parse = 5
-    
-    np_logs = 6
-    np_parse = 3
-    np = np_logs * np_parse
-    
-    start_time = time.perf_counter()
-    
-    data = process_data(log_paths,parser,np_logs, np_parse)
-    
-    end_time = time.perf_counter()
-    elapsed = end_time - start_time
-    
-    
-    for k,v in data.items():
-        print(k,v.shape)
-        
-    print(f"Num procs: {np}, Elapsed time: {elapsed:.2f} seconds")
     

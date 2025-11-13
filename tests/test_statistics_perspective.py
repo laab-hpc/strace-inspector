@@ -1,8 +1,8 @@
-from process_inspector.event_log import EventLog
+
 from process_inspector.activity_log import ActivityLog
 from process_inspector.dfg.reverse_maps import DFGReverseMaps
 from strace_inspector.parsers.parser_control import ParserControl, Mode
-from strace_inspector.event_data import prepare
+from strace_inspector.prepare_data import Data
 from strace_inspector.classifiers.pathstrings import f_top_dir
 from process_inspector.dfg.dfg import DFG
 import glob
@@ -17,9 +17,9 @@ def test1():
     
     log_dir1 = "tests/traces/rw_ls_l/"
     log_files1 = glob.glob(f'{log_dir1}*.st')
-    event_data = prepare(log_files1, parser, np_logs=2, np_parse=2)
-    event_log = EventLog(event_data, case_key=['cmd','iter','hostname','pid'], order_key='time', obj_key='cmd')
-    activity_log = ActivityLog(event_log, f_top_dir) 
+    data = Data(log_files1, parser, n_workers=4)
+    data.prepare(case_key=['cmd','iter','hostname','pid'])
+    activity_log = ActivityLog(data.event_log, f_top_dir) 
     dfg = DFG(activity_log)
     reverse_maps = DFGReverseMaps(activity_log)
     

@@ -150,7 +150,7 @@ def _resolve_and_merge(results):
         data.extend(result.data)
     return data,num_unresolved   
 
-def process_file(log_path,parser,np):
+def parse_file(log_path,parser,np):
     """
     Read and parse a strace log file in parallel using `np` processed.
 
@@ -265,22 +265,4 @@ def process_file(log_path,parser,np):
     
     return data
 
-if __name__ == "__main__":
-    
-    import logging
-    logging.basicConfig(level=logging.DEBUG, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
-    from .parser_control import ParserControl, Mode
-    # from . import rw
-    
-    parser = ParserControl(Mode.RW).parser
-    # parser = Parser(rw.ACCEPTED_CALLS, rw.complete, rw.unfinished, rw.resumed)
-    
-    #log_path = 'tests/logs/sample1.log'
-    log_path = 'tests/logs/sample2.log'
-    # log_path = 'tests/logs/ior_mpiio_l0/mpiio_l0_jwc07n019.juwels_3184.st'
-    # log_path = 'tests/logs/ior_mpiio_l0/mpiio_l0_jwc07n020.juwels_26117.st'
-    #log_path = 'tests/logs/empty.log'
-    np = 4
-    data = process_file(log_path,parser,np)
-    print(data)
     

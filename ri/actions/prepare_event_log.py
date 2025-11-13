@@ -1,7 +1,6 @@
 
-from process_inspector.event_log import EventLog
 from strace_inspector.parsers.parser_control import ParserControl, Mode
-from strace_inspector.event_data import prepare
+from strace_inspector.prepare_data import Data
 
 def prepare_event_log(trace_files, mode):
 
@@ -12,22 +11,20 @@ def prepare_event_log(trace_files, mode):
     else:
         raise ValueError(f'This should not happen! Unsupported mode was passed: {mode}')
     
-    event_data = prepare(trace_files, parser, np_logs=2, np_parse=2)
+    data = Data(trace_files, parser, n_workers=4) 
     cmds = []
     hostnames = []
     
     # find unique elements in col 'cmd' and 'hostname'
-    if not event_data.empty:
-        cmds = event_data['cmd'].unique().tolist()
-        hostnames = event_data['hostname'].unique().tolist()
+    if not data.event_data.empty:
+        cmds = data.event_data['cmd'].unique().tolist()
+        hostnames = data.event_data['hostname'].unique().tolist()
+        data.prepare(case_key=['cmd','iter','hostname','pid'])
     
-        #TODO: obj key is not needed for preparing the event log
-        event_log = EventLog(event_data, case_key=['cmd','iter','hostname','pid'], order_key='time', obj_key='cmd')
+        event_log = data.event_log
     
 
         attrs = {
-            'n_cases': event_log.n_cases,
-            'n_events': event_log.n_events,
             'cmds': cmds,
             'hostnames': hostnames
         }
