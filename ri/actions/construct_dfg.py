@@ -8,6 +8,7 @@ from process_inspector.dfg.difference_perspective import DFGDifferencePerspectiv
 from actions.classifiers import jsc_fs_classifier, swlibs_classifier
 
 import os
+import json
 
 import warnings
 warnings.filterwarnings(
@@ -15,34 +16,13 @@ warnings.filterwarnings(
     message="The behavior of DataFrame concatenation with empty or all-NA entries is deprecated",
     category=FutureWarning,
 )
-
-def parse_filter_str(filter_string):
-    filters = [x.split('&') for x in filter_string.split('|')]
-    return filters
-    
-
-def get_filters(request_form):
-    filters_green = {}
-    filters_red = {}
-
-    for req, val in request_form.items():
-        if val == '':
-            continue
-        if "_filter_red" in req:
-            key = req.split('_filter_red')[0]
-            filters_red[key] = parse_filter_str(val)
-        elif "_filter" in req:
-            key = req.split('_filter')[0]
-            filters_green[key] = parse_filter_str(val)
-            
-    return filters_green, filters_red
                   
-
 
 def process_dfg(event_log, request_form):
     
+    # print(request_form)
+    
     perspective = request_form.get('perspective', 'stats')
-    obj = request_form.get('obj_id')
     classifier_tag = request_form.get('classifier')
     
     if classifier_tag == 'jsc_fs':
@@ -52,14 +32,15 @@ def process_dfg(event_log, request_form):
     
     filters = {}
     if perspective == 'stats':
-        filters, _ = get_filters(request_form)
-        return construct_dfg_stats(event_log, classifier, filters)
+        selected_cmds = json.loads(request_form.get('selected_cmds'))
+        return construct_dfg_stats(event_log, classifier, selected_cmds)
         
     elif perspective == 'diff':
-        filters_green, filters_red = get_filters(request_form)
-        if filters_green == filters_red:
+        selected_cmds = request_form.get('selected_cmds')
+        selected_cmds_red = request_form.get('selected_cmds_red')
+        if selected_cmds == selected_cmds_red:
             return None, "Green and Red filters cannot be the same for DFG diff. Set appropriate filters or use a different perspective."
-        return construct_dfg_diff(event_log, classifier, filters_green, filters_red )
+        return construct_dfg_diff(event_log, classifier, json.loads(selected_cmds), json.loads(selected_cmds_red))
     elif perspective == 'ranks':
         # To be implemented
         return None, "DFG ranks perspective is not yet implemented."
@@ -67,8 +48,8 @@ def process_dfg(event_log, request_form):
         return None, "Unknown perspective selected."
                     
     
-def construct_dfg_stats(event_log, classifier, filters):
-    activity_log = ActivityLog(event_log, classifier, filters=filters)
+def construct_dfg_stats(event_log, classifier, selected_cmds):
+    activity_log = ActivityLog(event_log, classifier, selected_cmds=selected_cmds)
 
     if not activity_log.c_event_log:
         return None, "All traces were filtered out. Apply appropriate filters."
@@ -82,16 +63,17 @@ def construct_dfg_stats(event_log, classifier, filters):
     graph = perspective.prepare_digraph(rankdir='LR')
     
     dfg_filename = 'dfg_stats'
-    graph.render(os.path.join('static/downloads', dfg_filename), format='svg', cleanup=True)
-    
-    if os.path.exists(os.path.join('static/downloads', dfg_filename + '.svg')):
-        return 'downloads/' + dfg_filename + '.svg', "DFG constructed successfully."
-    
+    try:
+        graph.render(os.path.join('static/downloads', dfg_filename), format='svg', cleanup=True)
+        if os.path.exists(os.path.join('static/downloads', dfg_filename + '.svg')):
+            return 'downloads/' + dfg_filename + '.svg', "DFG constructed successfully."
+    except Exception as e:
+        print(f"Error rendering DFG: {e}")
     return None, "Error saving the DFG file."  
 
-def construct_dfg_diff(event_log, classifier, filters_green, filters_red):
-    activity_log_green = ActivityLog(event_log, classifier, filters=filters_green)
-    activity_log_red = ActivityLog(event_log, classifier, filters=filters_red)
+def construct_dfg_diff(event_log, classifier, selected_cmds_green, selected_cmds_red):
+    activity_log_green = ActivityLog(event_log, classifier, selected_cmds=selected_cmds_green)
+    activity_log_red = ActivityLog(event_log, classifier, selected_cmds=selected_cmds_red)
 
     if not activity_log_green.c_event_log:
         return None, "All traces were filtered out in green and (or) red filters. Apply appropriate filters."
@@ -107,10 +89,14 @@ def construct_dfg_diff(event_log, classifier, filters_green, filters_red):
     graph = perspective.prepare_digraph(rankdir='LR')
     
     dfg_filename = 'dfg_diff'
-    graph.render(os.path.join('static/downloads', dfg_filename), format='svg', cleanup=True)
     
-    if os.path.exists(os.path.join('static/downloads', dfg_filename + '.svg')):
-        return 'downloads/' + dfg_filename + '.svg', "DFG diff constructed successfully."
+    try:
+        graph.render(os.path.join('static/downloads', dfg_filename), format='svg', cleanup=True)
+    
+        if os.path.exists(os.path.join('static/downloads', dfg_filename + '.svg')):
+            return 'downloads/' + dfg_filename + '.svg', "DFG diff constructed successfully."
+    except Exception as e:
+        print(f"Error rendering DFG diff: {e}")
 
     # To be implemented: Diff perspective
     return None, "Error saving the DFG file."

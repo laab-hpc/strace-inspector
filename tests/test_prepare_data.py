@@ -45,8 +45,11 @@ def test_prepare_data():
     
     print(data.event_data.head())
     
-    data.prepare(case_key=['cmd','iter','hostname','pid'])
+    data.prepare()
     print(data.case_meta_data)
+    print(data.obj_meta_data['cmd']) # an entry per iter
+    print(data.obj_meta_data['hostname']) # an entry per cmd, iter
+    print(data.obj_meta_data['iter']) # an entry per hostname, cmd
     
     i = 0
     for case, trace in data.event_log.items():

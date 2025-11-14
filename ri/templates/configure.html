@@ -40,16 +40,8 @@
     <div class="card-body" style="font-size: 16px;">
         <table class="table table-borderless align-top">
           <tr>
-            <td><strong>Case identifier: </strong></td>
+            <td><strong>Trace identifier: </strong></td>
             <td class="code-font">command/iter/host/pid</td>
-          </tr>
-          <tr>
-            <td><strong>Object identifier: </strong></td>
-            <td class="code-font">
-                  <label><input type="radio" name="obj_id" value="cmd" checked> command</label>
-                  &nbsp;
-                  <label><input type="radio" name="obj_id" value="hostname"> host</label>
-            </td>
           </tr>
           <tr>
             <td><strong>Perspective: </strong></td>
@@ -74,92 +66,68 @@
       <h5 class="mb-0">
         Filters
       </h5>
-      <!-- <button id="toggleO1" type="button" class="btn btn-light" style="background-color: var(--fzj-color-gray);">set</button> -->
+      <a href="{{ url_for('main.box_plots') }}" class="btn btn-sm btn-light" style="background-color: var(--fzj-color-gray);">see all data points</a>
     </div>
     <div class="card-body">
 
       <div class="row">
-        <div id="cmd_div" class="col-6">
+        <div id="cmd_div" class="col-8">
           <table id="cmd_table" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
               <thead>
                   <tr>
+                      <th></th>
                       <th>Command</th>
+                      <th>Duration per iter (s)</th>
+                      <th>I/O per iter (MB)</th>
                   </tr>
                   <tr>
-                    <th><input class="o1" type="text" data-col="0" placeholder="filter" name="cmd_filter"></th>
+                    <th><input type="checkbox" id="select_all_cmd"></th>
+                    <th><input class="o1" type="text" data-col="1" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="2" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="3" placeholder="filter"></th>
                   </tr>
               </thead>
               <tbody>
-                {% if el_prepared %}
-                    {% for cmd in attrs['cmds'] %}
+                {% if data_prepared %}
+                    {% for cmd,val in attrs.items() %}
                       <tr>
+                        <td><input type="checkbox" class="cmd-select" value="{{ cmd }}"></td>
                         <td>{{ cmd }}</td>
+                        <td>{{ val['avg_sys_dur'] | round(3) }}</td>
+                        <td>{{ (val['avg_bytes'] / (1024 * 1024)) | round(3) }}</td>
                       </tr>
                     {% endfor %}
                 {% endif %}
               </tbody>
             </table>
         </div>
+      </div>
 
-        <div id="host_div" class="col-6" style="display: none;" >
-            <table id="host_table" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
-              <thead>
-                  <tr>
-                      <th>Host</th>
-                  </tr>
-                  <tr>
-                    <th><input class="o1" type="text" data-col="0" placeholder="filter" name="hostname_filter"></th>
-                  </tr>
-              </thead>
-              <tbody>
-                {% if el_prepared %}
-                    {% for host in attrs['hostnames'] %}
-                      <tr>
-                        <td>{{ host }}</td>
-                      </tr>
-                    {% endfor %}
-                {% endif %}
-              </tbody>
-            </table>
-        </div>
-
-        <div id="cmd_div_red" class="col-6" style="display: none;">
+      <div class="row py-4">
+        <div id="cmd_div_red" class="col-8" style="display: none;">
           <table id="cmd_table_red" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
               <thead>
                   <tr>
+                      <th></th>
                       <th>Command (Red)</th>
+                      <th>Duration per iter (s)</th>
+                      <th>I/O per iter (MB)</th>
                   </tr>
                   <tr>
-                    <th><input class="o1" type="text" data-col="0" placeholder="filter" name="cmd_filter_red"></th>
+                     <th><input type="checkbox" id="select_all_cmd_red"></th>
+                    <th><input class="o1" type="text" data-col="1" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="2" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="3" placeholder="filter"></th>
                   </tr>
               </thead>
               <tbody>
-                {% if el_prepared %}
-                    {% for cmd in attrs['cmds'] %}
+                {% if data_prepared %}
+                    {% for cmd,val in attrs.items() %}
                       <tr>
+                        <td><input type="checkbox" class="cmd-select-red" value="{{ cmd }}"></td>
                         <td>{{ cmd }}</td>
-                      </tr>
-                    {% endfor %}
-                {% endif %}
-              </tbody>
-            </table>
-        </div>
-
-        <div id="host_div_red" class="col-6" style="display: none;">
-            <table id="host_table_red" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
-              <thead>
-                  <tr>
-                      <th>Host (Red)</th>
-                  </tr>
-                  <tr>
-                    <th><input class="o1" type="text" data-col="0" placeholder="filter" name="hostname_filter_red"></th>
-                  </tr>
-              </thead>
-              <tbody>
-                {% if el_prepared %}
-                    {% for host in attrs['hostnames'] %}
-                      <tr>
-                        <td>{{ host }}</td>
+                        <td>{{ val['avg_sys_dur'] | round(3) }}</td>
+                        <td>{{ (val['avg_bytes'] / (1024 * 1024)) | round(3) }}</td>
                       </tr>
                     {% endfor %}
                 {% endif %}
@@ -194,13 +162,15 @@
 </div>
 
 
-{% if el_prepared %}
+{% if data_prepared %}
   <div class="container d-flex justify-content-center">
+    <input type="hidden" name="selected_cmds" id="selected_cmds">
+    <input type="hidden" name="selected_cmds_red" id="selected_cmds_red">
     <button type="submit" class="btn start-btn">
         <img src="{{ url_for('main.static', filename='img/st_icon.svg') }}" alt="">
         Construct DFG
     </button>
-</div>
+  </div>
 {% endif %}
 
 </form>
@@ -209,10 +179,10 @@
 {% endblock content %}
 
 {% block footer_left %}
-    {% if el_prepared %}
-        <span style="color: var(--fzj-color-green);"> Event-log successfully prepared</span>
+    {% if data_prepared %}
+        <span style="color: var(--fzj-color-green);"> Data successfully prepared</span>
     {% else %}
-        <span style="color: var(--fzj-color-red);"> Error preparing event-log</span>
+        <span style="color: var(--fzj-color-red);"> Error preparing data</span>
     {% endif %}
 {% endblock footer_left %}
 
@@ -235,18 +205,6 @@
                 table_cmd.draw();
             });
 
-            var table_host = $('#host_table').DataTable({
-                "orderCellsTop": true, 
-                "pageLength": 5,
-            });
-
-            $.fn.dataTable.ext.search.push(makeDtFilter('#host_table'));
-            $('#host_table_wrapper').find('.dt-search').hide(); // hide the global search box
-            $('#host_table_wrapper').find('.dt-length').hide(); // hide the global search box
-            $('#host_table').find('thead input').on('keyup change', function () {
-                table_host.draw();
-            });
-
             
             var table_cmd_red = $('#cmd_table_red').DataTable({
                 "orderCellsTop": true, 
@@ -261,64 +219,57 @@
                 table_cmd_red.draw();
             });
 
-            var table_host_red = $('#host_table_red').DataTable({
-                "orderCellsTop": true, 
-                "pageLength": 5,
-            });
-
-            $.fn.dataTable.ext.search.push(makeDtFilter('#host_table_red'));
-            $('#host_table_red_wrapper').find('.dt-search').hide(); // hide the global search box
-            $('#host_table_red_wrapper').find('.dt-length').hide(); // hide the global search box
-            $('#host_table_red').find('thead input').on('keyup change', function () {
-                table_host_red.draw();
-            });
-
-            $('#toggleO1').on('click', function () {
-                var inputs = $('.o1');
-                var isDisabled = inputs.first().is('[readonly]');
-                inputs.each(function() {
-                    // just check if disabled
-                    if (isDisabled) {
-                        $(this).prop('readonly', false);
-                    } else {
-                        $(this).prop('readonly', true);
-                    }
-                });
-                // update button text
-                if (isDisabled) {
-                    $('#toggleO1').text('set');
-                    $('.o1').css('background-color', 'white');
-                    $('#toggleO1').css('background-color', 'var(--fzj-color-gray)');
-                } else {
-                    $('#toggleO1').html('<i class="fas fa-redo" style="color: var(--fzj-color-blue);"></i>');
-                    $('#toggleO1').css('background-color', 'var(--fzj-color-green)');
-                    //set bg color of o1 elems light gray
-                    $('.o1').css('background-color', 'var(--fzj-color-gray)');
-                }
-                
-              });
-
             function toggleSections() {
-              const obj_id = $('input[name="obj_id"]:checked').val();
               const perspective = $('input[name="perspective"]:checked').val();
 
-              const isCmd = obj_id === 'cmd';
               const isDiff = perspective === 'diff';
 
-              // base sections
-              $('#cmd_div').toggle(isCmd).find(':input').prop('disabled', !isCmd);
-              $('#host_div').toggle(!isCmd).find(':input').prop('disabled', isCmd);
-
               // diff sections
-              $('#cmd_div_red').toggle(isCmd && isDiff).find(':input').prop('disabled', !(isCmd && isDiff));
-              $('#host_div_red').toggle(!isCmd && isDiff).find(':input').prop('disabled', !(!isCmd && isDiff));
+              $('#cmd_div_red').toggle(isDiff).find(':input').prop('disabled', !(isDiff));
             }
 
             // Bind listeners
-            $('input[name="obj_id"], input[name="perspective"]').on('change', toggleSections);
+            $('input[name="perspective"]').on('change', toggleSections);
 
             // Run once on load
             toggleSections();
+
+            // Select all for CMD table
+            $('#select_all_cmd').on('click', function () {
+                const checked = this.checked;
+
+                // Only affect visible rows (respect filtering + paging)
+                $('#cmd_table').DataTable().rows({ search: 'applied' }).every(function () {
+                    $(this.node()).find('.cmd-select').prop('checked', checked);
+                });
+            });
+
+            // Select all for CMD RED table
+            $('#select_all_cmd_red').on('click', function () {
+                const checked = this.checked;
+                // Only affect visible rows (respect filtering + paging)
+                $('#cmd_table_red').DataTable().rows({ search: 'applied' }).every(function () {
+                    $(this.node()).find('.cmd-select-red').prop('checked', checked);
+                });
+            });
+
+            // On submit, gather selected commands from BOTH tables
+            $('form').on('submit', function(e) {
+                const selected = [];
+                const selected_red = [];
+
+                // Collect checkboxes from both tables
+                document.querySelectorAll('.cmd-select:checked').forEach(cb => {
+                    selected.push(cb.value);
+                });
+
+                document.querySelectorAll('.cmd-select-red:checked').forEach(cb => {
+                    selected_red.push(cb.value);
+                });
+
+                $('#selected_cmds').val(JSON.stringify(selected));
+                $('#selected_cmds_red').val(JSON.stringify(selected_red));
+            });
 
     });
     </script>

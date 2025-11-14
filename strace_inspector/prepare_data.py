@@ -3,9 +3,46 @@ import time
 from .parsers.parse_files import parse_files
 from .logging_config import logger
 
+def aggregate_by_group(df, group_by_cols, key_col):
+    """
+    Aggregate df by the given columns and return a dict
+    indexed by key_col.
+
+    The output contains:
+    - sys_dur: list of aggregated sys_dur values
+    - bytes: list of aggregated bytes
+    - avg_sys_dur: mean of sys_dur list
+    - avg_bytes:   mean of bytes list
+    """
+
+    # Aggregate
+    grouped_totals = (
+        df.groupby(group_by_cols)
+        .agg(
+            sys_dur=("sys_dur", "sum"),
+            bytes=("bytes", "sum")
+        )
+    )
+
+    result = {}
+
+    # Index is a MultiIndex based on group_by_cols
+    for key_value, group in grouped_totals.groupby(level=key_col):
+        sys_list = group["sys_dur"].tolist()
+        bytes_list = group["bytes"].tolist()
+
+        result[key_value] = {
+            "sys_dur": sys_list,
+            "bytes": bytes_list,
+            "avg_sys_dur": sum(sys_list) / len(sys_list) if sys_list else 0.0,
+            "avg_bytes":   sum(bytes_list) / len(bytes_list) if bytes_list else 0.0,
+        }
+
+    return result
 
 class Data:
     def __init__(self, log_paths, parser, n_workers=4):
+        self.case_key = ['cmd','iter','hostname','pid']
         self.event_log = None
         self.case_meta_data = None
         self.obj_meta_data = None
@@ -47,27 +84,50 @@ class Data:
         
         return event_data        
                 
-    def prepare(self, case_key):
+    def prepare(self):
         self.event_log = {}
         self.case_meta_data = {}
-        grouped = self.event_data.groupby(case_key)
+        grouped = self.event_data.groupby(self.case_key)
         md = []
         for case, event_trace in grouped:
-            md.append(self.compute_case_meta_data(event_trace))
+            md.append(self._compute_case_meta_data(event_trace))
             event_trace['time'] = pd.to_datetime(event_trace['time'].astype(float), unit='s')
             self.event_log[case] = event_trace
         self.case_meta_data = pd.DataFrame(md, index=self.event_log.keys())
+        self.obj_meta_data = self._compute_obj_meta_data(self.case_meta_data)
         self.event_data = None  # free memory
             
     
-    def compute_case_meta_data(self, event_trace):
+    def _compute_case_meta_data(self, event_trace):
         return {
-            'time': float(event_trace['time'].iloc[-1]) - float(event_trace['time'].iloc[0]),
+            'sys_dur': float(event_trace['time'].iloc[-1]) - float(event_trace['time'].iloc[0]),
             'bytes': event_trace['bytes'].sum(),
             'hostname': event_trace['hostname'].iloc[0],
-            'cmd': event_trace['cmd'].iloc[0]
+            'cmd': event_trace['cmd'].iloc[0],
+            'iter': event_trace['iter'].iloc[0],
         }
     
-    def set_obj(self, obj_key):
-        pass
 
+
+    def _compute_obj_meta_data(self, case_meta_data):
+        df = case_meta_data.copy()
+
+        obj_meta_data = {
+            "cmd": aggregate_by_group(
+                df,
+                group_by_cols=["cmd", "iter"],
+                key_col="cmd"
+            ),
+            "hostname": aggregate_by_group(
+                df,
+                group_by_cols=["hostname", "cmd", "iter"],
+                key_col="hostname"
+            ),
+            "iter": aggregate_by_group(
+                df,
+                group_by_cols=["iter", "cmd"],
+                key_col="iter"
+            ),
+        }
+
+        return obj_meta_data
