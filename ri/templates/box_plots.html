@@ -1,15 +1,7 @@
 {% extends 'base.html' %}
 
 {% block styles %}
-<style>
-    .btn{
-        font-family:sans-serif;
-        background-color: var(--fzj-color-gray);
-    }
-    .btn:hover{
-        background-color: #CECECE;
-    }
-</style>
+<link rel="stylesheet" href="{{ url_for('main.static', filename='css/llb_download_btn.css') }}">
 {% endblock %}
 
 {% block title %}Strace Inspector{% endblock %}
@@ -21,10 +13,12 @@
 {% block content %}
 
 <div class="container mt-5">
-
-Box plots
-
+<div id="svgWrapper" class="download-container" style="position: relative; display: inline-block;">
+    <p><strong>Commands vs system duration</strong></p>
+    <svg id="svg1"></svg>
+    <div class="download-btn" id="downloadBtn"><i class="fa-solid fa-download"></i></div>
 </div>   
+</div>
 
 
 {% endblock content %}
@@ -33,4 +27,20 @@ Box plots
 {% endblock footer_left %}     
 
 {% block scripts %}
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script src="{{ url_for('main.static', filename='js/pr_boxplot.js') }}"></script>
+    <script>
+        const dataFromJinja = {{ data_dict | tojson }};
+        renderPRBoxplot(dataFromJinja, {
+            svgId:"#svg1",
+            showOutliers: true, 
+            xlabel: ' duration (s)',
+            rowHeight: 70,
+            yTickSize: 16,});
+
+        // Download SVG functionality
+        document.getElementById("downloadBtn").addEventListener("click", () => {
+            saveSvg(document.getElementById("svg1"), "figure.svg");
+        });
+    </script>
 {% endblock scripts %}

@@ -3,6 +3,7 @@ import os
 import glob
 from actions.prepare_data import prepare_data
 from actions.construct_dfg import process_dfg
+import numpy as np
 
 bp = Blueprint(
     "main",
@@ -66,12 +67,34 @@ def box_plots():
     if not DATA_PREPARED:
         return redirect(url_for('main.configure'))
     
-    print(DATA.obj_meta_data)
-    return render_template('box_plots.html', mode=MODE, attrs=DATA.obj_meta_data)
+    # print(DATA.obj_meta_data)
+    data_dict = {}
+    for k, v in DATA.obj_meta_data['cmd'].items():
+        data_dict[k[:-1]] = v['sys_dur']
+    # data_dict = {
+    #     'A': [1.2712149620056152, 0.453779935836792, 0.3249073028564453, 0.3676753044128418],
+    #     'B': [0.03351593017578125, 0.035805702209472656, 0.04756474494934082, 0.15073394775390625],
+    #     'C': [0.1,0.2],
+    #     'D': [0.0,0.5,0.6,0.7,0.8,0.9],
+    #     'E': [0.15,0.25,0.35,0.45,0.55,0.65,0.75,0.85],
+    # }
+    return render_template('box_plots.html', mode=MODE, attrs=DATA.obj_meta_data, data_dict=data_dict)
 
 @bp.route('/test')
 def test():
-    return render_template('test.html')
+    
+    data_dict = {
+        'A': [1.2712149620056152, 0.453779935836792, 0.3249073028564453, 0.3676753044128418],
+        'B': [0.03351593017578125, 0.035805702209472656, 0.04756474494934082, 0.15073394775390625],
+        'C': [0.1,0.2],
+        'D': [0.0,0.5,0.6,0.7,0.8,0.9],
+        'E': [0.15,0.25,0.35,0.45,0.55,0.65,0.75,0.85],
+    }
+    data_dict = {}
+    for i in range(10):
+        data_dict[f'algorithm_{i}'] = np.random.normal(loc=0.05*i, scale=0.01, size=10).tolist()
+        
+    return render_template('test.html', data_dict=data_dict)
 
 app = Flask(__name__)
 

@@ -66,7 +66,7 @@
       <h5 class="mb-0">
         Filters
       </h5>
-      <a href="{{ url_for('main.box_plots') }}" class="btn btn-sm btn-light" style="background-color: var(--fzj-color-gray);">see all data points</a>
+      <a href="{{ url_for('main.box_plots') }}" class="btn btn-sm btn-light" style="background-color: var(--fzj-color-gray);">see data points</a>
     </div>
     <div class="card-body">
 
@@ -77,6 +77,7 @@
                   <tr>
                       <th></th>
                       <th>Command</th>
+                      <th>Iters</th>
                       <th>Duration per iter (s)</th>
                       <th>I/O per iter (MB)</th>
                   </tr>
@@ -85,6 +86,7 @@
                     <th><input class="o1" type="text" data-col="1" placeholder="filter"></th>
                     <th><input class="o1" type="text" data-col="2" placeholder="filter"></th>
                     <th><input class="o1" type="text" data-col="3" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="4" placeholder="filter"></th>
                   </tr>
               </thead>
               <tbody>
@@ -93,6 +95,7 @@
                       <tr>
                         <td><input type="checkbox" class="cmd-select" value="{{ cmd }}"></td>
                         <td>{{ cmd }}</td>
+                        <td>{{ val['sys_dur'] | length }}</td>
                         <td>{{ val['avg_sys_dur'] | round(3) }}</td>
                         <td>{{ (val['avg_bytes'] / (1024 * 1024)) | round(3) }}</td>
                       </tr>
@@ -110,6 +113,7 @@
                   <tr>
                       <th></th>
                       <th>Command (Red)</th>
+                      <th>Iters</th>
                       <th>Duration per iter (s)</th>
                       <th>I/O per iter (MB)</th>
                   </tr>
@@ -118,6 +122,7 @@
                     <th><input class="o1" type="text" data-col="1" placeholder="filter"></th>
                     <th><input class="o1" type="text" data-col="2" placeholder="filter"></th>
                     <th><input class="o1" type="text" data-col="3" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="4" placeholder="filter"></th>
                   </tr>
               </thead>
               <tbody>
@@ -126,6 +131,7 @@
                       <tr>
                         <td><input type="checkbox" class="cmd-select-red" value="{{ cmd }}"></td>
                         <td>{{ cmd }}</td>
+                        <td>{{ val['sys_dur'] | length }}</td>
                         <td>{{ val['avg_sys_dur'] | round(3) }}</td>
                         <td>{{ (val['avg_bytes'] / (1024 * 1024)) | round(3) }}</td>
                       </tr>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dual Renderer Boxplot (Chart.js + D3)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
+    #chartjsContainer, #d3Container { margin-top: 30px; }
+    canvas { width: 1000px; height: 350px; }
+    svg { width: 1000px; height: 350px; }
+
+    /* D3 styles */
+    .box { fill: lightgray; stroke: black; stroke-width: 1.4px; }
+    .median { stroke: red; stroke-width: 2px; }
+    .whisker { stroke: purple; stroke-width: 1.4px; stroke-dasharray: 4 3; }
+    .point { fill: blue; }
+  </style>
+</head>
+<body>
+  <h2>Dual Boxplot Renderer (Chart.js + D3)</h2>
+
+  <button onclick="renderBoxplot('chartjs', dataFromJinja, {showOutliers: false})">
+    Render with Chart.js
+  </button>
+  <button onclick="renderBoxplot('d3', dataFromJinja, {showOutliers: false})">
+    Render with D3
+  </button>
+
+  <div id="chartjsContainer">
+    <h3>Chart.js</h3>
+    <canvas id="chartCanvas"></canvas>
+  </div>
+
+  <div id="d3Container">
+    <h3>D3</h3>
+    <svg id="d3SVG"></svg>
+  </div>
+
+  <script>
+    // Inject from Jinja: dict of lists { "alg1": [...], "alg2": [...], ... }
+    const dataFromJinja = {{ data_dict | tojson }};
+
+    // ----- Shared stats helpers -----
+
+    function quantile(arr, q) {
+      const s = [...arr].sort((a,b) => a - b);
+      const pos = (s.length - 1) * q;
+      const base = Math.floor(pos);
+      const rest = pos - base;
+      return s[base + 1] !== undefined
+        ? s[base] + rest * (s[base + 1] - s[base])
+        : s[base];
+    }
+
+    // Removes outliers (1.5 IQR), then computes Q1/median/Q3 on cleaned data.
+    function computeBoxStats(values) {
+      const s0 = [...values].sort((a,b)=>a - b);
+      if (s0.length === 0) {
+        return {
+          q1: NaN, median: NaN, q3: NaN,
+          whiskerMin: NaN, whiskerMax: NaN,
+          inliers: [], outliers: []
+        };
+      }
+
+      // First pass: rough fences from full data
+      const q1_0 = quantile(s0, 0.25);
+      const q3_0 = quantile(s0, 0.75);
+      const iqr_0 = q3_0 - q1_0;
+      const lower0 = q1_0 - 1.5 * iqr_0;
+      const upper0 = q3_0 + 1.5 * iqr_0;
+
+      let cleaned = s0.filter(v => v >= lower0 && v <= upper0);
+      // If everything got thrown away (degenerate case), fall back
+      if (cleaned.length === 0) {
+        cleaned = s0.slice();
+      }
+
+      // Final quartiles AFTER cleaning
+      const q1 = quantile(cleaned, 0.25);
+      const median = quantile(cleaned, 0.5);
+      const q3 = quantile(cleaned, 0.75);
+
+      const whiskerMin = cleaned[0];
+      const whiskerMax = cleaned[cleaned.length - 1];
+
+      const outliers = s0.filter(v => v < whiskerMin || v > whiskerMax);
+
+      return { q1, median, q3, whiskerMin, whiskerMax, inliers: cleaned, outliers };
+    }
+
+    // Unified API
+    function renderBoxplot(renderer, data, options = {}) {
+      if (renderer === 'chartjs') {
+        renderChartJSBoxplot(data, options);
+      } else if (renderer === 'd3') {
+        renderD3Boxplot(data, options);
+      } else {
+        console.error('Unknown renderer:', renderer);
+      }
+    }
+
+    // ----- Chart.js renderer -----
+
+    function renderChartJSBoxplot(data, options = {}) {
+      const showOutliers = options.showOutliers !== false; // default true
+      const labels = Object.keys(data);
+      const stats = labels.map(k => computeBoxStats(data[k]));
+
+      const canvas = document.getElementById('chartCanvas');
+      const ctx = canvas.getContext('2d');
+
+      // Destroy previous chart if any
+      if (window.chartInstance) {
+        window.chartInstance.destroy();
+      }
+
+      const boxplotPlugin = {
+        id: 'hboxplot',
+        afterDatasetsDraw(chart) {
+          const { ctx } = chart;
+          const x = chart.scales.x;
+          const y = chart.scales.y;
+          const boxH = 18;
+
+          labels.forEach((label, i) => {
+            const s = stats[i];
+            if (!isFinite(s.q1) || !isFinite(s.q3)) return;
+
+            const cy = y.getPixelForValue(label);
+            const xQ1   = x.getPixelForValue(s.q1);
+            const xMed  = x.getPixelForValue(s.median);
+            const xQ3   = x.getPixelForValue(s.q3);
+            const xWMin = x.getPixelForValue(s.whiskerMin);
+            const xWMax = x.getPixelForValue(s.whiskerMax);
+
+            ctx.save();
+
+            // Whiskers (purple, dashed)
+            ctx.strokeStyle = 'purple';
+            ctx.setLineDash([4,3]);
+            ctx.beginPath();
+            // main whisker segments
+            ctx.moveTo(xWMin, cy); ctx.lineTo(xQ1, cy);
+            ctx.moveTo(xWMax, cy); ctx.lineTo(xQ3, cy);
+            // whisker caps
+            ctx.moveTo(xWMin, cy - boxH/3); ctx.lineTo(xWMin, cy + boxH/3);
+            ctx.moveTo(xWMax, cy - boxH/3); ctx.lineTo(xWMax, cy + boxH/3);
+            ctx.stroke();
+
+            // Box (solid)
+            ctx.setLineDash([]);
+            ctx.fillStyle = 'lightgray';
+            ctx.strokeStyle = 'black';
+            ctx.fillRect(xQ1, cy - boxH/2, xQ3 - xQ1, boxH);
+            ctx.strokeRect(xQ1, cy - boxH/2, xQ3 - xQ1, boxH);
+
+            // Median (solid red)
+            ctx.strokeStyle = 'red';
+            ctx.beginPath();
+            ctx.moveTo(xMed, cy - boxH/2);
+            ctx.lineTo(xMed, cy + boxH/2);
+            ctx.stroke();
+
+            ctx.restore();
+          });
+        }
+      };
+
+      Chart.register(boxplotPlugin);
+
+      // Build scatter data: all points, but we *could* mark outliers separately
+      const scatterData = labels.flatMap((label, idx) => {
+        const s = stats[idx];
+        const allVals = [...s.inliers];
+        if (showOutliers) {
+          allVals.push(...s.outliers);
+        }
+        return allVals.map(v => ({ x: v, y: label }));
+      });
+
+      window.chartInstance = new Chart(ctx, {
+        type: 'scatter',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Points',
+            data: scatterData,
+            pointRadius: 3,
+            pointBackgroundColor: 'blue',
+            pointBorderColor: 'blue',
+            borderWidth: 0
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          layout: {
+            padding: { top: 20, bottom: 20 }
+          },
+          scales: {
+            y: {
+              type: 'category',
+              offset: true,
+              ticks: { padding: 10 }
+            },
+            x: {
+              type: 'linear',
+              grace: '5%',  // small gap before min / after max
+              title: { display: true, text: 'trsm perf (FLOPS/ns)' }
+            }
+          },
+          plugins: { legend: { display: false } }
+        }
+      });
+    }
+
+    // ----- D3 renderer -----
+
+    function renderD3Boxplot(data, options = {}) {
+      const showOutliers = options.showOutliers !== false; // default true
+      const labels = Object.keys(data);
+      const stats = labels.map(k => computeBoxStats(data[k]));
+
+      const svg = d3.select('#d3SVG');
+      svg.selectAll('*').remove(); // clear previous
+
+      const width = 1000;
+      const height = 350;
+      const margin = { top: 20, right: 40, bottom: 30, left: 120 };
+      const innerW = width - margin.left - margin.right;
+      const innerH = height - margin.top - margin.bottom;
+
+      const g = svg
+        .attr('width', width)
+        .attr('height', height)
+        .append('g')
+        .attr('transform', `translate(${margin.left},${margin.top})`);
+
+      const allValues = stats.flatMap(s => [...s.inliers, ...s.outliers]);
+      if (allValues.length === 0) return;
+
+      let [minVal, maxVal] = d3.extent(allValues);
+      const range = maxVal - minVal || 1;
+      minVal = minVal - 0.05 * range;
+      maxVal = maxVal + 0.05 * range;
+
+      const x = d3.scaleLinear()
+        .domain([minVal, maxVal])
+        .range([0, innerW]);
+
+      const y = d3.scaleBand()
+        .domain(labels)
+        .range([0, innerH])
+        .padding(0.4);
+
+      g.append('g').call(d3.axisLeft(y));
+      g.append('g')
+        .attr('transform', `translate(0,${innerH})`)
+        .call(d3.axisBottom(x));
+
+      // Draw boxplots
+      labels.forEach((label, i) => {
+        const s = stats[i];
+        if (!isFinite(s.q1) || !isFinite(s.q3)) return;
+
+        const cy = y(label) + y.bandwidth() / 2;
+        const boxH = y.bandwidth() * 0.6;
+
+        // Whiskers
+        g.append('line')
+          .attr('class', 'whisker')
+          .attr('x1', x(s.whiskerMin)).attr('x2', x(s.q1))
+          .attr('y1', cy).attr('y2', cy);
+
+        g.append('line')
+          .attr('class', 'whisker')
+          .attr('x1', x(s.whiskerMax)).attr('x2', x(s.q3))
+          .attr('y1', cy).attr('y2', cy);
+
+        // Whisker caps
+        g.append('line')
+          .attr('class', 'whisker')
+          .attr('x1', x(s.whiskerMin)).attr('x2', x(s.whiskerMin))
+          .attr('y1', cy - boxH / 3).attr('y2', cy + boxH / 3);
+
+        g.append('line')
+          .attr('class', 'whisker')
+          .attr('x1', x(s.whiskerMax)).attr('x2', x(s.whiskerMax))
+          .attr('y1', cy - boxH / 3).attr('y2', cy + boxH / 3);
+
+        // Box
+        g.append('rect')
+          .attr('class', 'box')
+          .attr('x', x(s.q1))
+          .attr('y', cy - boxH / 2)
+          .attr('width', x(s.q3) - x(s.q1))
+          .attr('height', boxH);
+
+        // Median
+        g.append('line')
+          .attr('class', 'median')
+          .attr('x1', x(s.median))
+          .attr('x2', x(s.median))
+          .attr('y1', cy - boxH / 2)
+          .attr('y2', cy + boxH / 2);
+
+        // Points (all inliers, plus optional outliers)
+        const allPoints = [...s.inliers];
+        if (showOutliers) {
+          allPoints.push(...s.outliers);
+        }
+
+        g.selectAll(`.point-${i}`)
+          .data(allPoints)
+          .enter()
+          .append('circle')
+          .attr('class', 'point')
+          .attr('cx', d => x(d))
+          .attr('cy', cy)
+          .attr('r', 3);
+      });
+    }
+
+    // Optional: initial render
+    renderBoxplot('chartjs', dataFromJinja, {showOutliers: true});
+  </script>
+</body>
+</html>

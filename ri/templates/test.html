@@ -1,179 +1,312 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DataTables Example</title>
+  <meta charset="UTF-8" />
+  <title>Dual Renderer Boxplot (Chart.js + D3)</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <style>
+    body { font-family: sans-serif; margin: 20px; }
 
-    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
 
-    <script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
-    <script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js"></script>
-
+    /* D3 styles */
+    .box { fill: lightgray; stroke: black; stroke-width: 1.4px; }
+    .median { stroke: red; stroke-width: 2px; }
+    .whisker { stroke: purple; stroke-width: 1.4px; stroke-dasharray: 4 3; }
+    .point { fill: blue; }
+  </style>
 </head>
 <body>
-    <h1>My DataTables Page</h1>
-    <table id="myTable" class="stripe hover cell-border order-column">
-        <thead>
-            <tr>
-                <th>Directory</th>
-                <th>File</th>
-                <th>size</th>
-            </tr>
-            <tr>
-                <th><input type="text" data-col="0" class="llb-dt-filter" placeholder="filter"></th>
-                <th><input type="text" data-col="1" class="llb-dt-filter" placeholder="filter"></th>
-                <th><input type="text" data-col="2" class="llb-dt-filter" placeholder="filter"></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>/x/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
-                <td>stionw.ls.jwc00n236.juvels.st</td>
-                <td>5</td>
-            </tr>
-            <tr>
-                <td>/y/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
-                <td>stionw.ls.jwc00n234.juvels.st</td>
-                <td>6</td>
-            </tr>
-            <tr>
-                <td>/z/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
-                <td>stionw.ls.jwc00n234.juvels.stxx</td>
-                <td>6</td>
-            </tr>
-            <tr>
-                <td>/p/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
-                <td>stionw.ls.jwc00n236.juvels.st</td>
-                <td>7</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <table id="myTable2" class="stripe hover cell-border order-column">
-        <thead>
-            <tr>
-                <th>Directory</th>
-                <th>File</th>
-                <th>size</th>
-            </tr>
-            <tr>
-                <th><input type="text" data-col="0" class="llb-dt-filter2" placeholder="filter"></th>
-                <th><input type="text" data-col="1" class="llb-dt-filter2" placeholder="filter"></th>
-                <th><input type="text" data-col="2" class="llb-dt-filter2" placeholder="filter"></th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td>/x/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
-                <td>stionw.ls.jwc00n236.juvels.st</td>
-                <td>5</td>
-            </tr>
-            <tr>
-                <td>/y/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
-                <td>stionw.ls.jwc00n234.juvels.st</td>
-                <td>6</td>
-            </tr>
-            <tr>
-                <td>/z/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
-                <td>stionw.ls.jwc00n234.juvels.stxx</td>
-                <td>6</td>
-            </tr>
-            <tr>
-                <td>/p/project1/ccstao/sankaran2/projects/p_lview/process_inspector/trac</td>
-                <td>stionw.ls.jwc00n236.juvels.st</td>
-                <td>7</td>
-            </tr>
-        </tbody>
-    </table>
-
-    <button id="toggleFilterBtn">Set</button>
-    <script src="{{ url_for('main.static', filename='js/llb_datatable_filter.js') }}"></script>
-    <script>
-
-        $(document).ready( function () {
-
-            var table = $('#myTable').DataTable({
-                "orderCellsTop": true, // needed when using multiple header rows (e.g, we have filter inputs in header). This will make sure sorting works on first header.
-                "paging": false, // disable pagination
-                "info": false, // disable bottom left "Showing x to y of z entries"
-                // "searching": false, // disable top right search box
-                // "scrollY": "100px",
-                // "pageLength": 2,
-                // "lengthMenu": [[2, 5, 10, 25, 50, -1],[2, 5, 10, 25, 50, "All"]] 
-            });
-
-            $.fn.dataTable.ext.search.push(makeDtFilter('#myTable')); // 1. add our custom filter function
-            $('#myTable_filter').hide(); // hide the default search box
+  <h2>Box Plot</h2>
 
 
-            $('.llb-dt-filter').on('keyup change', function () {
-                table.draw();
-            });
+  <div id="d3Container">
+    <h3>D3</h3>
+    <svg id="d3SVG"></svg>
+  </div>
 
-            // $('.izz').on('keyup change', function () {
-            //     var columnIndex = $(this).parent().index();
-            //     table
-            //         .column(columnIndex)
-            //         .search(this.value)
-            //         .draw();
-            // });
+  <script>
+    // Inject from Jinja: dict of lists { "alg1": [...], "alg2": [...], ... }
+    const dataFromJinja = {{ data_dict | tojson }};
 
-            // 3. Stop clicks in the filter row from triggering a sort
-            $('#myTable thead tr:eq(1) th').on('click', function (e) {
-                e.stopPropagation();
-            });
+    // ----- Shared stats helpers -----
 
-            $('#toggleFilterBtn').on('click', function () {
-                var inputs = $('.fzz');
-                var isDisabled = inputs.first().is(':disabled');
-                inputs.each(function() {
-                    // just check if disabled
-                    if (isDisabled) {
-                        $(this).prop('disabled', false);
-                    } else {
-                        $(this).prop('disabled', true);
-                    }
-                });
-                // update button text
-                if (isDisabled) {
-                    $('#toggleFilterBtn').text('Set');
-                } else {
-                    $('#toggleFilterBtn').text('Update');
-                }
-            });
+    function quantile(s, q) {
+      const pos = (s.length - 1) * q;
+      const base = Math.floor(pos);
+      const rest = pos - base;
+      return s[base + 1] !== undefined
+        ? s[base] + rest * (s[base + 1] - s[base])
+        : s[base];
+    }
 
-            
-            var table2 = $('#myTable2').DataTable({
-                "orderCellsTop": true, // needed when using multiple header rows (e.g, we have filter inputs in header). This will make sure sorting works on first header.
-                "paging": false, // disable pagination
-                "info": false, // disable bottom left "Showing x to y of z entries"
-                // "searching": false, // disable top right search box
-                // "scrollY": "100px",
-                // "pageLength": 2,
-                // "lengthMenu": [[2, 5, 10, 25, 50, -1],[2, 5, 10, 25, 50, "All"]] 
-            });
+    function filter_outliers(values){
+        const q1 = quantile(values, 0.25);
+        const q3 = quantile(values, 0.75);  
+        const iqr = q3 - q1;
+        const lowerFence = q1 - 1.5 * iqr;
+        const upperFence = q3 + 1.5 * iqr;
+        const inliers = values.filter(v => v >= lowerFence && v <= upperFence);
+        const outliers = values.filter(v => v < lowerFence || v > upperFence);
+        return {
+            inliers: inliers,
+            outliers: outliers
+        }
+    }
 
-            $.fn.dataTable.ext.search.push(makeDtFilter('#myTable2')); // 1. add our custom filter function
-            $('#myTable2_filter').hide(); // hide the default search box
+    // Removes outliers (1.5 IQR), then computes Q1/median/Q3 on cleaned data.
+    function computeBoxStats(values, removeOutliers = true) {
+      let s0 = [...values].sort((a,b)=>a - b);
+      let outliers = [];
+      
+      if (removeOutliers){
+        let v = filter_outliers(s0);
+        s0 = v.inliers;
+        outliers = v.outliers;
+      } 
+
+      if (s0.length === 0) {
+        return {
+          q1: NaN, median: NaN, q3: NaN,
+          whiskerMin: NaN, whiskerMax: NaN,
+          inliers: [], outliers: []
+        };
+      }
+
+      const q1 = quantile(s0, 0.25);
+      const median = quantile(s0, 0.5);
+      const q3 = quantile(s0, 0.75);
+      const iqr = q3 - q1;
+      const lower = q1 - 1.5 * iqr;
+      const upper = q3 + 1.5 * iqr;
+
+      let whiskerMin = lower;
+      let whiskerMax = upper;
+
+      if (lower <= s0[0]) {
+        whiskerMin = s0[0];
+      }
+      if (upper >= s0[s0.length - 1]) {
+        whiskerMax = s0[s0.length - 1];
+      }
+
+      return { q1, median, q3, whiskerMin, whiskerMax, inliers: s0, outliers: outliers };
+    }
 
 
-            $('.llb-dt-filter2').on('keyup change', function () {
-                table2.draw();
-            });
+    renderD3Boxplot(dataFromJinja, {showOutliers: false, xlabel: 'Execution Time (s)'});
 
 
-        } );
+    // ----- D3 renderer -----
 
-        // $(document).ready( function () {
-        //     $('#myTable').DataTable({
-        //         "paging": false, // disable pagination
-        //         "info": false, // disable bottom left "Showing x to y of z entries"
-        //         "searching": false, // disable top right search box
-        //         "ordering": false // disable column sorting
-        //     });
-        // } );
-    </script>
+function renderD3Boxplot(data, options = {}) {
+  const showOutliers = options.showOutliers !== false;  // default true
+  const xlabel      = options.xlabel || null;
+
+  const rowHeight   = options.rowHeight   || 40;
+  const xTickSize   = options.xTickSize   || 14;
+  const yTickSize   = options.yTickSize   || 14;
+  const xlabelSize  = options.xlabelSize  || 16;
+
+  const labels = Object.keys(data);
+  const statsPerLabel = labels.map(label => ({
+    label,
+    ...computeBoxStats(data[label]),
+  }));
+
+  const svg = d3.select("#d3SVG");
+  svg.selectAll("*").remove();
+  const width = options.width || 1000;
+
+  const margin = { top: 40, right: 1, bottom: 60, left: 150 };
+  const height = margin.top + margin.bottom + labels.length * rowHeight;
+  const innerW = width  - margin.left - margin.right;
+  const innerH = height - margin.top  - margin.bottom;
+
+  const g = svg
+    .attr("width",  width)
+    .attr("height", height)
+    .append("g")
+    .attr("transform", `translate(${margin.left},${margin.top})`);
+
+  // -------- x/y scales (original x scale kept for zoom) --------
+  const allValues = statsPerLabel.flatMap(s =>
+    [...s.inliers, ...(showOutliers ? s.outliers : [])]
+  );
+  if (allValues.length === 0) return;
+
+  let [minVal, maxVal] = d3.extent(allValues);
+//   minVal = 0.0;
+//   maxVal = 0.1;
+  const range = maxVal - minVal || 1;
+  minVal -= 0.05 * range;
+  maxVal += 0.05 * range;
+
+  const x0 = d3.scaleLinear()           // original (unzoomed) scale
+    .domain([minVal, maxVal])
+    .range([0, innerW]);
+
+  let x = x0.copy();                    // current (zoomed) scale
+
+  const y = d3.scaleBand()
+    .domain(labels)
+    .range([0, innerH])
+    .padding(0.4);
+
+  // -------- axes --------
+  const yAxis = g.append("g").call(d3.axisLeft(y));
+  yAxis.selectAll("text").style("font-size", yTickSize + "px");
+  yAxis.select(".domain").remove();
+
+  const xAxis = g.append("g")
+    .attr("transform", `translate(0,${innerH})`)
+    .call(d3.axisBottom(x));
+
+  xAxis.selectAll("text").style("font-size", xTickSize + "px");
+  xAxis.select(".domain").remove();
+
+  // bounding box (full frame)
+  g.append("rect")
+    .attr("x", 0)
+    .attr("y", 0)
+    .attr("width", innerW)
+    .attr("height", innerH)
+    .attr("fill", "none")
+    .attr("stroke", "black")
+    .attr("stroke-width", 1);
+
+  // x label
+  if (xlabel) {
+    svg.append("text")
+      .attr("class", "x label")
+      .attr("text-anchor", "middle")
+      .attr("x", margin.left + innerW / 2)
+      .attr("y", height - 10)
+      .style("font-size", xlabelSize + "px")
+      .text(xlabel);
+  }
+
+  // -------- draw rows (one <g> per algorithm) --------
+  const rowG = g.selectAll(".row")
+    .data(statsPerLabel)
+    .enter()
+    .append("g")
+    .attr("class", "row")
+    .attr("transform", d => `translate(0, ${y(d.label) + y.bandwidth()/2})`);
+
+  const boxHFactor = 0.6;
+
+  // whiskers
+  rowG.append("line")
+    .attr("class", "whisker whisker-main-left");
+
+  rowG.append("line")
+    .attr("class", "whisker whisker-main-right");
+
+  rowG.append("line")
+    .attr("class", "whisker whisker-cap-left");
+
+  rowG.append("line")
+    .attr("class", "whisker whisker-cap-right");
+
+  // box
+  rowG.append("rect")
+    .attr("class", "box");
+
+  // median
+  rowG.append("line")
+    .attr("class", "median");
+
+  // points
+  rowG.each(function(d, i) {
+    const row = d3.select(this);
+    const allPoints = [...d.inliers, ...d.outliers];
+
+    row.selectAll("circle.point")
+      .data(allPoints)
+      .enter()
+      .append("circle")
+      .attr("class", "point")
+      .attr("r", 2);
+  });
+
+  // -------- function to position everything for current x-scale --------
+  function updateGeometry() {
+    rowG.each(function(d) {
+      const row = d3.select(this);
+      const cy   = 0;
+      const boxH = y.bandwidth() * boxHFactor;
+
+      // whiskers
+      row.select(".whisker-main-left")
+        .attr("x1", x(d.whiskerMin))
+        .attr("x2", x(d.q1))
+        .attr("y1", cy)
+        .attr("y2", cy);
+
+      row.select(".whisker-main-right")
+        .attr("x1", x(d.whiskerMax))
+        .attr("x2", x(d.q3))
+        .attr("y1", cy)
+        .attr("y2", cy);
+
+      row.select(".whisker-cap-left")
+        .attr("x1", x(d.whiskerMin))
+        .attr("x2", x(d.whiskerMin))
+        .attr("y1", cy - boxH/3)
+        .attr("y2", cy + boxH/3);
+
+      row.select(".whisker-cap-right")
+        .attr("x1", x(d.whiskerMax))
+        .attr("x2", x(d.whiskerMax))
+        .attr("y1", cy - boxH/3)
+        .attr("y2", cy + boxH/3);
+
+      // box
+      row.select(".box")
+        .attr("x", x(d.q1))
+        .attr("y", cy - boxH/2)
+        .attr("width", x(d.q3) - x(d.q1))
+        .attr("height", boxH);
+
+      // median
+      row.select(".median")
+        .attr("x1", x(d.median))
+        .attr("x2", x(d.median))
+        .attr("y1", cy - boxH/2)
+        .attr("y2", cy + boxH/2);
+
+      // points
+      row.selectAll("circle.point")
+        .attr("cx", p => x(p))
+        .attr("cy", cy);
+    });
+  }
+
+  updateGeometry();  // initial placement
+
+//   // -------- zoom / pan (X-only) --------
+//   const zoom = d3.zoom()
+//     .scaleExtent([1, 20])  // min/max zoom
+//     .translateExtent([[0, 0], [innerW, innerH]])
+//     .extent([[0, 0], [innerW, innerH]])
+//     .on("zoom", (event) => {
+//       // rescale x only
+//       x = event.transform.rescaleX(x0);
+
+//       // update axis
+//       xAxis.call(d3.axisBottom(x));
+//       xAxis.selectAll("text").style("font-size", xTickSize + "px");
+//       xAxis.select(".domain").remove();
+
+//       // update geometry
+//       updateGeometry();
+//     });
+
+//   svg.call(zoom);
+}
+
+
+  </script>
 </body>
 </html>
