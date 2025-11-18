@@ -19,24 +19,37 @@ def aggregate_by_group(df, group_by_cols, key_col):
     grouped_totals = (
         df.groupby(group_by_cols)
         .agg(
-            sys_dur=("sys_dur", "sum"),
-            bytes=("bytes", "sum")
+            start_min=("start", "min"),
+            end_max=("end", "max"),
+            sys_time_sum=("sys_time", "sum"),
+            bytes_sum=("bytes", "sum"),
+            pid_count=("pid", "nunique"),
+            hostname_count=("hostname", "nunique"),
         )
     )
+    grouped_totals["run_time"] = grouped_totals["end_max"] - grouped_totals["start_min"]
 
+    #print(grouped_totals)
     result = {}
 
     # Index is a MultiIndex based on group_by_cols
     for key_value, group in grouped_totals.groupby(level=key_col):
-        sys_list = group["sys_dur"].tolist()
-        bytes_list = group["bytes"].tolist()
+        sys_time_list = group["sys_time_sum"].tolist()
+        bytes_list = group["bytes_sum"].tolist()
+        runtime_list = group["run_time"].tolist()
 
         result[key_value] = {
-            "sys_dur": sys_list,
-            "bytes": bytes_list,
-            "avg_sys_dur": sum(sys_list) / len(sys_list) if sys_list else 0.0,
+            "sys_time_list": sys_time_list,
+            "bytes_list": bytes_list,
+            "runtime_list": runtime_list,
+            "avg_sys_time": sum(sys_time_list) / len(sys_time_list) if sys_time_list else 0.0,
             "avg_bytes":   sum(bytes_list) / len(bytes_list) if bytes_list else 0.0,
+            "avg_runtime": sum(runtime_list) / len(runtime_list) if runtime_list else 0.0,
+            "n_hosts": int(group["hostname_count"].mean()),
+            "n_pids": int(group["pid_count"].mean()),
         }
+        
+    #print(result)
 
     return result
 
@@ -100,9 +113,12 @@ class Data:
     
     def _compute_case_meta_data(self, event_trace):
         return {
-            'sys_dur': float(event_trace['time'].iloc[-1]) - float(event_trace['time'].iloc[0]),
+            'start': float(event_trace['time'].iloc[0]),
+            'end': float(event_trace['time'].iloc[-1]),
+            'sys_time': event_trace['duration'].sum(),
             'bytes': event_trace['bytes'].sum(),
             'hostname': event_trace['hostname'].iloc[0],
+            'pid': event_trace['pid'].iloc[0],
             'cmd': event_trace['cmd'].iloc[0],
             'iter': event_trace['iter'].iloc[0],
         }
@@ -122,11 +138,6 @@ class Data:
                 df,
                 group_by_cols=["hostname", "cmd", "iter"],
                 key_col="hostname"
-            ),
-            "iter": aggregate_by_group(
-                df,
-                group_by_cols=["iter", "cmd"],
-                key_col="iter"
             ),
         }
 

@@ -68,17 +68,15 @@ def box_plots():
         return redirect(url_for('main.configure'))
     
     # print(DATA.obj_meta_data)
-    data_dict = {}
+    cmd_runtime = {}
     for k, v in DATA.obj_meta_data['cmd'].items():
-        data_dict[k[:-1]] = v['sys_dur']
-    # data_dict = {
-    #     'A': [1.2712149620056152, 0.453779935836792, 0.3249073028564453, 0.3676753044128418],
-    #     'B': [0.03351593017578125, 0.035805702209472656, 0.04756474494934082, 0.15073394775390625],
-    #     'C': [0.1,0.2],
-    #     'D': [0.0,0.5,0.6,0.7,0.8,0.9],
-    #     'E': [0.15,0.25,0.35,0.45,0.55,0.65,0.75,0.85],
-    # }
-    return render_template('box_plots.html', mode=MODE, attrs=DATA.obj_meta_data, data_dict=data_dict)
+        cmd_runtime[k[:-1]] = v['runtime_list']
+     
+    cmd_sys_time = {}
+    for k, v in DATA.obj_meta_data['cmd'].items():
+        cmd_sys_time[k[:-1]] = v['sys_time_list']
+        
+    return render_template('box_plots.html', mode=MODE, attrs=DATA.obj_meta_data, cmd_runtime=cmd_runtime, cmd_sys_time=cmd_sys_time)
 
 @bp.route('/test')
 def test():

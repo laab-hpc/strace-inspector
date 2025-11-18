@@ -1,10 +1,8 @@
-
-
 from process_inspector.activity_log import ActivityLog
 from process_inspector.dfg.reverse_maps import DFGReverseMaps
 from process_inspector.dfg.dfg import DFG
 from strace_inspector.dfg.statistics_perspective import StDFGStatisticsPerspective
-from process_inspector.dfg.difference_perspective import DFGDifferencePerspective
+from strace_inspector.dfg.difference_perspective import StDFGDifferencePerspective
 from actions.classifiers import jsc_fs_classifier, swlibs_classifier
 
 import os
@@ -55,12 +53,12 @@ def construct_dfg_stats(event_log, classifier, selected_cmds):
         return None, "All traces were filtered out. Apply appropriate filters."
     
     dfg = DFG(activity_log)
-    reverse_maps = DFGReverseMaps(activity_log)
+    reverse_maps = DFGReverseMaps(activity_log, next_attrs=['cmd', 'iter'])
     
 
     perspective = StDFGStatisticsPerspective(dfg, reverse_maps)
     perspective.create_style()
-    graph = perspective.prepare_digraph(rankdir='LR')
+    graph = perspective.prepare_digraph(rankdir='TD')
     
     dfg_filename = 'dfg_stats'
     try:
@@ -82,11 +80,14 @@ def construct_dfg_diff(event_log, classifier, selected_cmds_green, selected_cmds
         return None, "All traces were filtered out in the red filter. Apply appropriate filters."
     
     dfg_green = DFG(activity_log_green)
-    dfg_red = DFG(activity_log_red)
+    reverse_maps_green = DFGReverseMaps(activity_log_green)
     
-    perspective = DFGDifferencePerspective(dfg_green, dfg_red)
+    dfg_red = DFG(activity_log_red)
+    reverse_maps_red = DFGReverseMaps(activity_log_red)
+    
+    perspective = StDFGDifferencePerspective(dfg_green, reverse_maps_green, dfg_red, reverse_maps_red)
     perspective.create_style()
-    graph = perspective.prepare_digraph(rankdir='LR')
+    graph = perspective.prepare_digraph(rankdir='TD')
     
     dfg_filename = 'dfg_diff'
     

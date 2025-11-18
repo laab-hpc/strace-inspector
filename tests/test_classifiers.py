@@ -1,5 +1,5 @@
 from strace_inspector.parsers.parser_control import ParserControl, Mode
-from strace_inspector.event_data import prepare
+from strace_inspector.prepare_data import Data
 from strace_inspector.classifiers.swlibs import f_swlibs
 from strace_inspector.classifiers.pathstrings import f_pathstrings, f_pathstrings_fname, f_top_dir
 import glob
@@ -13,10 +13,10 @@ def test_f_swlibs():
     log_files = glob.glob(f'{log_dir}*.st')
     
     parser = ParserControl(Mode.RW).parser
-    event_data = prepare(log_files, parser, np_logs=2, np_parse=2)
+    data = Data(log_files, parser, n_workers=4)
 
-    event_data['el:activity'] = event_data.apply(lambda row: f_swlibs(row), axis=1)
-    print(event_data.head())
+    data.event_data['el:activity'] = data.event_data.apply(lambda row: f_swlibs(row), axis=1)
+    print(data.event_data.head())
     print("SUCCESS")
     
 def test_f_pathstrings():
@@ -29,7 +29,7 @@ def test_f_pathstrings():
     log_files = glob.glob(f'{log_dir}*.st')
     
     parser = ParserControl(Mode.RW).parser
-    event_data = prepare(log_files, parser, np_logs=2, np_parse=2)
+    data = Data(log_files, parser, n_workers=4)
     
     paths = [
         ("/usr/", "/usr/"),
@@ -37,7 +37,7 @@ def test_f_pathstrings():
         ("/etc/", "/etc/"),
     ]
         
-    for event in event_data.itertuples():
+    for event in data.event_data.itertuples():
         print(f'{f_pathstrings(event,paths=paths)}, {f_pathstrings_fname(event,paths=paths)}, {f_top_dir(event)} {f_top_dir(event,root_path='/usr/lib64')}')
     
     print("SUCCESS")

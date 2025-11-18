@@ -18,10 +18,10 @@ def test1():
     log_dir1 = "tests/traces/rw_ls_l/"
     log_files1 = glob.glob(f'{log_dir1}*.st')
     data = Data(log_files1, parser, n_workers=4)
-    data.prepare(case_key=['cmd','iter','hostname','pid'])
+    data.prepare()
     activity_log = ActivityLog(data.event_log, f_top_dir) 
     dfg = DFG(activity_log)
-    reverse_maps = DFGReverseMaps(activity_log)
+    reverse_maps = DFGReverseMaps(activity_log, next_attrs=['cmd', 'iter'])
     
 
     perspective = StDFGStatisticsPerspective(dfg, reverse_maps)

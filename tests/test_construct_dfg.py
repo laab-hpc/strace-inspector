@@ -16,7 +16,7 @@ def test1():
     
     parser = ParserControl(Mode.RW).parser
     data = Data(log_files, parser, n_workers=4)
-    data.prepare(case_key=['cmd','iter','hostname','pid'])
+    data.prepare()
 
     
     activity_log = ActivityLog(data.event_log, f_top_dir)

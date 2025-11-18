@@ -70,16 +70,18 @@
     </div>
     <div class="card-body">
 
-      <div class="row">
-        <div id="cmd_div" class="col-8">
-          <table id="cmd_table" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
+        <div id="cmd_div" class="container-fluid" style="overflow-x: auto; width: 100%;">
+          <table id="cmd_table" class="llb_dt_jsc display compact" style="font-size: 14px;">
               <thead>
                   <tr>
                       <th></th>
                       <th>Command</th>
                       <th>Iters</th>
-                      <th>Duration per iter (s)</th>
-                      <th>I/O per iter (MB)</th>
+                      <th>Avg. Run time (s)</th>
+                      <th>Avg. Sys I/O time (s)</th>
+                      <th>Avg. I/O (MB)</th>
+                      <th>nhosts</th>
+                      <th>nprocs</th>
                   </tr>
                   <tr>
                     <th><input type="checkbox" id="select_all_cmd"></th>
@@ -87,6 +89,9 @@
                     <th><input class="o1" type="text" data-col="2" placeholder="filter"></th>
                     <th><input class="o1" type="text" data-col="3" placeholder="filter"></th>
                     <th><input class="o1" type="text" data-col="4" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="5" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="6" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="7" placeholder="filter"></th>
                   </tr>
               </thead>
               <tbody>
@@ -95,27 +100,31 @@
                       <tr>
                         <td><input type="checkbox" class="cmd-select" value="{{ cmd }}"></td>
                         <td>{{ cmd }}</td>
-                        <td>{{ val['sys_dur'] | length }}</td>
-                        <td>{{ val['avg_sys_dur'] | round(3) }}</td>
+                        <td>{{ val['runtime_list'] | length }}</td>
+                        <td>{{ val['avg_runtime'] | round(3) }}</td>
+                        <td>{{ val['avg_sys_time'] | round(3) }}</td>
                         <td>{{ (val['avg_bytes'] / (1024 * 1024)) | round(3) }}</td>
+                        <td>{{ val['n_hosts'] }}</td>
+                        <td>{{ val['n_pids'] }}</td>
                       </tr>
                     {% endfor %}
                 {% endif %}
               </tbody>
             </table>
         </div>
-      </div>
 
-      <div class="row py-4">
-        <div id="cmd_div_red" class="col-8" style="display: none;">
-          <table id="cmd_table_red" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
+        <div id="cmd_div_red" class="container-fluid" style="overflow-x: auto; width: 100%;">
+          <table id="cmd_table_red" class="llb_dt_jsc display compact" style="font-size: 14px;">
               <thead>
                   <tr>
                       <th></th>
                       <th>Command (Red)</th>
                       <th>Iters</th>
-                      <th>Duration per iter (s)</th>
-                      <th>I/O per iter (MB)</th>
+                      <th>Avg. Run time (s)</th>
+                      <th>Avg. Sys I/O time (s)</th>
+                      <th>Avg. I/O (MB)</th>
+                      <th>nhosts</th>
+                      <th>nprocs</th>
                   </tr>
                   <tr>
                      <th><input type="checkbox" id="select_all_cmd_red"></th>
@@ -123,6 +132,9 @@
                     <th><input class="o1" type="text" data-col="2" placeholder="filter"></th>
                     <th><input class="o1" type="text" data-col="3" placeholder="filter"></th>
                     <th><input class="o1" type="text" data-col="4" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="5" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="6" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="7" placeholder="filter"></th>
                   </tr>
               </thead>
               <tbody>
@@ -131,15 +143,17 @@
                       <tr>
                         <td><input type="checkbox" class="cmd-select-red" value="{{ cmd }}"></td>
                         <td>{{ cmd }}</td>
-                        <td>{{ val['sys_dur'] | length }}</td>
-                        <td>{{ val['avg_sys_dur'] | round(3) }}</td>
+                        <td>{{ val['runtime_list'] | length }}</td>
+                        <td>{{ val['avg_runtime'] | round(3) }}</td>
+                        <td>{{ val['avg_sys_time'] | round(3) }}</td>
                         <td>{{ (val['avg_bytes'] / (1024 * 1024)) | round(3) }}</td>
+                        <td>{{ val['n_hosts'] }}</td>
+                        <td>{{ val['n_pids'] }}</td>
                       </tr>
                     {% endfor %}
                 {% endif %}
               </tbody>
             </table>
-        </div>
       </div>
     </div>
   </div>
@@ -201,6 +215,7 @@
             var table_cmd = $('#cmd_table').DataTable({
                 "orderCellsTop": true, 
                 "pageLength": 5,
+                "compact": true,
             });
             
             $.fn.dataTable.ext.search.push(makeDtFilter('#cmd_table'));
@@ -215,6 +230,7 @@
             var table_cmd_red = $('#cmd_table_red').DataTable({
                 "orderCellsTop": true, 
                 "pageLength": 5,
+                "compact": true,
             });
             
             $.fn.dataTable.ext.search.push(makeDtFilter('#cmd_table_red'));
