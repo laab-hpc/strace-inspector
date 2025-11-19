@@ -6,6 +6,28 @@ class StDFGStatisticsPerspective(DFGBasePerspective):
     def __init__(self,dfg, reverse_maps):
         super().__init__(dfg)
         
+        self.activities = []
+        for node in self.dfg.nodes:
+            if not node == '__START__' and not node == '__END__':
+                self.activities.append(node)
+        
+        ## context data
+        self.cmd_sys_time = {}
+        self.cmd_io = {}
+        self.cmd_sbw = {}
+        self.cmd_sys_time_bp = {}
+        
+        self.activity_sbw = {}
+        self.activity_sys_time = {}
+        self.activity_io = {}
+        self.activity_sbw_bp = {}
+        for activity in self.activities:
+            self.activity_sbw[activity] = {}
+            self.activity_sys_time[activity] = {}
+            self.activity_io[activity] = {}
+            self.activity_sbw_bp[activity] = {}
+        ## end context data
+        
         self._compute_activities_stats(reverse_maps)
         self._compute_edges_stats(reverse_maps)
    
@@ -20,6 +42,7 @@ class StDFGStatisticsPerspective(DFGBasePerspective):
         
         activity_sys_time = {}
         total_sys_time = 0.0
+        m = []
         for activity, df in reverse_maps.activities_map.items():
             label = f"{activity}\n"
             grouped = df.groupby(['cmd', 'iter']).agg(
@@ -29,7 +52,18 @@ class StDFGStatisticsPerspective(DFGBasePerspective):
             grouped['total_mb'] = grouped['total_bytes'] / 1e6
             grouped['sbw'] = grouped['total_mb'] / grouped['total_duration']
             
+            #context data..
+            for cmd, cmd_df in grouped.groupby(level='cmd'):
+                self.activity_io[activity][cmd] = cmd_df['total_mb'].mean()
+                self.activity_sys_time[activity][cmd] = cmd_df['total_duration'].mean()
+                self.activity_sbw[activity][cmd] = cmd_df['sbw'].mean()
+                self.activity_sbw_bp[activity][cmd] = cmd_df['sbw'].tolist()
+                
+            m.append(grouped)
+            #end context data
+            
 
+            #label stats
             avg_sbw = grouped['sbw'].mean()
             avg_mb = grouped['total_mb'].mean()
             avg_duration = grouped['total_duration'].mean()
@@ -43,7 +77,21 @@ class StDFGStatisticsPerspective(DFGBasePerspective):
             self.activity_label[activity] = label
             
             activity_sys_time[activity] = avg_duration
-            
+            # end label stats
+         
+        # context data..
+        df_m = pd.concat(m)
+        grouped = df_m.groupby(['cmd', 'iter']).agg(
+            total_duration=('total_duration', 'sum'),
+            total_mb=('total_mb', 'sum'),
+            sbw=('sbw', 'mean')
+        )
+        self.cmd_sys_time_bp = grouped['total_duration'].groupby("cmd").apply(list).to_dict()
+        self.cmd_sys_time = grouped['total_duration'].groupby("cmd").mean().to_dict()
+        self.cmd_io = grouped['total_mb'].groupby("cmd").mean().to_dict()
+        self.cmd_sbw = grouped['sbw'].groupby("cmd").mean().to_dict()
+        # end context data..
+           
         for activity in activity_sys_time:
             self.activity_color[activity] = self._get_activity_color(activity_sys_time[activity]/total_sys_time, 0.0, 1.0)
             

@@ -1,0 +1,39 @@
+<table id="cmd_table" class="llb_dt_jsc display compact" style="font-size: 14px;">
+    <thead>
+        <tr>
+            <th>Cmd</th>
+            <th>Run time (s) </th>
+            <th>I/O (MB)</th>
+            <th>Sys time (s)</th>
+            <th>sBW</th>
+        </tr>
+
+    </thead>
+    <tbody>
+        <tr>
+            <td>ls</td>
+            <td>0.023</td>
+            <td>20</td>
+            <td>0.2</td>
+            <td>32.2</td>
+        </tr>
+    </tbody>
+</table>
+
+<script>
+    $(document).ready( function () {
+        var table_cmd = $('#cmd_table').DataTable({
+            "orderCellsTop": true, 
+            "pageLength": 5,
+            "compact": true,
+        });
+        
+        // $.fn.dataTable.ext.search.push(makeDtFilter('#cmd_table'));
+
+        $('#cmd_table_wrapper').find('.dt-search').hide(); // hide the global search box
+        $('#cmd_table_wrapper').find('.dt-length').hide(); // hide the global search box
+        $('#cmd_table').find('thead input').on('keyup change', function () {
+            table_cmd.draw();
+        });
+    });
+</script>

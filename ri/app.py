@@ -59,8 +59,17 @@ def construct_dfg():
     
     if dfg_path is None:
         return render_template('errorConfigure.html', mode=MODE, msg=msg)
-            
-    return render_template('dfg.html', mode=MODE, dfg_path=dfg_path, msg=msg)
+    
+    cmd_bp_data = {}
+    for i in range(10):
+        cmd_bp_data[f'algorithm_{i}'] = np.random.normal(loc=0.05*i, scale=0.01, size=10).tolist()
+    
+    node_bp_data = {}
+    node_bp_data['read'] = {}
+    for i in range(3):
+        node_bp_data['read'][f'alg{i}'] = np.random.normal(loc=0.05*i, scale=0.01, size=10).tolist()
+        
+    return render_template('dfg.html', mode=MODE, dfg_path=dfg_path, msg=msg, cmd_bp_data=cmd_bp_data, node_bp_data=node_bp_data)
 
 @bp.route('/box_plots')
 def box_plots():

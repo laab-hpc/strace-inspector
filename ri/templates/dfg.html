@@ -3,12 +3,37 @@
 {% block styles %}
 <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css">
 <link rel="stylesheet" href="{{ url_for('main.static', filename='css/llb_dt_jsc.css') }}">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=side_navigation" />
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
+
 <style>
+    body{
+        height: 100vh;
+        overflow: hidden;
+    }
+    #main_content, .row, #mainCol, .llb_dfg {
+        height: 100%;
+        padding: 0;
+    }
     iframe {
         width: 100%;
-        height: 90vh;
-        border: none;
-        overflow: hidden;
+        height: 100%;
+        padding-left: 15px;
+        /* overflow: hidden; */
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    #sideCol {
+        height: 100%;
+        border: 1px solid #e0e0e0;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        padding-left: 12px;
+        padding-right: 25px;
+        padding-top: 10px;
+        overflow:auto;
     }
 
 </style>
@@ -19,16 +44,69 @@
 
 {% block navbar %}
 {% endblock navbar %}
+
+{% block navbar_right %}
+<li class="nav-item mx-2">
+    <a id="toggleSidebar" class="nav-link p-2" href="#">
+        <span class="material-symbols-outlined">
+        side_navigation
+        </span>
+    </a>
+</li>
+{% endblock %}
     
 {% block content %}
 
-<div class="container-fluid">
+<!-- <div class="container-fluid"> -->
   
   {% if dfg_path %}
-    <iframe src="{{ url_for('main.static', filename=dfg_path) }}" frameborder="0"></iframe>
+<!-- <div class="d-flex justify-content-end mb-2">
+    <button id="toggleSidebar" class="btn btn-outline-secondary btn-sm">
+        Toggle Panel
+    </button>
+</div> -->
+
+<div class="row">
+    <div id="mainCol" class="col-8">
+        <div class="llb_dfg">
+            <!-- <iframe src="{{ url_for('main.static', filename=dfg_path) }}" frameborder="0"></iframe> -->
+            <iframe frameborder="0"></iframe>
+        </div>
+    </div>
+
+    <div id="sideCol" class="col-4">
+        <div class="d-flex justify-content-between">
+            <div>
+                <h5 id="sb_title">Overview</h5>
+            </div>
+            <div>
+                <button id="overviewBtn" class="btn btn-outline-secondary btn-sm" style="display: none;">
+                    overview
+                </button>
+            </div>
+        </div>
+        
+        <div id="overview">
+            {% include 'partials/_dfg_ov_table.html' %}
+            <button id="bpBtn" class="btn btn-outline-secondary btn-sm">
+                see boxplots
+            </button>
+        </div>
+
+        <div id="cmd_bp" style="display: none;">
+        </div>
+
+        <div id="node_info" style="display: none;">
+            <div id="node_stats"></div>
+            <div id="node_bp"></div>
+        </div>
+
+    </div>
+</div>
+
   {% endif %}
     
-</div>    
+<!-- </div>     -->
 
 
 {% endblock content %}
@@ -44,5 +122,131 @@
 {% endblock footer_left %}     
 
 {% block scripts %}
-    <script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
+
+    <!-- <script src="{{ url_for('main.static', filename='js/llb_datatable_filter.js') }}"></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
+    <script src="{{ url_for('main.static', filename='js/pr_boxplot.js') }}"></script>
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const node_bp_data = {{ node_bp_data | tojson }};
+            const iframe = document.querySelector(".llb_dfg iframe");
+
+            iframe.addEventListener("load", function () {
+                const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+
+                const nodes = iframeDoc.querySelectorAll("g.node");
+
+                nodes.forEach(node => {
+                    node.addEventListener("mouseover", function() {
+                        const polygon = this.querySelector("polygon");
+                        if (polygon) polygon.style.stroke = "red";
+                    });
+                    node.addEventListener("mouseout", function() {
+                        const polygon = this.querySelector("polygon");
+                        if (polygon) polygon.style.stroke = "black";
+                    });
+
+                    node.addEventListener("click", function() {
+                        //get title
+                        const titleElem = this.querySelector("title");
+                        const title = titleElem ? titleElem.innerHTML : null;
+
+                        if(title && title !== "__START__" && title !== "__END__") {
+                            //write the title to elem with id node_info
+                            const nodeInfoDiv = document.getElementById("node_info");
+                            nodeInfoDiv.style.display = "block";
+
+                            const bpBtn = document.getElementById("bpBtn");
+                            const overviewBtn = document.getElementById("overviewBtn");
+                            const overview = document.getElementById("overview");
+                            const cmdBox = document.getElementById("cmd_bp");
+
+                            // Show boxplots, hide overview
+                            bpBtn.style.display = "none";
+                            overview.style.display = "none";
+                            cmdBox.style.display = "none";
+                            overviewBtn.style.display = "block";
+                            document.getElementById("sb_title").innerText = title;
+
+                            console.log("node data:", node_bp_data['read']);
+                            renderPRBoxplotChartJS(node_bp_data['read'], {
+                                container:"#node_bp",
+                                showOutliers: true, 
+                                xlabel: ' sBW (MB/s)',
+                                rowHeight: 40,
+                                width:600,
+                                yTickSize: 12,});   
+                        }
+                    });
+                });
+            });
+
+            iframe.src = "{{ url_for('main.static', filename=dfg_path) }}";
+
+        });
+
+
+        document.getElementById('toggleSidebar').addEventListener('click', function () {
+            const main = document.getElementById('mainCol');
+            const side = document.getElementById('sideCol');
+
+            const hidden = side.style.display === 'none';
+
+            if (hidden) {
+                side.style.display = '';
+                main.classList.replace('col-12', 'col-8');
+                document.querySelector('.llb_dfg iframe').style.paddingRight = '0px';
+            } else {
+                side.style.display = 'none';
+                main.classList.replace('col-8', 'col-12');
+                document.querySelector('.llb_dfg iframe').style.paddingRight = '15px';
+            }
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const bpBtn = document.getElementById("bpBtn");
+            const overviewBtn = document.getElementById("overviewBtn");
+            const overview = document.getElementById("overview");
+            const cmdBox = document.getElementById("cmd_bp");
+            const nodeInfo = document.getElementById("node_info");
+
+            // Show boxplots, hide overview
+            bpBtn.addEventListener("click", () => {
+                overview.style.display = "none";
+                nodeInfo.style.display = "none";
+                cmdBox.style.display = "block";
+                overviewBtn.style.display = "block";
+                document.getElementById("sb_title").innerText = "Command Boxplots";
+            });
+
+            // Show overview, hide boxplots
+            overviewBtn.addEventListener("click", () => {
+                cmdBox.style.display = "none";
+                nodeInfo.style.display = "none";
+                overview.style.display = "block";
+                overviewBtn.style.display = "none";
+                bpBtn.style.display = "block";
+                document.getElementById("sb_title").innerText = "Overview";
+            });
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const data_bp = {{ cmd_bp_data | tojson }};
+
+            renderPRBoxplotChartJS(data_bp, {
+                container:"#cmd_bp",
+                showOutliers: true, 
+                xlabel: ' I/O time (s)',
+                rowHeight: 40,
+                width:600,
+                yTickSize: 12,});
+
+        });
+        
+     </script>
+
+
 {% endblock scripts %}
