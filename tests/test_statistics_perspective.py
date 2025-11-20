@@ -6,7 +6,7 @@ from strace_inspector.prepare_data import Data
 from strace_inspector.classifiers.pathstrings import f_top_dir
 from process_inspector.dfg.dfg import DFG
 import glob
-from strace_inspector.dfg.statistics_perspective import StDFGStatisticsPerspective
+from strace_inspector.dfg.statistics_perspective import StioDFGStatisticsPerspective
 import os
 
 
@@ -21,10 +21,10 @@ def test1():
     data.prepare()
     activity_log = ActivityLog(data.event_log, f_top_dir) 
     dfg = DFG(activity_log)
-    reverse_maps = DFGReverseMaps(activity_log, next_attrs=['cmd', 'iter'])
+    reverse_maps = DFGReverseMaps(activity_log, next_attrs=['cmd', 'hostname'])
     
 
-    perspective = StDFGStatisticsPerspective(dfg, reverse_maps)
+    perspective = StioDFGStatisticsPerspective(dfg, reverse_maps, use_obj_hostname=False)
     perspective.create_style()
     graph = perspective.prepare_digraph(rankdir='TD')
     print(graph)

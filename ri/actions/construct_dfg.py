@@ -1,7 +1,7 @@
 from process_inspector.activity_log import ActivityLog
 from process_inspector.dfg.reverse_maps import DFGReverseMaps
 from process_inspector.dfg.dfg import DFG
-from strace_inspector.dfg.statistics_perspective import StDFGStatisticsPerspective
+from strace_inspector.dfg.statistics_perspective import StioDFGStatisticsPerspective
 from strace_inspector.dfg.difference_perspective import StDFGDifferencePerspective
 from actions.classifiers import jsc_fs_classifier, swlibs_classifier
 
@@ -56,7 +56,7 @@ def construct_dfg_stats(event_log, classifier, selected_cmds):
     reverse_maps = DFGReverseMaps(activity_log, next_attrs=['cmd', 'iter'])
     
 
-    perspective = StDFGStatisticsPerspective(dfg, reverse_maps)
+    perspective = StioDFGStatisticsPerspective(dfg, reverse_maps)
     perspective.create_style()
     graph = perspective.prepare_digraph(rankdir='TD')
     
