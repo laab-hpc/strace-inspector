@@ -6,7 +6,7 @@ from strace_inspector.classifiers.pathstrings import f_top_dir
 from process_inspector.dfg.dfg import DFG
 import glob
 from process_inspector.dfg.difference_perspective import DFGDifferencePerspective
-from strace_inspector.dfg.difference_perspective import StDFGDifferencePerspective
+from strace_inspector.dfg.difference_perspective import StioDFGDifferencePerspective
 import os
 
 
@@ -48,7 +48,7 @@ def test2():
     data.prepare()
     activity_log = ActivityLog(data.event_log, f_top_dir) 
     dfg1 = DFG(activity_log)
-    reverse_maps1 = DFGReverseMaps(activity_log)
+    reverse_maps1 = DFGReverseMaps(activity_log, next_attrs=['cmd', 'hostname'])
     
     log_dir2 = "tests/traces/rw_ls/"    
     log_files2 = glob.glob(f'{log_dir2}*.st')
@@ -56,13 +56,15 @@ def test2():
     data.prepare()
     activity_log = ActivityLog(data.event_log, f_top_dir) 
     dfg2 = DFG(activity_log)
-    reverse_maps2 = DFGReverseMaps(activity_log)
+    reverse_maps2 = DFGReverseMaps(activity_log, next_attrs=['cmd', 'hostname'])
     
-    perspective = StDFGDifferencePerspective(dfg1, reverse_maps1, dfg2, reverse_maps2)
+    perspective = StioDFGDifferencePerspective(dfg1, reverse_maps1, dfg2, reverse_maps2)
     perspective.create_style()
     graph = perspective.prepare_digraph(rankdir='TD')
     print(graph)
     graph.render(os.path.join('tests/dfgs/', 'dfg_diff'), format='svg', cleanup=True)
+    
+    print(perspective.context)
     print("SUCCESS")
     
     

@@ -1,0 +1,67 @@
+<div class="mt-2">
+    <table id="obj_overview_table" class="llb_dt_jsc display compact" style="font-size: 14px;">
+        <thead>
+            <tr>
+                
+                {% if cntx.ranks_available %}
+                    <th>rank</th>
+                {% endif %}                   
+                <th>obj</th>
+                <th>nIter</th>
+                <th>size (MB) </th>
+                <th>time (s)</th>
+                <th>count</th>
+                <th>sBW</th>
+            </tr>
+
+        </thead>
+        <tbody>
+                
+            {% for obj in cntx.objs  %}
+            <tr>
+                {% if cntx.ranks_available %}
+                    <td>{{ cntx.obj_rank[obj] }}</td>
+                {% endif %}
+                <td>{{ obj }}</td>
+                <td>{{ cntx.obj_niters[obj] }}</td>
+                <td>{{ cntx.obj_io_mb_mean[obj] | round(2) }}</td>
+                <td>{{ cntx.obj_io_time_mean[obj] | round(4) }}</td>
+                <td>{{ cntx.obj_a_counts_mean[obj] | round(1) }}</td>
+                <td>{{ cntx.obj_sbw_mean[obj] | round(2) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div id="obj_bp" class="mt-4">
+    <strong>Iteration values</strong>
+    <div id="obj_time_bp" class="mt-3">
+    </div>
+</div>
+
+<script>
+    $(document).ready( function () {
+        var table_cmd = $('#obj_overview_table').DataTable({
+            "orderCellsTop": true, 
+            "pageLength": 5,
+            "compact": true,
+        });
+        
+        $('#obj_overview_table_wrapper').find('.dt-search').hide(); // hide the global search box
+        $('#obj_overview_table_wrapper').find('.dt-length').hide(); // hide the global search box
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const obj_time_data = {{ cntx.obj_io_time_list | tojson }};
+
+        renderPRBoxplotChartJS(obj_time_data, {
+            container:"#obj_time_bp",
+            showOutliers: true, 
+            xlabel: ' I/O time (s)',
+            rowHeight: 50,
+            width:600,
+            yTickSize: 12,});
+
+    });
+</script>

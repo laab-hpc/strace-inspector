@@ -7,9 +7,10 @@ class STIOContext:
             self.obj = 'hostname'
             
         self.grouping_key = [self.obj, 'iter']
+        self.ranks_available = False
         
         
-        #activity stats averaged over all objs; i.e., stats per iter of an obj.. 
+        #activity stats averaged over all objs, iter; i.e., stats per iter of an obj.. 
         self.activity_io_time_mean = {}
         self.activity_io_mb_mean = {}
         self.activity_sbw_mean = {}
@@ -33,7 +34,7 @@ class STIOContext:
         self.obj_sbw_mean = {}
         self.obj_a_counts_mean = {}
         self.obj_io_time_list = {}
-        self.obj_io_time_rank = {}
+        self.obj_rank = {}
         self.obj_niters = {}
             
         
@@ -43,7 +44,7 @@ class STIOContext:
         self.activity_obj_sbw_mean = {}
         self.activity_obj_a_counts_mean = {}
         self.activity_obj_sbw_list = {}
-        self.activity_obj_sbw_pclass = {}
+        self.activity_obj_pclass = {}
         
         
         self.activities = list(reverse_maps.activities_map.keys())
@@ -52,11 +53,13 @@ class STIOContext:
             self.activity_obj_io_mb_mean[activity] = {}
             self.activity_obj_sbw_mean[activity] = {}
             self.activity_obj_sbw_list[activity] = {}
-            self.activity_obj_sbw_pclass[activity] = {}
+            self.activity_obj_pclass[activity] = {}
             self.activity_obj_a_counts_mean[activity] = {}
             
         self._compute_activities_stats(reverse_maps)
         self._compute_edges_stats(reverse_maps)
+        
+        self.objs = list(self.obj_io_time_mean.keys())
         
     def _compute_activities_stats(self, reverse_maps):
         m = []
@@ -168,6 +171,18 @@ class STIOContext:
         for edge in self.edge_obj_count:
             str_ += f" Edge: {edge}\n"
             str_ += f"   - Obj. Count: {self.edge_obj_count[edge]}\n"
+            
+        str_ += "\nLists"
+        str_ += f" I/O time list (s): {self.obj_io_time_list}\n"
+        
+        str_ += "\nActivity sBW lists per obj:\n"
+        for activity in self.activities:
+            str_ += f" Activity: {activity}\n"
+            str_ += f"Activity: {activity}, sBW list (MB/s): {self.activity_obj_sbw_list[activity]}\n"
+            break
+        
+        str_ += "\nObjs in context:\n"
+        str_ += f"{self.objs}\n"
             
         return str_
         

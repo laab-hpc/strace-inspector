@@ -55,7 +55,7 @@ def construct_dfg():
     if not DATA_PREPARED:
         return redirect(url_for('main.configure'))
     
-    dfg_path, msg = process_dfg(DATA.event_log, request.form)
+    dfg_path, context, msg = process_dfg(DATA.event_log, request.form)
     
     if dfg_path is None:
         return render_template('errorConfigure.html', mode=MODE, msg=msg)
@@ -69,7 +69,7 @@ def construct_dfg():
     for i in range(3):
         node_bp_data['read'][f'alg{i}'] = np.random.normal(loc=0.05*i, scale=0.01, size=10).tolist()
         
-    return render_template('dfg.html', mode=MODE, dfg_path=dfg_path, msg=msg, cmd_bp_data=cmd_bp_data, node_bp_data=node_bp_data)
+    return render_template('dfg.html', mode=MODE, dfg_path=dfg_path, cntx=context, msg=msg)
 
 @bp.route('/box_plots')
 def box_plots():
