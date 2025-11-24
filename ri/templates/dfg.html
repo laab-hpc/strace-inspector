@@ -43,9 +43,19 @@
 
 
 {% block navbar %}
+<li class="nav-item">
+    <a class="nav-link" href="{{ url_for('main.index') }}">Traces</a>
+</li>
+<li class="nav-item">
+    <a class="nav-link" href="{{ url_for('main.configure', pre_fill=True) }}">Configuration</a>
+</li>
 {% endblock navbar %}
 
 {% block navbar_right %}
+<li class="nav-item">
+    <a class="nav-link" id="overviewBtn"  href="#">Overview</a>
+</li>
+
 <li class="nav-item mx-2">
     <a id="toggleSidebar" class="nav-link p-2" href="#">
         <span class="material-symbols-outlined">
@@ -69,16 +79,6 @@
     </div>
 
     <div id="sideCol" class="col-4">
-        <div class="d-flex justify-content-between">
-            <div>
-                <h5 id="sb_title">Objects overview</h5>
-            </div>
-            <div>
-                <button id="overviewBtn" class="btn btn-outline-secondary btn-sm" style="display: none;">
-                    overview
-                </button>
-            </div>
-        </div>
         
         <div id="obj_overview">
             {% include 'partials/_obj_overview.html' %}
@@ -127,7 +127,6 @@
         const overviewBtn = document.getElementById("overviewBtn");
         const overview    = document.getElementById("obj_overview");
         const nodeInfo    = document.getElementById("node_info");
-        const sbTitle     = document.getElementById("sb_title");
 
         const dfgSrc      = "{{ url_for('main.static', filename=dfg_path) }}";
 
@@ -160,9 +159,6 @@
                     // Show node box-info
                     nodeInfo.style.display = "block";
                     overview.style.display = "none";
-                    overviewBtn.style.display = "block";
-                    sbTitle.innerText = title;
-
                     handleNodeInfo(title);
                 });
             });
@@ -175,19 +171,27 @@
         /* ---------------------------------------------------
         * 3. SIDEBAR TOGGLE
         * --------------------------------------------------- */
+       function showSidebar(){
+            sideCol.style.display = "";
+            mainCol.classList.replace("col-12", "col-8");
+            iframe.style.paddingRight = "0px";
+        }
+
+        function hideSidebar(){
+            sideCol.style.display = "none";
+            mainCol.classList.replace("col-8", "col-12");
+            iframe.style.paddingRight = "15px";
+        }
+
         toggleSide.addEventListener("click", () => {
             const hidden = sideCol.style.display === "none";
 
             if (!hidden) {
                 // Hide sidebar
-                sideCol.style.display = "none";
-                mainCol.classList.replace("col-8", "col-12");
-                iframe.style.paddingRight = "15px";
+                hideSidebar();
             } else {
                 // Show sidebar
-                sideCol.style.display = "";
-                mainCol.classList.replace("col-12", "col-8");
-                iframe.style.paddingRight = "0px";
+                showSidebar();
             }
         });
 
@@ -195,11 +199,19 @@
         /* ---------------------------------------------------
         * 4. OVERVIEW BUTTON HANDLER
         * --------------------------------------------------- */
-        overviewBtn.addEventListener("click", () => {
+       function showOverview(){
+            const hidden = sideCol.style.display === "none";
+            if (hidden) {
+                // Show sidebar
+                showSidebar();
+            }
+
             nodeInfo.style.display = "none";
             overview.style.display = "block";
-            overviewBtn.style.display = "none";
-            sbTitle.innerText = "Objects overview";
+        }
+
+        overviewBtn.addEventListener("click", () => {
+            showOverview();
         });
 
     });

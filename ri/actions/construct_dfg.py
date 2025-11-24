@@ -16,12 +16,12 @@ warnings.filterwarnings(
 )
                   
 
-def process_dfg(event_log, request_form):
+def process_dfg(event_log, config):
     
-    # print(request_form)
+    # print(config)
     
-    perspective = request_form.get('perspective', 'stats')
-    classifier_tag = request_form.get('classifier')
+    perspective = config.get('perspective', 'stats')
+    classifier_tag = config.get('classifier')
     
     if classifier_tag == 'jsc_fs':
         classifier = jsc_fs_classifier
@@ -30,12 +30,12 @@ def process_dfg(event_log, request_form):
     
     filters = {}
     if perspective == 'stats':
-        selected_cmds = json.loads(request_form.get('selected_cmds'))
-        return construct_dfg_stats(event_log, classifier, selected_cmds)
+        selected_cmds = json.loads(config.get('selected_cmds'))
+        return construct_dfg_stats(event_log, classifier, selected_cmds, use_hostname=config.get('use_hostname', False))
         
     elif perspective == 'diff':
-        selected_cmds = json.loads(request_form.get('selected_cmds'))
-        selected_cmds_red = json.loads(request_form.get('selected_cmds_red'))
+        selected_cmds = json.loads(config.get('selected_cmds'))
+        selected_cmds_red = json.loads(config.get('selected_cmds_red'))
         selected_cmds_red = [cmd for cmd in selected_cmds_red if cmd not in selected_cmds]
         # print(selected_cmds, selected_cmds_red)
         if not selected_cmds_red or not selected_cmds:
@@ -50,7 +50,7 @@ def process_dfg(event_log, request_form):
         return None, None, "Unknown perspective selected."
                     
     
-def construct_dfg_stats(event_log, classifier, selected_cmds):
+def construct_dfg_stats(event_log, classifier, selected_cmds, use_hostname=False):
     activity_log = ActivityLog(event_log, classifier, selected_cmds=selected_cmds)
 
     if not activity_log.c_event_log:
@@ -60,7 +60,7 @@ def construct_dfg_stats(event_log, classifier, selected_cmds):
     reverse_maps = DFGReverseMaps(activity_log, next_attrs=['cmd', 'hostname'])
     
 
-    perspective = StioDFGStatisticsPerspective(dfg, reverse_maps, use_obj_hostname=False)
+    perspective = StioDFGStatisticsPerspective(dfg, reverse_maps, use_obj_hostname=use_hostname)
     perspective.create_style()
     graph = perspective.prepare_digraph(rankdir='TD')
     

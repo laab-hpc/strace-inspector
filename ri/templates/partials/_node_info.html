@@ -1,3 +1,4 @@
+<h5 id="node_title"></h5>
 <div class="mt-2">
     <table id="node_info_table" class="llb_dt_jsc display compact" style="font-size: 14px;">
         <thead>
@@ -70,6 +71,9 @@
     });
 
     function handleNodeInfo(node_name){
+        const nodeTitle     = document.getElementById("node_title");
+        nodeTitle.innerHTML = `<strong>Activity:</strong> ${node_name}`;
+
         const obj_io_time_mean = node_obj_io_time_mean[node_name];
         const obj_io_mb_mean = node_obj_io_mb_mean[node_name];
         const obj_a_counts_mean = node_obj_a_counts_mean[node_name];

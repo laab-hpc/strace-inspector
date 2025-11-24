@@ -4,6 +4,7 @@ import glob
 from actions.prepare_data import prepare_data
 from actions.construct_dfg import process_dfg
 import numpy as np
+import json
 
 bp = Blueprint(
     "main",
@@ -16,6 +17,7 @@ bp = Blueprint(
 # Global variables
 MODE = None
 TRACE_FILES = []
+CONFIG = {}
 DATA = None
 DATA_PREPARED = False
 
@@ -48,28 +50,43 @@ def configure():
         except ValueError as e:
             DATA_PREPARED = False
 
-    return render_template('configure.html', mode=MODE, data_prepared=DATA_PREPARED, attrs=DATA.obj_meta_data['cmd'])
 
-@bp.route('/construct_dfg', methods=['POST'])
+    pre_fill = request.args.get("pre_fill", None)       
+    if pre_fill:
+        pre_fill = CONFIG
+        
+    return render_template('configure.html', mode=MODE, data_prepared=DATA_PREPARED, attrs=DATA.obj_meta_data['cmd'], pre_fill=pre_fill)
+
+@bp.route('/construct_dfg', methods=['GET', 'POST'])
 def construct_dfg():
     if not DATA_PREPARED:
         return redirect(url_for('main.configure'))
     
-    dfg_path, context, msg = process_dfg(DATA.event_log, request.form)
+    global CONFIG
+    
+    if request.form:
+        CONFIG['perspective'] = request.form.get('perspective', 'stats')
+        CONFIG['classifier'] = request.form.get('classifier')
+        CONFIG['selected_cmds'] = request.form.get('selected_cmds')
+        CONFIG['selected_cmds_red'] = request.form.get('selected_cmds_red')
+        CONFIG['use_hostname'] = False
+    elif request.method == 'GET' and CONFIG:
+        use_hostname = request.args.get('use_hostname')
+        if use_hostname == 'true':
+            CONFIG['use_hostname'] = True
+        else:
+            CONFIG['use_hostname'] = False
+    else:
+        return render_template('errorConfigure.html', mode=MODE, msg='No configuration found.')
+        
+
+    dfg_path, context, msg = process_dfg(DATA.event_log, CONFIG)
     
     if dfg_path is None:
         return render_template('errorConfigure.html', mode=MODE, msg=msg)
-    
-    cmd_bp_data = {}
-    for i in range(10):
-        cmd_bp_data[f'algorithm_{i}'] = np.random.normal(loc=0.05*i, scale=0.01, size=10).tolist()
-    
-    node_bp_data = {}
-    node_bp_data['read'] = {}
-    for i in range(3):
-        node_bp_data['read'][f'alg{i}'] = np.random.normal(loc=0.05*i, scale=0.01, size=10).tolist()
         
-    return render_template('dfg.html', mode=MODE, dfg_path=dfg_path, cntx=context, msg=msg)
+    return render_template('dfg.html', mode=MODE, dfg_path=dfg_path, cntx=context, config=CONFIG, msg=msg)
+
 
 @bp.route('/box_plots')
 def box_plots():

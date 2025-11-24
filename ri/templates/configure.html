@@ -27,6 +27,9 @@
 
 
 {% block navbar %}
+<li class="nav-item">
+    <a class="nav-link" href="{{ url_for('main.index') }}">Traces</a>
+</li>
 {% endblock navbar %}
     
 {% block content %}
@@ -210,6 +213,61 @@
     <script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
     <script src="{{ url_for('main.static', filename='js/llb_datatable_filter.js') }}"></script>
     <script>
+    function pre_fill(){
+        const preFill = {{ pre_fill | tojson }};
+        if (!preFill) {
+            return;
+        }
+        
+        // Set perspective
+        if (preFill.perspective) {
+            const perspectiveInput = document.querySelector(`input[name="perspective"][value="${preFill.perspective}"]`);
+            if (perspectiveInput) {
+                perspectiveInput.checked = true;
+            }
+        }
+
+        // Set classifier
+        if (preFill.classifier) {
+            const classifierInput = document.querySelector(`input[name="classifier"][value="${preFill.classifier}"]`);
+            if (classifierInput) {
+                classifierInput.checked = true;
+            }
+        }
+
+        //select commands in cmd table
+        if (preFill.selected_cmds) {
+            const selectedCmds = JSON.parse(preFill.selected_cmds);
+            selectedCmds.forEach(cmd => {
+                const checkbox = document.querySelector(`.cmd-select[value="${cmd}"]`);
+                if (checkbox) {
+                    checkbox.checked = true;
+                }
+            });
+        }
+
+        //select commands in cmd red table only if perspective is diff
+        if (preFill.perspective === 'diff' && preFill.selected_cmds_red) {
+            const selectedCmdsRed = JSON.parse(preFill.selected_cmds_red);
+            selectedCmdsRed.forEach(cmd => {
+                const checkbox = document.querySelector(`.cmd-select-red[value="${cmd}"]`);
+                if (checkbox) {
+                    checkbox.checked = true;
+                }
+            });
+            toggleSections();
+        }
+      }
+
+      function toggleSections() {
+          const perspective = $('input[name="perspective"]:checked').val();
+
+          const isDiff = perspective === 'diff';
+
+          // diff sections
+          $('#cmd_div_red').toggle(isDiff).find(':input').prop('disabled', !(isDiff));
+        }
+
     $(document).ready( function () {
 
             var table_cmd = $('#cmd_table').DataTable({
@@ -241,14 +299,7 @@
                 table_cmd_red.draw();
             });
 
-            function toggleSections() {
-              const perspective = $('input[name="perspective"]:checked').val();
 
-              const isDiff = perspective === 'diff';
-
-              // diff sections
-              $('#cmd_div_red').toggle(isDiff).find(':input').prop('disabled', !(isDiff));
-            }
 
             // Bind listeners
             $('input[name="perspective"]').on('change', toggleSections);
@@ -292,6 +343,9 @@
                 $('#selected_cmds').val(JSON.stringify(selected));
                 $('#selected_cmds_red').val(JSON.stringify(selected_red));
             });
+
+            // Pre-fill form if applicable
+            pre_fill();
 
     });
     </script>
