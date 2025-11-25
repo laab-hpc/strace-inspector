@@ -4,7 +4,7 @@ from process_inspector.dfg.dfg import DFG
 from strace_inspector.dfg.statistics_perspective import StioDFGStatisticsPerspective
 from strace_inspector.dfg.difference_perspective import StioDFGDifferencePerspective
 from strace_inspector.dfg.ranks_perspective import StioDFGRanksPerspective
-from actions.classifiers import jsc_fs_classifier, swlibs_classifier
+from actions.classifiers import jsc_classifier, swlibs_classifier
 
 import os
 import json
@@ -25,7 +25,7 @@ def process_dfg(event_log, config):
     classifier_tag = config.get('classifier')
     
     if classifier_tag == 'jsc_fs':
-        classifier = jsc_fs_classifier
+        classifier = jsc_classifier
     else:
         classifier = swlibs_classifier
     

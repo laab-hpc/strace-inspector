@@ -24,7 +24,7 @@ DATA_PREPARED = False
 def get_traces(data_dir):
     trace_files = []
     if os.path.exists(data_dir):
-        trace_files = glob.glob(os.path.abspath(os.path.join(data_dir, '**', f'{MODE}*.st')), recursive=True)
+        trace_files = glob.glob(os.path.abspath(os.path.join(data_dir, '**', f'stio*.st')), recursive=True)
         if not trace_files:
             print(f'\033[93mWarning: No trace files in the mode "{MODE}" found in dir "{data_dir}".\033[0m')
     else:
