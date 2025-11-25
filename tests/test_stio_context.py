@@ -51,8 +51,38 @@ def test2():
     print(context)
     print("SUCCESS")
     
+def test3():
+        # Example test (from root directory):
+    parser = ParserControl(Mode.RW).parser
+    
+    
+    log_dir1 = "tests/traces/rw_ls_l/"
+    log_files1 = glob.glob(f'{log_dir1}*.st')
+    log_dir2 = "tests/traces/rw_ls/"    
+    log_files2 = glob.glob(f'{log_dir2}*.st')
+    log_files = log_files1 + log_files2
+    # log_files = log_files1 + []
+    
+    data = Data(log_files, parser, n_workers=4)
+    data.prepare()
+    activity_log = ActivityLog(data.event_log, f_top_dir) 
+    reverse_maps = DFGReverseMaps(activity_log, next_attrs=['cmd', 'hostname'])
+    
+
+    context = STIOContext(reverse_maps, use_obj_hostname=False, compute_ranks=True)
+    
+    print(context.obj_io_time_list)
+    print(context.obj_rank)
+    print(context.activity_rank_score)
+    print(context.activity_npclass)
+    print(context.edge_rank_score)
+    
+    for activity in context.activities:
+        print(f"Activity: {activity}, pclass: {context.activity_obj_pclass[activity]}")
+    
         
 
 if __name__ == "__main__":
     test1()
     # test2()
+    test3()

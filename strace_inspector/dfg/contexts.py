@@ -1,7 +1,9 @@
 import pandas as pd
+from process_inspector.compute_ranks import compute_partial_ranks
+import numpy as np
 
 class STIOContext:
-    def __init__(self, reverse_maps, use_obj_hostname=False):
+    def __init__(self, reverse_maps, use_obj_hostname=False, compute_ranks=False):
         self.obj = 'cmd'
         if use_obj_hostname:
             self.obj = 'hostname'
@@ -15,12 +17,11 @@ class STIOContext:
         self.activity_io_mb_mean = {}
         self.activity_sbw_mean = {}
         self.activity_a_counts_mean = {}
-        self.activity_rank_score = {}
         self.activity_load_score = {}
+        self.activity_obj_count = {}
         
         #edge stats: num objs in each edge
         self.edge_obj_count = {}
-        self.edge_rank_score = {}
         
         #io stats for the context (sum of activitiy stats) These are skewed towards the dominant obj. Used only for relative scores.
         self.total_io_time = 0.0
@@ -34,7 +35,6 @@ class STIOContext:
         self.obj_sbw_mean = {}
         self.obj_a_counts_mean = {}
         self.obj_io_time_list = {}
-        self.obj_rank = {}
         self.obj_niters = {}
             
         
@@ -53,13 +53,21 @@ class STIOContext:
             self.activity_obj_io_mb_mean[activity] = {}
             self.activity_obj_sbw_mean[activity] = {}
             self.activity_obj_sbw_list[activity] = {}
-            self.activity_obj_pclass[activity] = {}
             self.activity_obj_a_counts_mean[activity] = {}
+            self.activity_obj_pclass[activity] = {}
             
         self._compute_activities_stats(reverse_maps)
         self._compute_edges_stats(reverse_maps)
         
         self.objs = list(self.obj_io_time_mean.keys())
+        
+        self.obj_rank = {}
+        self.activity_rank_score = {}
+        self.activity_npclass = {}
+        self.edge_rank_score = {}
+        if compute_ranks:
+            self._compute_ranks(reverse_maps)
+            self.ranks_available = True
         
     def _compute_activities_stats(self, reverse_maps):
         m = []
@@ -78,6 +86,7 @@ class STIOContext:
             self.activity_io_mb_mean[activity] = grouped['total_mb'].mean()
             self.activity_sbw_mean[activity] = grouped['sbw'].mean()
             self.activity_a_counts_mean[activity] = grouped['a_counts'].mean()
+            self.activity_obj_count[activity] = df[self.obj].nunique()
             
             
             
@@ -124,8 +133,47 @@ class STIOContext:
                 self.edge_obj_count[edge] = df[f'next_{self.obj}'].nunique() 
             
     
-    def compute_ranks(self):
-        pass
+    def _compute_ranks(self, reverse_maps):
+        _obj_ranks = compute_partial_ranks(self.obj_io_time_list)
+        for obj, rank in _obj_ranks['m1'].items():
+            self.obj_rank[obj] = rank
+         
+        total_variants = len(self.obj_io_time_list)    
+        # can be parallelized
+        for activity, df in reverse_maps.activities_map.items():
+            nvariants = self.activity_obj_count[activity]
+            
+            if nvariants != total_variants:            
+                rank_score = 0.0
+                for obj in df[self.obj].unique():
+                    rank_score += self.obj_rank[obj]
+                rank_score /= nvariants
+                self.activity_rank_score[activity] = rank_score
+            else:
+                self.activity_rank_score[activity] = -1.0
+            
+            inverted_m = {k: -1*np.array(v) for k, v in self.activity_obj_sbw_list[activity].items()}    
+            _activity_ranks = compute_partial_ranks(inverted_m)
+            self.activity_obj_pclass[activity] = _activity_ranks['m1']
+            self.activity_npclass[activity] = _activity_ranks['nranks'] 
+            
+        for edge, df in reverse_maps.edges_map.items():
+            _obj_key = self.obj
+            if edge[0] == '__START__':
+                _obj_key = f'next_{self.obj}'
+                
+            nvariants = self.edge_obj_count[edge]
+            if nvariants != total_variants:
+                rank_score = 0.0
+                for obj in df[_obj_key].unique():
+                    rank_score += self.obj_rank[obj]
+                rank_score /= nvariants
+                self.edge_rank_score[edge] = rank_score
+            else:
+                self.edge_rank_score[edge] = -1.0
+                
+                
+                
     
     def __str__(self):
         str_ = "Obj: " + str(self.obj) + "\n"

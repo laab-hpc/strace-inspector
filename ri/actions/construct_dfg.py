@@ -3,6 +3,7 @@ from process_inspector.dfg.reverse_maps import DFGReverseMaps
 from process_inspector.dfg.dfg import DFG
 from strace_inspector.dfg.statistics_perspective import StioDFGStatisticsPerspective
 from strace_inspector.dfg.difference_perspective import StioDFGDifferencePerspective
+from strace_inspector.dfg.ranks_perspective import StioDFGRanksPerspective
 from actions.classifiers import jsc_fs_classifier, swlibs_classifier
 
 import os
@@ -44,8 +45,8 @@ def process_dfg(event_log, config):
             return None, None, "Green and Red filters cannot be the same for DFG diff. Set appropriate filters or use a different perspective."
         return construct_dfg_diff(event_log, classifier, selected_cmds, selected_cmds_red)
     elif perspective == 'ranks':
-        # To be implemented
-        return None, None, "DFG ranks perspective is not yet implemented."
+        selected_cmds = json.loads(config.get('selected_cmds'))
+        return construct_dfg_ranks(event_log, classifier, selected_cmds, use_hostname=config.get('use_hostname', False))
     else:
         return None, None, "Unknown perspective selected."
                     
@@ -104,5 +105,28 @@ def construct_dfg_diff(event_log, classifier, selected_cmds_green, selected_cmds
         print(f"Error rendering DFG diff: {e}")
 
     # To be implemented: Diff perspective
+    return None, None, "Error saving the DFG file."
+
+def construct_dfg_ranks(event_log, classifier, selected_cmds, use_hostname=False):
+    activity_log = ActivityLog(event_log, classifier, selected_cmds=selected_cmds)
+
+    if not activity_log.c_event_log:
+        return None, None, "All traces were filtered out. Apply appropriate filters."
+    
+    dfg = DFG(activity_log)
+    reverse_maps = DFGReverseMaps(activity_log, next_attrs=['cmd', 'hostname'])
+    
+
+    perspective = StioDFGRanksPerspective(dfg, reverse_maps, use_obj_hostname=use_hostname)
+    perspective.create_style()
+    graph = perspective.prepare_digraph(rankdir='TD')
+    
+    dfg_filename = 'dfg_ranks'
+    try:
+        graph.render(os.path.join('static/downloads', dfg_filename), format='svg', cleanup=True)
+        if os.path.exists(os.path.join('static/downloads', dfg_filename + '.svg')):
+            return 'downloads/' + dfg_filename + '.svg', perspective.context, "DFG constructed successfully."
+    except Exception as e:
+        print(f"Error rendering DFG: {e}")
     return None, None, "Error saving the DFG file."
     

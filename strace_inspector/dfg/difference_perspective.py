@@ -34,29 +34,29 @@ class StioDFGDifferencePerspective(DFGDifferencePerspective):
                 io_mb1 = self.context1.activity_io_mb_mean.get(node, None)
                 io_mb2 = self.context2.activity_io_mb_mean.get(node, None)
                 if io_mb1 is not None and io_mb2 is not None:
-                    label += f"avg. size: {io_mb1:.3f} / {io_mb2:.3f} MB\n"
+                    label += f"m. size: {io_mb1:.3f} / {io_mb2:.3f} MB\n"
                 elif io_mb1 is not None:
-                    label += f"avg. size: {io_mb1:.3f} MB\n"
+                    label += f"m. size: {io_mb1:.3f} MB\n"
                 elif io_mb2 is not None:
-                    label += f"avg. size: {io_mb2:.3f} MB\n"
+                    label += f"m. size: {io_mb2:.3f} MB\n"
                     
                 io_time1 = self.context1.activity_io_time_mean.get(node, None)
                 io_time2 = self.context2.activity_io_time_mean.get(node, None)
                 if io_time1 is not None and io_time2 is not None:
-                    label += f"avg. time: {io_time1:.4f} / {io_time2:.4f} s\n"
+                    label += f"m. time: {io_time1:.4f} / {io_time2:.4f} s\n"
                 elif io_time1 is not None:
-                    label += f"avg. time: {io_time1:.4f} s\n"
+                    label += f"m. time: {io_time1:.4f} s\n"
                 elif io_time2 is not None:
-                    label += f"avg. time: {io_time2:.4f} s\n"
+                    label += f"m. time: {io_time2:.4f} s\n"
                     
                 sbw1 = self.context1.activity_sbw_mean.get(node, None)
                 sbw2 = self.context2.activity_sbw_mean.get(node, None)
                 if sbw1 is not None and sbw2 is not None:
-                    label += f"avg. sBW: {sbw1:.3f} / {sbw2:.3f} MB/s"
+                    label += f"m. sBW: {sbw1:.3f} / {sbw2:.3f} MB/s"
                 elif sbw1 is not None:
-                    label += f"avg. sBW: {sbw1:.3f} MB/s"
+                    label += f"m. sBW: {sbw1:.3f} MB/s"
                 elif sbw2 is not None:
-                    label += f"avg. sBW: {sbw2:.3f} MB/s"
+                    label += f"m. sBW: {sbw2:.3f} MB/s"
                     
                 self.activity_label[node] = label
                 

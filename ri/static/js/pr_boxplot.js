@@ -71,8 +71,12 @@ function renderPRBoxplot(data, options = {}) {
   const xlabelSize = options.xlabelSize || 16;   // default x label font size
   const width = options.width || 1000;            // default width
   const svgId = options.svgId || '#d3SVG'; // default SVG element ID
+  const ranks = options.rank || null; // optional ranks for y-axis ordering
 
-  const labels = Object.keys(data);
+  let labels = Object.keys(data);
+  if (ranks) {
+    labels = Object.keys(ranks).sort((a, b) => ranks[a] - ranks[b]);
+  }
   const stats = labels.map(k => computeBoxStats(data[k]));
 
   const svg = d3.select(svgId);
@@ -354,8 +358,20 @@ function renderPRBoxplotChartJS(data, options = {}) {
 
   if (!container) return;
 
-  const labels = Object.keys(data);
+  const ranks = options.rank || null; // optional ranks for y-axis ordering
+
+  let labels = Object.keys(data);
+  if (ranks) {
+    labels = Object.keys(ranks).sort((a, b) => ranks[b] - ranks[a]);
+  }
+
+  // IMPORTANT: compute stats in the correct order as labels
   const stats = labels.map(k => computeBoxStats(data[k]));
+
+  if (ranks){
+    labels = labels.map(l => `${l.slice(0, -1)} (${ranks[l]})`);
+  }
+
 
   const allValues = stats.flatMap(s => [
     ...s.inliers,

@@ -17,9 +17,9 @@ class StioDFGStatisticsPerspective(DFGBasePerspective):
             
         for activity in self.context.activities:
             label = f"{activity} ({self.context.activity_a_counts_mean[activity]:.1f})\n"
-            label += f"avg. size: {self.context.activity_io_mb_mean[activity]:.3f} MB\n"
-            label += f"avg. time: {self.context.activity_io_time_mean[activity]:.4f} s\n"
-            label += f"avg. sBW: {self.context.activity_sbw_mean[activity]:.3f} MB/s"
+            label += f"m. size: {self.context.activity_io_mb_mean[activity]:.3f} MB\n"
+            label += f"m. time: {self.context.activity_io_time_mean[activity]:.4f} s\n"
+            label += f"m. sBW: {self.context.activity_sbw_mean[activity]:.3f} MB/s"
             self.activity_label[activity] = label
             
             # color_score = self.context.activity_a_counts_mean[activity]/self.context.total_a_counts

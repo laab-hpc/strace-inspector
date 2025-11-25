@@ -82,6 +82,11 @@
 
     document.addEventListener("DOMContentLoaded", () => {
         const obj_time_data = {{ cntx.obj_io_time_list | tojson }};
+        let obj_rank = null;
+        {% if cntx.ranks_available %}
+            obj_rank = {{ cntx.obj_rank | tojson }};
+            console.log("obj_rank:", obj_rank);
+        {% endif %}
 
         renderPRBoxplotChartJS(obj_time_data, {
             container:"#obj_time_bp",
@@ -89,7 +94,8 @@
             xlabel: ' I/O time (s)',
             rowHeight: 50,
             width:600,
-            yTickSize: 12,});
+            yTickSize: 12,
+            rank: obj_rank,});
 
     });
 </script>
