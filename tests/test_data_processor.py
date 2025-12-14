@@ -1,7 +1,7 @@
 from strace_inspector.parsers.parser_control import ParserControl, Mode
 from strace_inspector.parsers.parse_file import parse_file
 from strace_inspector.parsers.parse_files import parse_files
-from strace_inspector.prepare_data import Data
+from strace_inspector.data_processor import LogsProcessor, prepare_cmd_meta_data, prepare_host_meta_data
 
 import glob
 
@@ -31,7 +31,7 @@ def __test_parse_file():
 
     
     
-def test_prepare_data():
+def test_data_processor():
     log_dir = "tests/traces/rw_ls_l/"
     
     if not log_dir[-1] == '/':
@@ -41,28 +41,39 @@ def test_prepare_data():
     print(log_files)
     
     parser = ParserControl(Mode.RW).parser
-    data = Data(log_files, parser, n_workers=2)
+    lp = LogsProcessor(log_files, parser, n_workers=2)
+    lp.process()
     
-    print(data.event_data.head())
     
-    data.prepare()
-    print(data.case_meta_data)
-    print(data.obj_meta_data['cmd']) # an entry per iter
-    print(data.obj_meta_data['hostname']) # an entry per cmd, iter
+    print(lp.case_meta_data)
+    # print(data.obj_meta_data['cmd']) # an entry per iter
+    # print(data.obj_meta_data['hostname']) # an entry per cmd, iter
     #print(data.obj_meta_data['iter']) # an entry per hostname, cmd
     
     i = 0
-    for case, trace in data.event_log.items():
+    for case, trace in lp.event_log.items():
             print(f"Case: {case}")
             print(trace.head())
             i += 1
             if i > 2:
                 break
+            
+    cmd_run_data, cmd_data = prepare_cmd_meta_data(lp.case_meta_data)
+    print("CMD RUN DATA")
+    print(cmd_run_data)
+    print("CMD DATA")
+    print(cmd_data)
+    
+    host_run_data, host_data = prepare_host_meta_data(lp.case_meta_data)
+    print("HOST RUN DATA")
+    print(host_run_data)
+    print("HOST DATA")
+    print(host_data)
     
     print("SUCCESS")
     
 if __name__ == "__main__":
     # __test_parse_file()
     # _test_parse_files()
-    test_prepare_data()
+    test_data_processor()
  

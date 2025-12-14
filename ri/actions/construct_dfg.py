@@ -52,6 +52,7 @@ def process_dfg(event_log, config):
                     
     
 def construct_dfg_stats(event_log, classifier, selected_cmds, use_hostname=False):
+    # replace this with get activity log from dataset
     activity_log = ActivityLog(event_log, classifier, selected_cmds=selected_cmds)
 
     if not activity_log.c_event_log:

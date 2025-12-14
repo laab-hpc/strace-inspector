@@ -1,7 +1,7 @@
 
 from process_inspector.activity_log import ActivityLog
 from strace_inspector.parsers.parser_control import ParserControl, Mode
-from strace_inspector.prepare_data import Data
+from strace_inspector.data_processor import LogsProcessor
 from strace_inspector.classifiers.pathstrings import f_top_dir
 import glob
 
@@ -15,10 +15,10 @@ def test1():
     print(log_files)
     
     parser = ParserControl(Mode.RW).parser
-    data = Data(log_files, parser, n_workers=4)
-    data.prepare()
+    lp = LogsProcessor(log_files, parser, n_workers=4)
+    lp.process()
     
-    activity_log = ActivityLog(data.event_log, f_top_dir) 
+    activity_log = ActivityLog(lp.event_log, f_top_dir) 
 
     for case, classified_trace in activity_log.c_event_log.items():
         print(case)

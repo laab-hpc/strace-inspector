@@ -2,7 +2,7 @@
 from process_inspector.activity_log import ActivityLog
 from process_inspector.dfg.reverse_maps import DFGReverseMaps
 from strace_inspector.parsers.parser_control import ParserControl, Mode
-from strace_inspector.prepare_data import Data
+from strace_inspector.data_processor import LogsProcessor
 from strace_inspector.classifiers.pathstrings import f_top_dir
 from process_inspector.dfg.dfg import DFG
 import glob
@@ -22,8 +22,8 @@ def test1():
     log_files = log_files1 + log_files2
     # log_files = log_files1 + []
     
-    data = Data(log_files, parser, n_workers=4)
-    data.prepare()
+    data = LogsProcessor(log_files, parser, n_workers=4)
+    data.process()
     activity_log = ActivityLog(data.event_log, f_top_dir) 
     reverse_maps = DFGReverseMaps(activity_log, next_attrs=['cmd', 'hostname'])
     
@@ -41,8 +41,8 @@ def test2():
     log_files = glob.glob(f'{log_dir}*.0.*')
     print(log_files)
         
-    data = Data(log_files, parser, n_workers=4)
-    data.prepare()
+    data = LogsProcessor(log_files, parser, n_workers=4)
+    data.process()
     activity_log = ActivityLog(data.event_log, f_top_dir) 
     reverse_maps = DFGReverseMaps(activity_log, next_attrs=['cmd', 'hostname'])
     
@@ -63,8 +63,8 @@ def test3():
     log_files = log_files1 + log_files2
     # log_files = log_files1 + []
     
-    data = Data(log_files, parser, n_workers=4)
-    data.prepare()
+    data = LogsProcessor(log_files, parser, n_workers=4)
+    data.process()
     activity_log = ActivityLog(data.event_log, f_top_dir) 
     reverse_maps = DFGReverseMaps(activity_log, next_attrs=['cmd', 'hostname'])
     
@@ -84,5 +84,5 @@ def test3():
 
 if __name__ == "__main__":
     test1()
-    # test2()
+    test2()
     test3()

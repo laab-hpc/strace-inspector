@@ -3,7 +3,98 @@ import time
 from .parsers.parse_files import parse_files
 from .logging_config import logger
 
-def aggregate_by_group(df, group_by_cols, key_col):
+
+class LogsProcessor:
+    def __init__(self, log_paths, parser, n_workers=4):
+        self.case_key = ['cmd','iter','hostname','pid']
+        self.event_data = None
+        self.event_log = None
+        self.case_meta_data = None
+        
+        self.event_data = self._parse(log_paths, parser, n_workers)
+        #event_data is free'd after process()
+        
+    
+    def _parse(self, log_paths, parser, n_workers):
+        start_time = time.perf_counter()
+        
+        data = parse_files(log_paths, parser, n_workers, 1)
+        if not data:
+            logger.error("[DATA] No data was provided.")
+            return pd.DataFrame()
+        
+        tmp = []
+        for log_name, df in data.items():
+            if 'pid' in df.columns: #else it should be an empty dataframe
+                df['cmd'] = log_name.split('.')[1]+';'  # extract command from log name
+                df['iter'] = log_name.split('.')[2]+';'
+                df['hostname'] = log_name.split('.')[3]+';'
+                tmp.append(df)
+                
+        if not tmp: # every df was empty
+            logger.warning("[DATA] All trace files are empty")
+            return pd.DataFrame()
+        
+        event_data = pd.concat(tmp, ignore_index=True)
+        event_data = event_data.sort_values(by='time', ascending=True)
+        
+        end_time = time.perf_counter()
+        elapsed = end_time - start_time
+        
+        nrows, ncols = event_data.shape
+        rows_per_sec = -1
+        if elapsed != 0:
+            rows_per_sec = int(nrows / elapsed)
+
+        logger.warning(f"[PARSE] nevents: {nrows} | nattrs: {ncols} | elapsed: {elapsed:.2f} s | process_rate: {rows_per_sec} rows/sec")
+        
+        return event_data        
+    
+                
+    def process(self):
+        self.event_log = {}
+        self.case_meta_data = {}
+        grouped = self.event_data.groupby(self.case_key)
+        md = []
+        for case, event_trace in grouped:
+            md.append(self._compute_case_meta_data(event_trace))
+            event_trace['time'] = pd.to_datetime(event_trace['time'].astype(float), unit='s')
+            self.event_log[case] = event_trace
+        self.case_meta_data = pd.DataFrame(md, index=self.event_log.keys())
+        self.event_data = None  # free memory
+            
+    
+    def _compute_case_meta_data(self, event_trace):
+        return {
+            'start': float(event_trace['time'].iloc[0]),
+            'end': float(event_trace['time'].iloc[-1]),
+            'sys_time': event_trace['duration'].sum(),
+            'bytes': event_trace['bytes'].sum(),
+            'hostname': event_trace['hostname'].iloc[0],
+            'pid': event_trace['pid'].iloc[0],
+            'cmd': event_trace['cmd'].iloc[0],
+            'iter': event_trace['iter'].iloc[0],
+        }
+    
+def prepare_cmd_meta_data(case_meta_data):
+    df = case_meta_data.copy()
+    cmd_run_data, cmd_data = _compute_obj_meta_data(
+        df,
+        group_by_cols=['cmd', 'iter'],
+        key_col='cmd'
+    )
+    return cmd_run_data, cmd_data
+
+def prepare_host_meta_data(case_meta_data):
+    df = case_meta_data.copy()
+    host_run_data, host_data = _compute_obj_meta_data(
+        df,
+        group_by_cols=['hostname', 'cmd', 'iter'],
+        key_col='hostname'
+    )
+    return host_run_data, host_data
+
+def _compute_obj_meta_data(df, group_by_cols, key_col):
     """
     Aggregate df by the given columns and return a dict
     indexed by key_col.
@@ -51,94 +142,4 @@ def aggregate_by_group(df, group_by_cols, key_col):
         
     #print(result)
 
-    return result
-
-class Data:
-    def __init__(self, log_paths, parser, n_workers=4):
-        self.case_key = ['cmd','iter','hostname','pid']
-        self.event_log = None
-        self.case_meta_data = None
-        self.obj_meta_data = None
-        
-        self.event_data = self._parse(log_paths, parser, n_workers)
-    
-    def _parse(self, log_paths, parser, n_workers):
-        start_time = time.perf_counter()
-        
-        data = parse_files(log_paths, parser, n_workers, 1)
-        if not data:
-            logger.error("[DATA] No data was provided.")
-            return pd.DataFrame()
-        
-        tmp = []
-        for log_name, df in data.items():
-            if 'pid' in df.columns: #else it should be an empty dataframe
-                df['cmd'] = log_name.split('.')[1]+';'  # extract command from log name
-                df['iter'] = log_name.split('.')[2]+';'
-                df['hostname'] = log_name.split('.')[3]+';'
-                tmp.append(df)
-                
-        if not tmp: # every df was empty
-            logger.warning("[DATA] All trace files are empty")
-            return pd.DataFrame()
-        
-        event_data = pd.concat(tmp, ignore_index=True)
-        event_data = event_data.sort_values(by='time', ascending=True)
-        
-        end_time = time.perf_counter()
-        elapsed = end_time - start_time
-        
-        nrows, ncols = event_data.shape
-        rows_per_sec = -1
-        if elapsed != 0:
-            rows_per_sec = int(nrows / elapsed)
-
-        logger.warning(f"[PARSE] nevents: {nrows} | nattrs: {ncols} | elapsed: {elapsed:.2f} s | process_rate: {rows_per_sec} rows/sec")
-        
-        return event_data        
-                
-    def prepare(self):
-        self.event_log = {}
-        self.case_meta_data = {}
-        grouped = self.event_data.groupby(self.case_key)
-        md = []
-        for case, event_trace in grouped:
-            md.append(self._compute_case_meta_data(event_trace))
-            event_trace['time'] = pd.to_datetime(event_trace['time'].astype(float), unit='s')
-            self.event_log[case] = event_trace
-        self.case_meta_data = pd.DataFrame(md, index=self.event_log.keys())
-        self.obj_meta_data = self._compute_obj_meta_data(self.case_meta_data)
-        self.event_data = None  # free memory
-            
-    
-    def _compute_case_meta_data(self, event_trace):
-        return {
-            'start': float(event_trace['time'].iloc[0]),
-            'end': float(event_trace['time'].iloc[-1]),
-            'sys_time': event_trace['duration'].sum(),
-            'bytes': event_trace['bytes'].sum(),
-            'hostname': event_trace['hostname'].iloc[0],
-            'pid': event_trace['pid'].iloc[0],
-            'cmd': event_trace['cmd'].iloc[0],
-            'iter': event_trace['iter'].iloc[0],
-        }
-    
-
-
-    def _compute_obj_meta_data(self, case_meta_data):
-        df = case_meta_data.copy()
-
-        obj_meta_data = {
-            "cmd": aggregate_by_group(
-                df,
-                group_by_cols=["cmd", "iter"],
-                key_col="cmd"
-            ),
-            "hostname": aggregate_by_group(
-                df,
-                group_by_cols=["hostname", "cmd", "iter"],
-                key_col="hostname"
-            ),
-        }
-
-        return obj_meta_data
+    return grouped_totals, result

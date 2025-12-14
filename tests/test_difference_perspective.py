@@ -1,7 +1,7 @@
 from process_inspector.activity_log import ActivityLog
 from process_inspector.dfg.reverse_maps import DFGReverseMaps
 from strace_inspector.parsers.parser_control import ParserControl, Mode
-from strace_inspector.prepare_data import Data
+from strace_inspector.data_processor import LogsProcessor
 from strace_inspector.classifiers.pathstrings import f_top_dir
 from process_inspector.dfg.dfg import DFG
 import glob
@@ -17,15 +17,15 @@ def test1():
     
     log_dir1 = "tests/traces/rw_ls_l/"    
     log_files1 = glob.glob(f'{log_dir1}*.st')
-    data = Data(log_files1, parser, n_workers=4)
-    data.prepare()
+    data = LogsProcessor(log_files1, parser, n_workers=4)
+    data.process()
     activity_log = ActivityLog(data.event_log, f_top_dir) 
     dfg1 = DFG(activity_log)
     
     log_dir2 = "tests/traces/rw_ls/"    
     log_files2 = glob.glob(f'{log_dir2}*.st')
-    data = Data(log_files2, parser, n_workers=4)
-    data.prepare()
+    data = LogsProcessor(log_files2, parser, n_workers=4)
+    data.process()
     activity_log = ActivityLog(data.event_log, f_top_dir) 
     dfg2 = DFG(activity_log)
     
@@ -44,16 +44,16 @@ def test2():
     
     log_dir1 = "tests/traces/rw_ls_l/"    
     log_files1 = glob.glob(f'{log_dir1}*.st')
-    data = Data(log_files1, parser, n_workers=4)
-    data.prepare()
+    data = LogsProcessor(log_files1, parser, n_workers=4)
+    data.process()
     activity_log = ActivityLog(data.event_log, f_top_dir) 
     dfg1 = DFG(activity_log)
     reverse_maps1 = DFGReverseMaps(activity_log, next_attrs=['cmd', 'hostname'])
     
     log_dir2 = "tests/traces/rw_ls/"    
     log_files2 = glob.glob(f'{log_dir2}*.st')
-    data = Data(log_files2, parser, n_workers=4)
-    data.prepare()
+    data = LogsProcessor(log_files2, parser, n_workers=4)
+    data.process()
     activity_log = ActivityLog(data.event_log, f_top_dir) 
     dfg2 = DFG(activity_log)
     reverse_maps2 = DFGReverseMaps(activity_log, next_attrs=['cmd', 'hostname'])
@@ -71,5 +71,5 @@ def test2():
         
 
 if __name__ == "__main__":
-    # test1()
+    test1()
     test2()
