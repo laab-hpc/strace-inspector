@@ -101,6 +101,10 @@ def test_activity_log():
     print(al_ret.activity_language)
     print(al_ret.activities)
     
+    classifiers = h5_store.get_available_classifiers()
+    print("Available classifiers:")
+    print(classifiers)
+    
     h5_store.close()
     
     print("SUCCESS")
@@ -129,6 +133,9 @@ def test_delete_run():
     print("Retrieved case md after deletion of non-existing run:")
     print(case_md_ret)
     
+    h5_store.delete_classifier("f_top_dir")
+    
+
     h5_store.close()
     
     print("SUCCESS")
@@ -136,4 +143,4 @@ def test_delete_run():
 if __name__ == "__main__":
     # test_add_case_md()
     test_activity_log()
-    #test_delete_run()
+    # test_delete_run()

@@ -2,6 +2,7 @@ import pandas as pd
 from process_inspector.activity_log import ActivityLog
 import warnings
 from tables import NaturalNameWarning
+import json
 
 warnings.filterwarnings(
     "ignore",
@@ -22,7 +23,7 @@ class H5Store:
     def add_case_md(self, case_md):        
         key = f"/case_md"
         try:
-            if key in self._store.keys():
+            if key in self._store:
                 df = self._store[key]
                 keys_to_delete = case_md[['cmd', 'iter']].drop_duplicates()    
                 df = pd.merge(df, keys_to_delete, on=['cmd', 'iter'], how='left', indicator=True).query('_merge == "left_only"').drop(columns=['_merge'])
@@ -55,6 +56,24 @@ class H5Store:
             store_key = f"/activity_log/{path}/{class_name}"
             try:
                 self._store.put(store_key, trace, format='table', data_columns=True)
+                
+                # class_key = f"/classifiers"
+                # if class_key in self._store:
+                #     classifiers = self._store[class_key]
+                #     _set = set(classifiers['name'].tolist()) | set([class_name])
+                # else:
+                #     _set = set([class_name])
+                # df = pd.DataFrame({'name': list(_set)})
+                # self._store.put(class_key, df, format='table', data_columns=True)
+                
+                node = self._store.get_node(f"/activity_log")
+                if hasattr(node._v_attrs, 'classifiers'):
+                    classifiers = set(json.loads(getattr(node._v_attrs, 'classifiers'))) | set([class_name])
+                else:
+                    classifiers = set([class_name])
+                setattr(node._v_attrs, 'classifiers', json.dumps(list(classifiers)))
+                
+                    
             except Exception as e:
                 raise IOError(f"Could not store activity log at {store_key}: {e}")
         
@@ -81,6 +100,14 @@ class H5Store:
         al.restore(c_event_log, language_log)
         return al
     
+    def get_available_classifiers(self):
+        node = self._store.get_node(f"/activity_log")
+        if hasattr(node._v_attrs, 'classifiers'):
+            classifiers = set(json.loads(getattr(node._v_attrs, 'classifiers')))
+            return list(classifiers)
+        else:
+            return []
+    
     def delete_run(self, cmd, iter):
         key = f"/case_md"
         try:
@@ -96,6 +123,15 @@ class H5Store:
             self._store.remove(al_path)
         except Exception as e:
             print(f"Could not delete activity log at {al_path}: {e}")
+    
+    def delete_classifier(self, class_name):
+        node = self._store.get_node(f"/activity_log")
+        if hasattr(node._v_attrs, 'classifiers'):
+            classifiers = set(json.loads(getattr(node._v_attrs, 'classifiers')))
+            if class_name in classifiers:
+                classifiers.remove(class_name)
+                setattr(node._v_attrs, 'classifiers', json.dumps(list(classifiers)))
+
     
     def close(self):
         if self._store is not None:
