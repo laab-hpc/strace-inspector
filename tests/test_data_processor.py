@@ -1,7 +1,7 @@
 from strace_inspector.parsers.parser_control import ParserControl, Mode
 from strace_inspector.parsers.parse_file import parse_file
 from strace_inspector.parsers.parse_files import parse_files
-from strace_inspector.data_processor import LogsProcessor, prepare_cmd_meta_data, prepare_host_meta_data
+from strace_inspector.data_processor import LogsProcessor, prepare_cmd_run_md, prepare_cmd_md, prepare_host_run_md, prepare_host_md
 
 import glob
 
@@ -58,17 +58,18 @@ def test_data_processor():
             if i > 2:
                 break
             
-    cmd_run_data, cmd_data = prepare_cmd_meta_data(lp.case_meta_data)
-    print("CMD RUN DATA")
-    print(cmd_run_data)
-    print("CMD DATA")
-    print(cmd_data)
-    
-    host_run_data, host_data = prepare_host_meta_data(lp.case_meta_data)
-    print("HOST RUN DATA")
-    print(host_run_data)
-    print("HOST DATA")
-    print(host_data)
+    cmd_run_md = prepare_cmd_run_md(lp.case_meta_data)
+    print("CMD RUN MD")
+    print(cmd_run_md)
+    cmd_md = prepare_cmd_md(cmd_run_md)
+    print("CMD MD")
+    print(cmd_md)
+    host_run_md = prepare_host_run_md(lp.case_meta_data)
+    print("HOST RUN MD")
+    print(host_run_md)
+    host_md = prepare_host_md(host_run_md)
+    print("HOST MD")
+    print(host_md)
     
     print("SUCCESS")
     

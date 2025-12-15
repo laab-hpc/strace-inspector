@@ -60,7 +60,8 @@ class LogsProcessor:
             md.append(self._compute_case_meta_data(event_trace))
             event_trace['time'] = pd.to_datetime(event_trace['time'].astype(float), unit='s')
             self.event_log[case] = event_trace
-        self.case_meta_data = pd.DataFrame(md, index=self.event_log.keys())
+        # self.case_meta_data = pd.DataFrame(md, index=self.event_log.keys())
+        self.case_meta_data = pd.DataFrame(md)
         self.event_data = None  # free memory
             
     
@@ -75,38 +76,42 @@ class LogsProcessor:
             'cmd': event_trace['cmd'].iloc[0],
             'iter': event_trace['iter'].iloc[0],
         }
-    
-def prepare_cmd_meta_data(case_meta_data):
+
+def prepare_cmd_run_md(case_meta_data):
     df = case_meta_data.copy()
-    cmd_run_data, cmd_data = _compute_obj_meta_data(
+    cmd_run_data = _compute_run_md(
         df,
-        group_by_cols=['cmd', 'iter'],
+        group_by_cols=['cmd', 'iter']
+    )
+    return cmd_run_data
+
+def prepare_host_run_md(case_meta_data):
+    df = case_meta_data.copy()
+    host_run_data = _compute_run_md(
+        df,
+        group_by_cols=['hostname', 'cmd', 'iter']
+    )
+    return host_run_data
+
+def prepare_cmd_md(cmd_run_md):
+    df = cmd_run_md.copy()
+    cmd_data = _compute_obj_md(
+        df,
         key_col='cmd'
     )
-    return cmd_run_data, cmd_data
+    return cmd_data
 
-def prepare_host_meta_data(case_meta_data):
-    df = case_meta_data.copy()
-    host_run_data, host_data = _compute_obj_meta_data(
+def prepare_host_md(host_run_md):
+    df = host_run_md.copy()
+    host_data = _compute_obj_md(
         df,
-        group_by_cols=['hostname', 'cmd', 'iter'],
         key_col='hostname'
     )
-    return host_run_data, host_data
+    return host_data
 
-def _compute_obj_meta_data(df, group_by_cols, key_col):
-    """
-    Aggregate df by the given columns and return a dict
-    indexed by key_col.
 
-    The output contains:
-    - sys_dur: list of aggregated sys_dur values
-    - bytes: list of aggregated bytes
-    - avg_sys_dur: mean of sys_dur list
-    - avg_bytes:   mean of bytes list
-    """
-
-    # Aggregate
+def _compute_run_md(df, group_by_cols):
+    
     grouped_totals = (
         df.groupby(group_by_cols)
         .agg(
@@ -119,12 +124,14 @@ def _compute_obj_meta_data(df, group_by_cols, key_col):
         )
     )
     grouped_totals["run_time"] = grouped_totals["end_max"] - grouped_totals["start_min"]
+    
+    return grouped_totals.reset_index(drop=False)
 
-    #print(grouped_totals)
+def _compute_obj_md(run_md, key_col):
     result = {}
 
     # Index is a MultiIndex based on group_by_cols
-    for key_value, group in grouped_totals.groupby(level=key_col):
+    for key_value, group in run_md.groupby(key_col):
         sys_time_list = group["sys_time_sum"].tolist()
         bytes_list = group["bytes_sum"].tolist()
         runtime_list = group["run_time"].tolist()
@@ -140,6 +147,5 @@ def _compute_obj_meta_data(df, group_by_cols, key_col):
             "n_pids": int(group["pid_count"].mean()),
         }
         
-    #print(result)
-
-    return grouped_totals, result
+    return result
+        

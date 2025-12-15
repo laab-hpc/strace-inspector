@@ -1,6 +1,6 @@
 
 from strace_inspector.parsers.parser_control import ParserControl, Mode
-from strace_inspector.data_processor import LogsProcessor, prepare_cmd_meta_data
+from strace_inspector.data_processor import LogsProcessor, prepare_cmd_run_md, prepare_cmd_md
 
 def prepare_data(trace_files, mode):
 
@@ -19,7 +19,8 @@ def prepare_data(trace_files, mode):
         data = {}
         
         data['event_log'] = lp.event_log
-        data['cmd_run_data'], data['cmd_data'] = prepare_cmd_meta_data(lp.case_meta_data)
+        data['cmd_run_md'] = prepare_cmd_run_md(lp.case_meta_data)
+        data['cmd_md'] = prepare_cmd_md(data['cmd_run_md'])
                 
         return data
     else:

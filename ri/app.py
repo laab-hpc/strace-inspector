@@ -55,7 +55,7 @@ def configure():
     if pre_fill:
         pre_fill = CONFIG
         
-    return render_template('configure.html', mode=MODE, data_prepared=DATA_PREPARED, attrs=DATA['cmd_data'], pre_fill=pre_fill)
+    return render_template('configure.html', mode=MODE, data_prepared=DATA_PREPARED, attrs=DATA['cmd_md'], pre_fill=pre_fill)
 
 @bp.route('/construct_dfg', methods=['GET', 'POST'])
 def construct_dfg():
@@ -95,14 +95,14 @@ def box_plots():
     
     # print(DATA.obj_meta_data)
     cmd_runtime = {}
-    for k, v in DATA['cmd_data'].items():
+    for k, v in DATA['cmd_md'].items():
         cmd_runtime[k[:-1]] = v['runtime_list']
      
     cmd_sys_time = {}
-    for k, v in DATA['cmd_data'].items():
+    for k, v in DATA['cmd_md'].items():
         cmd_sys_time[k[:-1]] = v['sys_time_list']
         
-    return render_template('box_plots.html', mode=MODE, attrs=DATA['cmd_data'], cmd_runtime=cmd_runtime, cmd_sys_time=cmd_sys_time)
+    return render_template('box_plots.html', mode=MODE, attrs=DATA['cmd_md'], cmd_runtime=cmd_runtime, cmd_sys_time=cmd_sys_time)
 
 @bp.route('/test')
 def test():
