@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+import os
+import glob
+from strace_inspector.parsers.parser_control import ParserControl, Mode
+from strace_inspector.data_processor import LogsProcessor
+from process_inspector.activity_log import ActivityLog
+from strace_inspector import classifiers
+from strace_inspector.h5_store import H5Store
+import argparse
+
+def get_traces(data_dir):
+    trace_files = []
+    if os.path.exists(data_dir):
+        trace_files = glob.glob(os.path.abspath(os.path.join(data_dir, f'stio*.st')), recursive=True)
+        if not trace_files:
+            print(f'\033[93mWarning: No trace files in dir "{data_dir}".\033[0m')
+    else:
+        print(f'\033[93mWarning: Data directory "{data_dir}" does not exist.\033[0m')
+    return trace_files
+
+if __name__ == "__main__":
+    
+    # example usage:
+    #./tracer/st-store -d ./tests/traces/rw_ls/ -c f_swlibs -o x.h5
+    
+    parser = argparse.ArgumentParser(description='Run the Strace Inspector reporting interface.')
+    
+    parser.add_argument(
+        '-d', '--dirs',
+        nargs='+',
+        action='extend',
+        required=True,
+        help='One or more directories containing strace files. You can repeat this flag.'
+    )
+    
+    parser.add_argument(
+        '-o', '--output',
+        required=True,
+        help='Path to output H5 store file.'
+    )
+    
+    parser.add_argument(
+        '-c', '--classifier',
+        nargs='+',
+        action='extend',
+        required=True,
+        help='One or more classifiers to use. You can repeat this flag.',
+    )
+    
+    parser.add_argument(
+        '-m', '--mode',
+        choices=['stiorw', 'stiorwm'],
+        default='stiorw',
+        help='Execution mode. Must be one of: stiorw (default) or stiorwm.'
+    )
+    
+    
+    args = parser.parse_args()
+    data_dirs = args.dirs
+    output_path = args.output
+    classifier_names = args.classifier
+    mode = args.mode
+    
+    all_trace_files = []
+    for data_dir in data_dirs:
+        trace_files = get_traces(data_dir)
+        all_trace_files.extend(trace_files)
+        
+    for trace_file in all_trace_files:
+        print(f"Found trace file: {trace_file}")
+    
+    print(f"Using classifiers: {classifier_names}")
+    
+    if mode == 'stiorw':
+        parser = ParserControl(Mode.RW).parser
+    elif mode == 'stiorwm':
+        parser = ParserControl(Mode.RWM).parser
+    else:
+        raise ValueError(f'This should not happen! Unsupported mode was passed: {mode}')
+    
+    # try to import the classifiers
+    for cname in classifier_names:
+        if not hasattr(classifiers, cname):
+            raise ValueError(f'Classifier "{cname}" not found in strace_inspector.classifiers module.')
+    
+    lp = LogsProcessor(all_trace_files, parser, n_workers=4)
+    lp.process()
+    
+    h5_store = H5Store(output_path, mode='a')
+    h5_store.add_case_md(lp.case_meta_data)
+    h5_store.add_attribute("Mode", mode)
+
+    for cname in classifier_names:
+        print(f"Applying classifier: {cname}")
+        classifier_fn = getattr(classifiers, cname)        
+        al = ActivityLog(lp.event_log, classifier_fn)         
+        h5_store.add_activity_log(al)
+        
+        
+    print(f"H5 store created at: {output_path}")  
+    h5_store.close()

@@ -25,9 +25,12 @@ class H5Store:
         try:
             if key in self._store:
                 df = self._store[key]
-                keys_to_delete = case_md[['cmd', 'iter']].drop_duplicates()    
-                df = pd.merge(df, keys_to_delete, on=['cmd', 'iter'], how='left', indicator=True).query('_merge == "left_only"').drop(columns=['_merge'])
-                df = pd.concat([df, case_md], ignore_index=True)           
+                if not isinstance(df, pd.DataFrame):
+                    df = case_md
+                else:
+                    keys_to_delete = case_md[['cmd', 'iter']].drop_duplicates()    
+                    df = pd.merge(df, keys_to_delete, on=['cmd', 'iter'], how='left', indicator=True).query('_merge == "left_only"').drop(columns=['_merge'])
+                    df = pd.concat([df, case_md], ignore_index=True)           
             else:
                 df = case_md
                 
@@ -56,15 +59,6 @@ class H5Store:
             store_key = f"/activity_log/{path}/{class_name}"
             try:
                 self._store.put(store_key, trace, format='table', data_columns=True)
-                
-                # class_key = f"/classifiers"
-                # if class_key in self._store:
-                #     classifiers = self._store[class_key]
-                #     _set = set(classifiers['name'].tolist()) | set([class_name])
-                # else:
-                #     _set = set([class_name])
-                # df = pd.DataFrame({'name': list(_set)})
-                # self._store.put(class_key, df, format='table', data_columns=True)
                 
                 node = self._store.get_node(f"/activity_log")
                 if hasattr(node._v_attrs, 'classifiers'):
@@ -133,6 +127,22 @@ class H5Store:
                 setattr(node._v_attrs, 'classifiers', json.dumps(list(classifiers)))
 
     
+    def add_attribute(self, key, value):
+        node = self._store.get_node(f"/")
+        setattr(node._v_attrs, key, value)
+        
+    def get_attribute(self, key):
+        node = self._store.get_node(f"/")
+        if hasattr(node._v_attrs, key):
+            return getattr(node._v_attrs, key)
+        else:
+            return None
+             
+    def delete_attribute(self, key):
+        node = self._store.get_node(f"/")
+        if hasattr(node._v_attrs, key):
+            delattr(node._v_attrs, key)
+            
     def close(self):
         if self._store is not None:
             self._store.close()

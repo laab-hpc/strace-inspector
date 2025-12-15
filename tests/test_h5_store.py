@@ -105,6 +105,11 @@ def test_activity_log():
     print("Available classifiers:")
     print(classifiers)
     
+    h5_store.add_attribute("Mode", "RWM")
+    h5_store.add_attribute("Version", "1.0")
+    print(h5_store.get_attribute("Mode"))
+    
+    
     h5_store.close()
     
     print("SUCCESS")
@@ -134,6 +139,7 @@ def test_delete_run():
     print(case_md_ret)
     
     h5_store.delete_classifier("f_top_dir")
+    h5_store.delete_attribute("Version")
     
 
     h5_store.close()
