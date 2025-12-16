@@ -12,10 +12,10 @@
                     command
                 {% elif not config.use_hostname %}
                     command
-                    <br><a class="link-offset-1 small" href="{{ url_for('main.construct_dfg', use_hostname='true') }}">change to hostname</a>
+                    <br><a class="link-offset-1 small" href="{{ url_for('st_lp.construct_dfg', use_hostname='true') }}">change to hostname</a>
                 {% else  %}
                     hostname
-                    <br><a class="link-offset-1 small" href="{{ url_for('main.construct_dfg') }}">change to command</a>
+                    <br><a class="link-offset-1 small" href="{{ url_for('st_lp.construct_dfg') }}">change to command</a>
                 {% endif %}
             </td>
         </tr>

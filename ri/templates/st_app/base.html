@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-<link id="favicon" rel="shortcut icon" type="image/x-icon" href="{{ url_for('main.static', filename='img/st_icon.svg') }}">
-<!-- <link rel="stylesheet" href="{{ url_for('main.static', filename='css/ext/bootstrap.min.css') }}"> -->
+<link id="favicon" rel="shortcut icon" type="image/x-icon" href="{{ url_for('st_app.static', filename='img/st_icon.svg') }}">
+<!-- <link rel="stylesheet" href="{{ url_for('st_app.static', filename='css/ext/bootstrap.min.css') }}"> -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
-<!-- <link rel="stylesheet" href="{{ url_for('main.static', filename='css/ext/font-awesome.min.css') }}"> -->
+<!-- <link rel="stylesheet" href="{{ url_for('st_app.static', filename='css/ext/font-awesome.min.css') }}"> -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
-<!-- <link rel="stylesheet" href="{{ url_for('main.static', filename='css/style.css') }}"> -->
+<!-- <link rel="stylesheet" href="{{ url_for('st_app.static', filename='css/style.css') }}"> -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 <script src="https://code.jquery.com/jquery-3.7.1.js"></script>
 <style>
@@ -110,8 +110,8 @@
   <div class="container-fluid">
 
     <!-- Brand (always visible) -->
-    <a class="navbar-brand ll-brand" href="{{ url_for('main.index') }}">
-         <img id="st_logo" src="{{ url_for('main.static', filename='img/logo-st_inspector-white.png') }}" alt="logo">
+    <a class="navbar-brand ll-brand" href="{{ url_for('st_lp.index') }}">
+         <img id="st_logo" src="{{ url_for('st_app.static', filename='img/logo-st_inspector-white.png') }}" alt="logo">
     </a>
 
     <!-- Toggler for small screens -->
@@ -165,7 +165,7 @@
         <li class="nav-item">
           <!-- <a class="nav-link" href="#"><b>LLView</b></a> -->
           <a class="nav-link p-0" href="#">
-            <img id="llview_logo" src="{{ url_for('main.static', filename='img/logo-ll-bench-white.png') }}" alt="logo">
+            <img id="llview_logo" src="{{ url_for('st_app.static', filename='img/logo-ll-bench-white.png') }}" alt="logo">
           </a>
         </li>
       </ul>
@@ -189,7 +189,7 @@
         <div id="footer-right">
             <a href="https://www.fz-juelich.de/en/legal-notice" style="padding-right:15px;">Legal Notice</a>
             <a href="http://www.fz-juelich.de/ias/jsc">
-                <img id="institution_logo" src="{{ url_for('main.static', filename='img/Logo_FZ_Juelich_CMYK_jsc_white.svg') }}" alt="logo">
+                <img id="institution_logo" src="{{ url_for('st_app.static', filename='img/Logo_FZ_Juelich_CMYK_jsc_white.svg') }}" alt="logo">
             </a>
         </div>
     </footer>

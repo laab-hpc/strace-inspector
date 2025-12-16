@@ -1,4 +1,4 @@
-{% extends 'base.html' %}
+{% extends 'st_app/base.html' %}
 
 {% block styles %}
 <style>
@@ -27,7 +27,7 @@
       <h5 class="alert-heading">Error</h5>
       <p>{{ msg }}</p>
     </div>
-    <a class="btn" href="{{ url_for('main.configure') }}">Try Again</a>
+    <a class="btn" href="{{ url_for('st_lp.configure') }}">Try Again</a>
   </div>
 
 </div>   

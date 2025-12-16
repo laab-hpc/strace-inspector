@@ -18,7 +18,7 @@ mkdir -p "$OUTDIR"
 IOR_BIN=/p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/ior/install/bin/ior
 
 # Set up strace inspector environment
-source /p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/tracer/set_env.sh
+source /p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_inspector/cli-tools/set_env.sh
 mkdir -p st_${SLURM_JOB_ID}
 export ST_LOG_DIR=$(pwd)/st_${SLURM_JOB_ID}
 
