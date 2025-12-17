@@ -22,7 +22,8 @@ source /p/project1/ccstao/sankaran2/projects/p_llview/process_inspector/strace_i
 mkdir -p st_${SLURM_JOB_ID}
 export ST_LOG_DIR=$(pwd)/st_${SLURM_JOB_ID}
 
-
+#change to.. 
+#stiorw -j ${SLURM_JOB_ID} -c "ior_a" -i 0 .. 
 srun -N 8 -n 128 stiorw -t "ior_a" -i 0 $IOR_BIN -a mpiio -t 16m -b 5g -s 1 -i 1 -w -r -C -e -g -F -o "$OUTDIR/testfile_${SLURM_JOB_ID}_0"
 srun -N 8 -n 128 stiorw -t "ior_a" -i 1 $IOR_BIN -a mpiio -t 16m -b 5g -s 1 -i 1 -w -r -C -e -g -F -o "$OUTDIR/testfile_${SLURM_JOB_ID}_1"
 srun -N 8 -n 128 stiorw -t "ior_a" -i 2 $IOR_BIN -a mpiio -t 16m -b 5g -s 1 -i 1 -w -r -C -e -g -F -o "$OUTDIR/testfile_${SLURM_JOB_ID}_2"

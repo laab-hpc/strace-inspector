@@ -21,7 +21,7 @@ def get_traces(data_dir):
 if __name__ == "__main__":
     
     # example usage:
-    #./tracer/st-store -d ./tests/traces/rw_ls/ -c f_swlibs -o x.h5
+    #st-store -d ./tests/traces/rw_ls/ -c f_swlibs -o x.h5
     
     parser = argparse.ArgumentParser(description='Run the Strace Inspector reporting interface.')
     

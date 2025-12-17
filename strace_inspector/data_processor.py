@@ -124,6 +124,14 @@ def _compute_run_md(df, group_by_cols):
         )
     )
     grouped_totals["run_time"] = grouped_totals["end_max"] - grouped_totals["start_min"]
+    grouped_totals = grouped_totals.sort_values(by="start_min", ascending=True)
+    
+    grouped_totals["timestamp"] = (
+        pd.to_datetime(grouped_totals["start_min"], unit='s')
+        .dt.tz_localize('UTC')
+        .dt.tz_convert('Europe/Berlin')
+        .dt.strftime('%Y-%m-%d %H:%M:%S %Z')
+    )
     
     return grouped_totals.reset_index(drop=False)
 

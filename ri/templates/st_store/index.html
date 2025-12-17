@@ -1,6 +1,13 @@
 {% extends 'st_app/base.html' %}
 
 {% block styles %}
+<link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css">
+<link rel="stylesheet" href="{{ url_for('st_app.static', filename='css/llb_dt_jsc.css') }}">
+<style>
+.code-font {
+    font-family: "Courier New", Courier, monospace;
+  }
+</style>
 {% endblock %}
 
 {% block title %}ST store{% endblock %}
@@ -10,14 +17,122 @@
 {% endblock navbar %}
     
 {% block content %}
+<div class="container-fluid py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white" style="background-color: var(--fzj-color-blue);">
+      <h5 class="mb-0">ST-Store</h5>
+    </div>
+    <div class="card-body" style="font-size: 16px;">
+        <table class="table table-borderless align-top">
+          <tr>
+            <td><strong>Path: </strong></td>
+            <td class="code-font" style="word-break: break-all;">{{ store_path }}</td>
+          </tr>
+          <tr>
+            <td><strong>Size: </strong></td>
+            <td class="code-font">{{ store_size_mb | round(2) }} MB</td>
+          </tr>
+          <tr>
+            <td><strong>Mode/ Classifiers: </strong></td>
+            <td class="code-font">
+                {{ mode }} /
+                ({% for cl in classifiers %}
+                    {{ cl }}{% if not loop.last %}, {% endif %}
+                {% endfor %})
+            </td>
+          </tr>
+        </table>
+    </div>
+  </div>
+</div>
 
-<h2>ST Store</h2>
 
-<p>Path: {{ store_path }}</p>
+<div class="container-fluid py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white" style="background-color: var(--fzj-color-blue);">
+      <h5 class="mb-0">
+        Available runs
+      </h5>
+    </div>
+    <div class="card-body">
+      <table  id="cmd_table" class="llb_dt_jsc display" style="width:100%;font-size: 14px;">
+                <thead>
+                  <tr>
+                      <th></th>
+                      <th>Timestamp (CET)</th>
+                      <th>Command</th>
+                      <th>Iter</th>
+                      <th>Runtime (s)</th>
+                      <th>Systime (s)</th>
+                      <th>I/O size (MB)</th>
+                      <th>nhosts</th>
+                      <th>nprocs</th>
+                  </tr>
+                  <tr>
+                    <th><input type="checkbox" id="select_all_cmd"></th>
+                    <th><input class="o1" type="text" data-col="1" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="2" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="3" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="4" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="5" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="6" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="7" placeholder="filter"></th>
+                    <th><input class="o1" type="text" data-col="8" placeholder="filter"></th>
+                  </tr>
+              </thead>
+              <tbody>
+                {% for id, row in cmd_run_md.iterrows() %}
+                    <tr>
+                        <td><input type="checkbox" class="cmd-select" value="{{ row.cmd }},{{ row.iter }}"></td>
+                        <td>{{ row.timestamp.split('CET')[0]  }}</td>
+                        <td>{{ row.cmd }}</td>
+                        <td>{{ row.iter }}</td>
+                        <td>{{ row.run_time | round(3) }}</td>
+                        <td>{{ row.sys_time_sum | round(3) }}</td>
+                        <td>{{ (row.bytes_sum / (1024 * 1024)) | round(3) }}</td>
+                        <td>{{ row.hostname_count }}</td>
+                        <td>{{ row.pid_count }}</td>
+                    </tr>
+                {% endfor %}
+              </tbody>
+      </table>    
+    </div>
+  </div>
+</div>
 {% endblock content %}
 
 {% block footer_left %}    
 {% endblock footer_left %}     
 
 {% block scripts %}
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
+<script src="{{ url_for('st_app.static', filename='js/llb_datatable_filter.js') }}"></script>
+<script>
+        $(document).ready( function () {
+
+            var table_cmd = $('#cmd_table').DataTable({
+                "orderCellsTop": true, 
+                "pageLength": 15,
+            });
+            
+            $.fn.dataTable.ext.search.push(makeDtFilter('#cmd_table'));
+
+            $('#cmd_table_wrapper').find('.dt-search').hide(); // hide the global search box
+            $('#cmd_table_wrapper').find('.dt-length').hide(); // hide the global search box
+            $('#cmd_table').find('thead input').on('keyup change', function () {
+                table_cmd.draw();
+            });
+
+            // Select all for CMD table
+            $('#select_all_cmd').on('click', function () {
+                const checked = this.checked;
+
+                // Only affect visible rows (respect filtering + paging)
+                $('#cmd_table').DataTable().rows({ search: 'applied' }).every(function () {
+                    $(this.node()).find('.cmd-select').prop('checked', checked);
+                });
+            });
+
+        });
+</script>
 {% endblock scripts %}
