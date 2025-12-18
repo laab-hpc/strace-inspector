@@ -67,6 +67,7 @@ def construct_dfg():
     if not DATA_PREPARED:
         return redirect(url_for(f'{name}.configure'))
     
+    #to do.. prefill should be implemented in front end
     global CONFIG
     
     if request.form:

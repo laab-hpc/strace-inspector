@@ -1,0 +1,227 @@
+{% extends 'st_main/base.html' %}
+
+{% block styles %}
+<style>
+  .code-font {
+    font-family: "Courier New", Courier, monospace;
+  }
+  
+  .start-btn{
+        background-color: var(--fzj-color-gray);
+        font-family:sans-serif
+  }
+  .start-btn:hover{
+      background-color: var(--fzj-color-green);
+  }
+
+  .start-btn img{
+      height: 30px;
+      width: 30px;
+  }
+</style>
+{% endblock %}
+
+{% block title %}Strace Inspector{% endblock %}
+
+
+{% block navbar %}
+<!-- <li class="nav-item">
+    <a class="nav-link" href="{{ url_for('st_main.index') }}">Traces</a>
+</li> -->
+{% endblock navbar %}
+    
+{% block content %}
+
+<form action="{{ url_for('st_main.construct_dfg') }}" method="POST">
+<div class="container-fluid py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white" style="background-color: var(--fzj-color-blue);">
+      <h5 class="mb-0">Perspective</h5>
+    </div>
+    <div class="card-body" style="font-size: 16px;">
+        <table class="table table-borderless align-top">
+          <tr>
+            <td><strong>Trace identifier: </strong></td>
+            <td class="code-font">command/iter/host/pid</td>
+          </tr>
+          <tr>
+            <td><strong>Perspective: </strong></td>
+            <td class="code-font">
+                  <label><input type="radio" name="perspective" value="stats" checked> stats</label>
+                  &nbsp;&nbsp;&nbsp;
+                  <label><input type="radio" name="perspective" value="diff"> diff</label>
+                  &nbsp;&nbsp;
+                  <label><input type="radio" name="perspective" value="ranks"> ranks</label>
+
+            </td>
+          </tr>
+        </table>
+    </div>
+  </div>
+</div>
+
+
+<div class="container-fluid py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white d-flex justify-content-between" style="background-color: var(--fzj-color-blue);">
+      <h5 class="mb-0">
+        Aggregated Data
+      </h5>
+      <div>
+        by: 
+        <a href="{{ url_for('st_main.configure_cmd') }}" class="btn btn-sm btn-light" style="background-color: var(--fzj-color-gray);">cmd</a>
+        <a href="{{ url_for('st_main.configure_cmd_run') }}" class="btn btn-sm btn-light" style="background-color: var(--fzj-color-gray);">+ iter</a>
+        <a href="{{ url_for('st_main.configure_cmd') }}" class="btn btn-sm btn-light" style="background-color: var(--fzj-color-gray);">+ iter,host</a>
+      </div>
+      
+    </div>
+    <div class="card-body">
+
+        <div id="cmd_div" class="container-fluid" style="overflow-x: auto; width: 100%;">
+          <table id="cmd_table" class="llb_dt_jsc display compact" style="font-size: 14px;">
+              {% block table_1 %}
+              {% endblock table_1 %}
+          </table>
+        </div>
+
+        <div id="cmd_div_red" class="container-fluid" style="overflow-x: auto; width: 100%;">
+          <table id="cmd_table_red" class="llb_dt_jsc display compact" style="font-size: 14px;">
+              {% block table_2 %}
+              {% endblock table_2 %}
+          </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid py-4">
+  <div class="card shadow-sm border-0">
+      <div class="card-header text-white" style="background-color: var(--fzj-color-blue);">
+        <h5 class="mb-0">
+          Classifier
+        </h5>
+      </div>
+      <div class="card-body" style="font-size: 16px;">
+        <table class="table table-borderless align-top">
+          <tr>
+            <td><strong>Select classifier: </strong></td>
+            <td class="code-font">            
+              {% for cls in classifiers  %}
+                <label><input type="radio" name="classifier" value="{{ cls }}" checked> {{ cls }}</label>
+                  &nbsp;
+              {% endfor %}                                  
+            </td>
+          </tr>
+        </table>
+    </div>
+  </div>
+</div>
+
+
+<div class="container d-flex justify-content-center">
+  <input type="hidden" name="selected_cmds" id="selected_cmds">
+  <input type="hidden" name="selected_cmds_red" id="selected_cmds_red">
+  <button type="submit" class="btn start-btn">
+      <img src="{{ url_for('st_main.static', filename='img/st_icon.svg') }}" alt="">
+      Construct DFG
+  </button>
+</div>
+
+</form>
+  
+
+{% endblock content %}
+
+{% block footer_left %}
+{% endblock footer_left %}
+
+{% block scripts %}
+    <script>
+      function toggleSections() {
+          const perspective = $('input[name="perspective"]:checked').val();
+
+          const isDiff = perspective === 'diff';
+
+          // diff sections
+          $('#cmd_div_red').toggle(isDiff).find(':input').prop('disabled', !(isDiff));
+        }
+
+    $(document).ready( function () {
+
+            var table_cmd = $('#cmd_table').DataTable({
+                "orderCellsTop": true, 
+                "pageLength": 10,
+                "compact": true,
+            });
+            
+            $.fn.dataTable.ext.search.push(makeDtFilter('#cmd_table'));
+
+            $('#cmd_table_wrapper').find('.dt-search').hide(); // hide the global search box
+            $('#cmd_table_wrapper').find('.dt-length').hide(); // hide the global search box
+            $('#cmd_table').find('thead input').on('keyup change', function () {
+                table_cmd.draw();
+            });
+
+            
+            var table_cmd_red = $('#cmd_table_red').DataTable({
+                "orderCellsTop": true, 
+                "pageLength": 10,
+                "compact": true,
+            });
+            
+            $.fn.dataTable.ext.search.push(makeDtFilter('#cmd_table_red'));
+
+            $('#cmd_table_red_wrapper').find('.dt-search').hide(); // hide the global search box
+            $('#cmd_table_red_wrapper').find('.dt-length').hide(); // hide the global search box
+            $('#cmd_table_red').find('thead input').on('keyup change', function () {
+                table_cmd_red.draw();
+            });
+
+
+
+            // Bind listeners
+            $('input[name="perspective"]').on('change', toggleSections);
+
+            // Run once on load
+            toggleSections();
+
+            // Select all for CMD table
+            $('#cmd_table .select_all_cmd').on('click', function () {
+                const checked = this.checked;
+
+                // Only affect visible rows (respect filtering + paging)
+                $('#cmd_table').DataTable().rows({ search: 'applied' }).every(function () {
+                    $(this.node()).find('.cmd-select').prop('checked', checked);
+                });
+            });
+
+            // Select all for CMD RED table
+            $('#cmd_table_red .select_all_cmd').on('click', function () {
+                const checked = this.checked;
+                // Only affect visible rows (respect filtering + paging)
+                $('#cmd_table_red').DataTable().rows({ search: 'applied' }).every(function () {
+                    $(this.node()).find('.cmd-select').prop('checked', checked);
+                });
+            });
+
+            // On submit, gather selected commands from BOTH tables
+            $('form').on('submit', function(e) {
+                const selected = [];
+                const selected_red = [];
+
+                // Collect checkboxes from both tables
+                document.querySelectorAll('#cmd_table .cmd-select:checked').forEach(cb => {
+                    selected.push(cb.value);
+                });
+
+                document.querySelectorAll('#cmd_table_red .cmd-select:checked').forEach(cb => {
+                    selected_red.push(cb.value);
+                });
+
+                $('#selected_cmds').val(JSON.stringify(selected));
+                $('#selected_cmds_red').val(JSON.stringify(selected_red));
+            });
+
+    });
+    </script>
+{% endblock scripts %}

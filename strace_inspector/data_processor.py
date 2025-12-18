@@ -6,7 +6,9 @@ from .logging_config import logger
 
 class LogsProcessor:
     def __init__(self, log_paths, parser, n_workers=4):
-        self.case_key = ['cmd','iter','hostname','pid']
+        #assumptions: for each log file, cmd and iter tags should be unique.. this should perhaps be checked at tracing level.. 
+        # in other words, same combination of (cmd tag, iter) cannot belong to different jobids.. 
+        self.case_key = ['cmd','iter','hostname', 'pid']
         self.event_data = None
         self.event_log = None
         self.case_meta_data = None
@@ -26,9 +28,11 @@ class LogsProcessor:
         tmp = []
         for log_name, df in data.items():
             if 'pid' in df.columns: #else it should be an empty dataframe
-                df['cmd'] = log_name.split('.')[1]+';'  # extract command from log name
-                df['iter'] = log_name.split('.')[2]+';'
-                df['hostname'] = log_name.split('.')[3]+';'
+                parts = log_name.split('.')
+                df['cmd'] = parts[1]+';'  # extract command from log name
+                df['iter'] = parts[2]+';'
+                df['hostname'] = parts[3]+';'
+                df['jobid'] = parts[-2]
                 tmp.append(df)
                 
         if not tmp: # every df was empty
@@ -75,6 +79,7 @@ class LogsProcessor:
             'pid': event_trace['pid'].iloc[0],
             'cmd': event_trace['cmd'].iloc[0],
             'iter': event_trace['iter'].iloc[0],
+            'jobid': event_trace['jobid'].iloc[0],
         }
 
 def prepare_cmd_run_md(case_meta_data):
@@ -121,6 +126,7 @@ def _compute_run_md(df, group_by_cols):
             bytes_sum=("bytes", "sum"),
             pid_count=("pid", "nunique"),
             hostname_count=("hostname", "nunique"),
+            jobid=("jobid", "first"),
         )
     )
     grouped_totals["run_time"] = grouped_totals["end_max"] - grouped_totals["start_min"]

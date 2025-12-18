@@ -1,8 +1,8 @@
-{% extends 'st_app/base.html' %}
+{% extends 'st_main/base.html' %}
 
 {% block styles %}
 <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css">
-<link rel="stylesheet" href="{{ url_for('st_app.static', filename='css/llb_dt_jsc.css') }}">
+<link rel="stylesheet" href="{{ url_for('st_main.static', filename='css/llb_dt_jsc.css') }}">
 <style>
     .start-btn{
         background-color: var(--fzj-color-gray);
@@ -60,7 +60,7 @@
 {% if trace_files %}
 <div class="container d-flex justify-content-center">
     <a href="{{ url_for('st_lp.configure') }}" class="btn start-btn">
-        <img src="{{ url_for('st_app.static', filename='img/st_icon.svg') }}" alt="">
+        <img src="{{ url_for('st_main.static', filename='img/st_icon.svg') }}" alt="">
         Inspect
     </a>
 </div>

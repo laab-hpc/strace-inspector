@@ -1,8 +1,8 @@
-{% extends 'st_app/base.html' %}
+{% extends 'st_main/base.html' %}
 
 {% block styles %}
 <link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css">
-<link rel="stylesheet" href="{{ url_for('st_app.static', filename='css/llb_dt_jsc.css') }}">
+<link rel="stylesheet" href="{{ url_for('st_main.static', filename='css/llb_dt_jsc.css') }}">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=side_navigation" />
 <script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
 
@@ -73,7 +73,7 @@
 <div class="row">
     <div id="mainCol" class="col-8">
         <div class="llb_dfg">
-            <!-- <iframe src="{{ url_for('st_app.static', filename=dfg_path) }}" frameborder="0"></iframe> -->
+            <!-- <iframe src="{{ url_for('st_main.static', filename=dfg_path) }}" frameborder="0"></iframe> -->
             <iframe frameborder="0"></iframe>
         </div>
     </div>
@@ -111,11 +111,11 @@
 
 {% block scripts %}
 
-    <!-- <script src="{{ url_for('st_app.static', filename='js/llb_datatable_filter.js') }}"></script> -->
+    <!-- <script src="{{ url_for('st_main.static', filename='js/llb_datatable_filter.js') }}"></script> -->
     <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script> -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
-    <script src="{{ url_for('st_app.static', filename='js/pr_boxplot.js') }}"></script>
+    <script src="{{ url_for('st_main.static', filename='js/pr_boxplot.js') }}"></script>
 <script>
     document.addEventListener("DOMContentLoaded", () => {
 
@@ -128,7 +128,7 @@
         const overview    = document.getElementById("obj_overview");
         const nodeInfo    = document.getElementById("node_info");
 
-        const dfgSrc      = "{{ url_for('st_app.static', filename=dfg_path) }}";
+        const dfgSrc      = "{{ url_for('st_main.static', filename=dfg_path) }}";
 
 
         /* ---------------------------------------------------

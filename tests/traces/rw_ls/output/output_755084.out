@@ -1,0 +1,297 @@
+[ST] STIO | tag=ls | iter=0 | host=jsfc088 | pid=21935 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.0.jsfc088.755084.st ls
+[ST] STIO | tag=ls | iter=0 | host=jsfc088 | pid=21936 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.0.jsfc088.755084.st ls
+[ST] STIO | tag=ls | iter=0 | host=jsfc088 | pid=21937 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.0.jsfc088.755084.st ls
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+[ST] STIO | tag=ls | iter=0 | host=jsfc089 | pid=21655 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.0.jsfc089.755084.st ls
+[ST] STIO | tag=ls | iter=0 | host=jsfc089 | pid=21654 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.0.jsfc089.755084.st ls
+[ST] STIO | tag=ls | iter=0 | host=jsfc089 | pid=21653 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.0.jsfc089.755084.st ls
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+[ST] STIO | tag=ls | iter=1 | host=jsfc088 | pid=22290 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.1.jsfc088.755084.st ls
+[ST] STIO | tag=ls | iter=1 | host=jsfc089 | pid=21905 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.1.jsfc089.755084.st ls
+[ST] STIO | tag=ls | iter=1 | host=jsfc088 | pid=22289 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.1.jsfc088.755084.st ls
+[ST] STIO | tag=ls | iter=1 | host=jsfc088 | pid=22291 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.1.jsfc088.755084.st ls
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+[ST] STIO | tag=ls | iter=1 | host=jsfc089 | pid=21906 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.1.jsfc089.755084.st ls
+[ST] STIO | tag=ls | iter=1 | host=jsfc089 | pid=21904 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.1.jsfc089.755084.st ls
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+[ST] STIO | tag=ls | iter=2 | host=jsfc088 | pid=22644 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.2.jsfc088.755084.st ls
+[ST] STIO | tag=ls | iter=2 | host=jsfc089 | pid=22150 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.2.jsfc089.755084.st ls
+[ST] STIO | tag=ls | iter=2 | host=jsfc088 | pid=22643 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.2.jsfc088.755084.st ls
+[ST] STIO | tag=ls | iter=2 | host=jsfc088 | pid=22642 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.2.jsfc088.755084.st ls
+[ST] STIO | tag=ls | iter=2 | host=jsfc089 | pid=22149 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.2.jsfc089.755084.st ls
+[ST] STIO | tag=ls | iter=2 | host=jsfc089 | pid=22151 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.2.jsfc089.755084.st ls
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+[ST] STIO | tag=ls | iter=3 | host=jsfc088 | pid=23004 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.3.jsfc088.755084.st ls
+[ST] STIO | tag=ls | iter=3 | host=jsfc089 | pid=22395 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.3.jsfc089.755084.st ls
+[ST] STIO | tag=ls | iter=3 | host=jsfc088 | pid=23003 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.3.jsfc088.755084.st ls
+[ST] STIO | tag=ls | iter=3 | host=jsfc088 | pid=23005 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.3.jsfc088.755084.st ls
+[ST] STIO | tag=ls | iter=3 | host=jsfc089 | pid=22396 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.3.jsfc089.755084.st ls
+[ST] STIO | tag=ls | iter=3 | host=jsfc089 | pid=22394 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.3.jsfc089.755084.st ls
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+stiorw.ls.3.jsfc088.755084.st
+stiorw.ls.3.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+stiorw.ls.3.jsfc088.755084.st
+stiorw.ls.3.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+stiorw.ls.3.jsfc088.755084.st
+stiorw.ls.3.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+stiorw.ls.3.jsfc088.755084.st
+stiorw.ls.3.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+stiorw.ls.3.jsfc088.755084.st
+stiorw.ls.3.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+stiorw.ls.3.jsfc088.755084.st
+stiorw.ls.3.jsfc089.755084.st
+[ST] STIO | tag=ls | iter=4 | host=jsfc088 | pid=23357 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.4.jsfc088.755084.st ls
+[ST] STIO | tag=ls | iter=4 | host=jsfc089 | pid=22643 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.4.jsfc089.755084.st ls
+[ST] STIO | tag=ls | iter=4 | host=jsfc088 | pid=23356 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.4.jsfc088.755084.st ls
+[ST] STIO | tag=ls | iter=4 | host=jsfc088 | pid=23355 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.4.jsfc088.755084.st ls
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+stiorw.ls.3.jsfc088.755084.st
+stiorw.ls.3.jsfc089.755084.st
+stiorw.ls.4.jsfc088.755084.st
+stiorw.ls.4.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+stiorw.ls.3.jsfc088.755084.st
+stiorw.ls.3.jsfc089.755084.st
+stiorw.ls.4.jsfc088.755084.st
+stiorw.ls.4.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+stiorw.ls.3.jsfc088.755084.st
+stiorw.ls.3.jsfc089.755084.st
+stiorw.ls.4.jsfc088.755084.st
+stiorw.ls.4.jsfc089.755084.st
+[ST] STIO | tag=ls | iter=4 | host=jsfc089 | pid=22642 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.4.jsfc089.755084.st ls
+[ST] STIO | tag=ls | iter=4 | host=jsfc089 | pid=22644 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls.4.jsfc089.755084.st ls
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+stiorw.ls.3.jsfc088.755084.st
+stiorw.ls.3.jsfc089.755084.st
+stiorw.ls.4.jsfc088.755084.st
+stiorw.ls.4.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+stiorw.ls.3.jsfc088.755084.st
+stiorw.ls.3.jsfc089.755084.st
+stiorw.ls.4.jsfc088.755084.st
+stiorw.ls.4.jsfc089.755084.st
+output
+process_inspector
+run.sh
+stiorw.ls.0.jsfc088.755084.st
+stiorw.ls.0.jsfc089.755084.st
+stiorw.ls.1.jsfc088.755084.st
+stiorw.ls.1.jsfc089.755084.st
+stiorw.ls.2.jsfc088.755084.st
+stiorw.ls.2.jsfc089.755084.st
+stiorw.ls.3.jsfc088.755084.st
+stiorw.ls.3.jsfc089.755084.st
+stiorw.ls.4.jsfc088.755084.st
+stiorw.ls.4.jsfc089.755084.st

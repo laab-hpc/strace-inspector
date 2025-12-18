@@ -5,7 +5,7 @@ from strace_inspector.dfg.statistics_perspective import StioDFGStatisticsPerspec
 from strace_inspector.dfg.difference_perspective import StioDFGDifferencePerspective
 from strace_inspector.dfg.ranks_perspective import StioDFGRanksPerspective
 from actions.classifiers import jsc_classifier, swlibs_classifier
-from flask import current_app
+import config
 
 import os
 import json
@@ -68,7 +68,7 @@ def construct_dfg_stats(event_log, classifier, selected_cmds, use_hostname=False
     graph = perspective.prepare_digraph(rankdir='TD')
     
     dfg_filename = 'dfg_stats'
-    download_dir = current_app.config.get('ST_DOWNLOAD_DIR', 'static/downloads/')
+    download_dir = config.ST_DOWNLOAD_DIR
     try:
         graph.render(os.path.join(download_dir, dfg_filename), format='svg', cleanup=True)
         if os.path.exists(os.path.join(download_dir, dfg_filename + '.svg')):
@@ -98,7 +98,7 @@ def construct_dfg_diff(event_log, classifier, selected_cmds_green, selected_cmds
     graph = perspective.prepare_digraph(rankdir='TD')
     
     dfg_filename = 'dfg_diff'
-    download_dir = current_app.config.get('ST_DOWNLOAD_DIR', 'static/downloads/')
+    download_dir = config.ST_DOWNLOAD_DIR
     
     try:
         graph.render(os.path.join(download_dir, dfg_filename), format='svg', cleanup=True)
@@ -126,7 +126,7 @@ def construct_dfg_ranks(event_log, classifier, selected_cmds, use_hostname=False
     graph = perspective.prepare_digraph(rankdir='TD')
     
     dfg_filename = 'dfg_ranks'
-    download_dir = current_app.config.get('ST_DOWNLOAD_DIR', 'static/downloads/')
+    download_dir = config.ST_DOWNLOAD_DIR
     try:
         graph.render(os.path.join(download_dir, dfg_filename), format='svg', cleanup=True)
         if os.path.exists(os.path.join(download_dir, dfg_filename + '.svg')):

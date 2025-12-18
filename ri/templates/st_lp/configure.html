@@ -1,8 +1,6 @@
-{% extends 'st_app/base.html' %}
+{% extends 'st_main/base.html' %}
 
 {% block styles %}
-<link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css">
-<link rel="stylesheet" href="{{ url_for('st_app.static', filename='css/llb_dt_jsc.css') }}">
 <style>
   .code-font {
     font-family: "Courier New", Courier, monospace;
@@ -69,7 +67,7 @@
       <h5 class="mb-0">
         Filters
       </h5>
-      <a href="{{ url_for('st_lp.box_plots') }}" class="btn btn-sm btn-light" style="background-color: var(--fzj-color-gray);">see data points</a>
+      <a href="{{ url_for('st_store.index') }}" class="btn btn-sm btn-light" style="background-color: var(--fzj-color-gray);">see data points</a>
     </div>
     <div class="card-body">
 
@@ -190,7 +188,7 @@
     <input type="hidden" name="selected_cmds" id="selected_cmds">
     <input type="hidden" name="selected_cmds_red" id="selected_cmds_red">
     <button type="submit" class="btn start-btn">
-        <img src="{{ url_for('st_app.static', filename='img/st_icon.svg') }}" alt="">
+        <img src="{{ url_for('st_main.static', filename='img/st_icon.svg') }}" alt="">
         Construct DFG
     </button>
   </div>
@@ -210,8 +208,6 @@
 {% endblock footer_left %}
 
 {% block scripts %}
-    <script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
-    <script src="{{ url_for('st_app.static', filename='js/llb_datatable_filter.js') }}"></script>
     <script>
     function pre_fill(){
         const preFill = {{ pre_fill | tojson }};

@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<link id="favicon" rel="shortcut icon" type="image/x-icon" href="{{ url_for('st_main.static', filename='img/st_icon.svg') }}">
+<!-- <link rel="stylesheet" href="{{ url_for('st_main.static', filename='css/ext/bootstrap.min.css') }}"> -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+
+<!-- <link rel="stylesheet" href="{{ url_for('st_main.static', filename='css/ext/font-awesome.min.css') }}"> -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<!-- <link rel="stylesheet" href="{{ url_for('st_main.static', filename='css/style.css') }}"> -->
+
+<link rel="stylesheet" href="https://cdn.datatables.net/2.0.8/css/dataTables.dataTables.css">
+<link rel="stylesheet" href="{{ url_for('st_main.static', filename='css/llb_dt_jsc.css') }}">
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.js"></script>
+
+<script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
+<script src="{{ url_for('st_main.static', filename='js/llb_datatable_filter.js') }}"></script>
+<style>
+
+    :root {
+    --fzj-color-blue:  #023d6b;
+    --fzj-color-lightblue:  #adbde3;
+    --fzj-color-gray:  #ebebeb;
+    --fzj-color-yellow:  #faeb5a;
+    --fzj-color-red:  #eb5f73;
+    --fzj-color-green:  #b9d25f;
+    --fzj-color-violet:  #af82b9;
+    --fzj-color-orange:  #fab45a;
+    }
+
+    #institution_logo {
+        height: 40px;
+        width: 270px;
+    }
+
+    #llview_logo{
+    height: 40px;
+    width: 70px;
+    }
+
+
+    body {
+    /* overflow: auto; */
+        height: 100%;
+        padding-top: 50px;
+        font-family: Weissenhof Grotesk,Helvetica Neue,Arial,Helvetica,sans-serif;
+        padding-bottom: 60px;
+        margin:0;
+    }
+
+    
+    .navbar {
+      color: #ffffff; 
+      background-color: var(--fzj-color-blue) !important;
+      padding: 1px;
+    }
+
+    .navbar-brand, .nav-link {
+      color: white !important;
+    }
+    .navbar-brand:hover, .nav-link:hover {
+      color: var(--fzj-color-lightblue) !important;
+    }
+
+        /* brand styling */
+    .ll-brand {
+        font-weight: bold;
+        font-size: 20px;
+        letter-spacing: 1px;
+        margin-right: 20px;              /* spacing before next link */
+        color: white;
+    }
+
+    #st_logo {
+        height: 35px;
+        width: 160px;
+    }
+
+    /* Footer layout */
+    footer.container-fluid {
+        position: fixed;
+        bottom: 0;
+        width: 100%;
+        background: var(--fzj-color-blue);
+        color: white;
+        display: flex;
+        justify-content:  space-between;
+        align-items: center;
+        padding: 6px 5px;
+        z-index: 10;
+    }
+
+
+    footer a {
+        color: var(--fzj-color-lightblue);
+        text-decoration: none;
+    }
+
+
+</style>
+
+{% block styles %}
+{% endblock %}
+<title>
+{% block title %} 
+{% endblock %}
+</title>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+  <div class="container-fluid">
+
+    <!-- Brand (always visible) -->
+    <a class="navbar-brand ll-brand" href="#">
+         <img id="st_logo" src="{{ url_for('st_main.static', filename='img/logo-st_inspector-white.png') }}" alt="logo">
+    </a>
+
+    <!-- Toggler for small screens -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarMenu"
+      aria-controls="navbarMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- Collapsible content (both left and right items) -->
+    <div class="collapse navbar-collapse" id="navbarMenu">
+
+      <!-- Left side links -->
+      <ul class="navbar-nav me-auto mb-1 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('st_store.index') }}">Dataset</a>
+        </li>
+
+        {% block navbar %}
+        {% endblock %}
+
+        <!-- <li class="nav-item">
+          <a class="nav-link" href="#">Add 1</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Add 2
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#">page 1</a></li>
+            <li><a class="dropdown-item" href="#">page 2</a></li>
+            <li><a class="dropdown-item" href="#">page 3</a></li>
+          </ul>
+        </li> -->
+
+      </ul>
+
+      <!-- Right side dropdown -->
+      <ul class="navbar-nav ms-auto mb-1 mb-lg-0">
+        <!-- <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Docs
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end">
+            <li><a class="dropdown-item" href="#">API</a></li>
+            <li><a class="dropdown-item" href="#">Usage</a></li>
+          </ul>
+        </li> -->
+        {% block navbar_right %}
+        {% endblock %}
+        <li class="nav-item">
+          <!-- <a class="nav-link" href="#"><b>LLView</b></a> -->
+          <a class="nav-link p-0" href="#">
+            <img id="llview_logo" src="{{ url_for('st_main.static', filename='img/logo-ll-bench-white.png') }}" alt="logo">
+          </a>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+    <div id="main_content" class="container-fluid">
+    {% block content %}{% endblock %}
+    </div>
+    <footer class="container-fluid">
+        <div id="footer-left">
+            <a href="#">Localhost:</a> 
+            {% block footer_left %}
+            {% endblock footer_left %}                
+        </div>
+        <div style="color: var(--fzj-color-yellow);">
+          MODE: {{ mode | upper }}
+        </div>
+        <div id="footer-right">
+            <a href="https://www.fz-juelich.de/en/legal-notice" style="padding-right:15px;">Legal Notice</a>
+            <a href="http://www.fz-juelich.de/ias/jsc">
+                <img id="institution_logo" src="{{ url_for('st_main.static', filename='img/Logo_FZ_Juelich_CMYK_jsc_white.svg') }}" alt="logo">
+            </a>
+        </div>
+    </footer>
+
+    {% block scripts %}
+    {% endblock %}
+</body>
+</html>
+

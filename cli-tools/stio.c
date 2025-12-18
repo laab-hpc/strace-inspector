@@ -11,9 +11,9 @@
 int main(int argc, char *argv[]) {
     if (argc < 2 || strcmp(argv[1], "-h") == 0) {
         fprintf(stderr,
-            "Usage: %s [-t TAG] [-i ITER] <command> [args...]\n"
+            "Usage: %s [-t TAG] [-i ITER] [-j JOBID] <command> [args...]\n"
             "Set path to log dir in the env ST_LOG_DIR.\n"
-            "Defaults: TAG=x, ITER=0\n",
+            "Defaults: TAG=x, ITER=0 JOBID=NA\n",
             argv[0]);
         return EXIT_FAILURE;
     }
@@ -37,6 +37,7 @@ int main(int argc, char *argv[]) {
     // Default values
     const char *tag = "x";
     const char *iter = "0";
+    const char *jobid = "NA";
     int cmd_start = 1;
 
     // Parse optional -t and -i arguments
@@ -46,6 +47,9 @@ int main(int argc, char *argv[]) {
             cmd_start += 2;
         } else if (strcmp(argv[cmd_start], "-i") == 0 && cmd_start + 1 < argc) {
             iter = argv[cmd_start + 1];
+            cmd_start += 2;
+        } else if (strcmp(argv[cmd_start], "-j") == 0 && cmd_start + 1 < argc) {
+            jobid = argv[cmd_start + 1];
             cmd_start += 2;
         } else {
             break;
@@ -66,8 +70,8 @@ int main(int argc, char *argv[]) {
 
     // Construct full log path: stio.<tag>.<iter>.<hostname>.st
     char log_path[PATH_MAX];
-    snprintf(log_path, sizeof(log_path), "%s/stio.%s.%s.%s.st",
-             log_dir, tag, iter, hostname);
+    snprintf(log_path, sizeof(log_path), "%s/stio.%s.%s.%s.%s.st",
+             log_dir, tag, iter, hostname, jobid);
 
     // Define syscall filter with all I/O calls
     const char *trace_filter =

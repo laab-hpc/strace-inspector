@@ -1,0 +1,237 @@
+[ST] STIO | tag=ls_l | iter=0 | host=jsfc191 | pid=285851 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.0.jsfc191.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=0 | host=jsfc191 | pid=285852 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.0.jsfc191.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=0 | host=jsfc191 | pid=285853 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.0.jsfc191.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=0 | host=jsfc192 | pid=285197 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.0.jsfc192.755094.st ls -l
+total 2
+drwxr-sr-x+ 2 sankaran2 ccstao 4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao 4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 6729 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao  647 Dec 18 09:52 submit.sh
+total 2
+drwxr-sr-x+ 2 sankaran2 ccstao 4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao 4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 8275 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao  647 Dec 18 09:52 submit.sh
+total 2
+drwxr-sr-x+ 2 sankaran2 ccstao 4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao 4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 6729 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao  647 Dec 18 09:52 submit.sh
+[ST] STIO | tag=ls_l | iter=0 | host=jsfc192 | pid=285199 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.0.jsfc192.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=0 | host=jsfc192 | pid=285198 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.0.jsfc192.755094.st ls -l
+total 4122
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19326 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 4122
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19326 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 4122
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19326 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+[ST] STIO | tag=ls_l | iter=1 | host=jsfc191 | pid=286205 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.1.jsfc191.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=1 | host=jsfc192 | pid=285445 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.1.jsfc192.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=1 | host=jsfc191 | pid=286204 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.1.jsfc191.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=1 | host=jsfc191 | pid=286206 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.1.jsfc191.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=1 | host=jsfc192 | pid=285446 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.1.jsfc192.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=1 | host=jsfc192 | pid=285444 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.1.jsfc192.755094.st ls -l
+total 4146
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 14117 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 4146
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 14117 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 4146
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 13233 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 4170
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 4170
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 4170
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+[ST] STIO | tag=ls_l | iter=2 | host=jsfc192 | pid=285691 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.2.jsfc192.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=2 | host=jsfc191 | pid=286561 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.2.jsfc191.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=2 | host=jsfc192 | pid=285692 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.2.jsfc192.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=2 | host=jsfc192 | pid=285690 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.2.jsfc192.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=2 | host=jsfc191 | pid=286560 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.2.jsfc191.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=2 | host=jsfc191 | pid=286562 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.2.jsfc191.755094.st ls -l
+total 4170
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao     0 Dec 18 09:56 stiorw.ls_l.2.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.2.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 4170
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao     0 Dec 18 09:56 stiorw.ls_l.2.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.2.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 4170
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao     0 Dec 18 09:56 stiorw.ls_l.2.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.2.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 122
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao  6729 Dec 18 09:56 stiorw.ls_l.2.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 122
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao  6729 Dec 18 09:56 stiorw.ls_l.2.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 122
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao  6729 Dec 18 09:56 stiorw.ls_l.2.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+[ST] STIO | tag=ls_l | iter=3 | host=jsfc191 | pid=286913 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.3.jsfc191.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=3 | host=jsfc192 | pid=285936 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.3.jsfc192.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=3 | host=jsfc191 | pid=286914 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.3.jsfc191.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=3 | host=jsfc191 | pid=286912 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.3.jsfc191.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=3 | host=jsfc192 | pid=285934 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.3.jsfc192.755094.st ls -l
+[ST] STIO | tag=ls_l | iter=3 | host=jsfc192 | pid=285935 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o ./stiorw.ls_l.3.jsfc192.755094.st ls -l
+total 8314
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.3.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.3.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 8314
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.3.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.3.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 8314
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.3.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.3.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 4242
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.3.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.3.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 4242
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.3.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.3.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh
+total 4242
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Dec 18 09:56 output
+drwxr-sr-x+ 2 sankaran2 ccstao  4096 Nov  7 15:15 process_inspector
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 20952 Dec 18 09:56 stiorw.ls_l.0.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.1.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 19473 Dec 18 09:56 stiorw.ls_l.2.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.3.jsfc191.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao 17847 Dec 18 09:56 stiorw.ls_l.3.jsfc192.755094.st
+-rw-r--r--+ 1 sankaran2 ccstao   647 Dec 18 09:52 submit.sh

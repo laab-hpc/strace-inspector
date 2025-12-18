@@ -1,0 +1,36 @@
+<thead>
+    <tr>
+        <th></th>
+        <th>Command</th>
+        <th>Iters</th>
+        <th>Avg. Run time (s)</th>
+        <th>Avg. Sys I/O time (s)</th>
+        <th>Avg. I/O (MB)</th>
+        <th>nhosts</th>
+        <th>nprocs</th>
+    </tr>
+    <tr>
+    <th><input type="checkbox" class="select_all_cmd"></th>
+    <th><input class="o1" type="text" data-col="1" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="2" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="3" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="4" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="5" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="6" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="7" placeholder="filter"></th>
+    </tr>
+</thead>
+<tbody>
+    {% for cmd,val in cmd_md.items() %}
+        <tr>
+            <td><input type="checkbox" class="cmd-select" value="{{ cmd }}"></td>
+            <td>{{ cmd }}</td>
+            <td>{{ val['runtime_list'] | length }}</td>
+            <td>{{ val['avg_runtime'] | round(3) }}</td>
+            <td>{{ val['avg_sys_time'] | round(3) }}</td>
+            <td>{{ (val['avg_bytes'] / (1024 * 1024)) | round(3) }}</td>
+            <td>{{ val['n_hosts'] }}</td>
+            <td>{{ val['n_pids'] }}</td>
+        </tr>
+    {% endfor %}
+</tbody>

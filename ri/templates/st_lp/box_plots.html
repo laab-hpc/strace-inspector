@@ -1,7 +1,7 @@
-{% extends 'st_app/base.html' %}
+{% extends 'st_main/base.html' %}
 
 {% block styles %}
-<!-- <link rel="stylesheet" href="{{ url_for('st_app.static', filename='css/llb_download_btn.css') }}"> -->
+<!-- <link rel="stylesheet" href="{{ url_for('st_main.static', filename='css/llb_download_btn.css') }}"> -->
 {% endblock %}
 
 {% block title %}Strace Inspector{% endblock %}
@@ -39,7 +39,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
-    <script src="{{ url_for('st_app.static', filename='js/pr_boxplot.js') }}"></script>
+    <script src="{{ url_for('st_main.static', filename='js/pr_boxplot.js') }}"></script>
     <script>
         const data_cmd_runtime = {{ cmd_runtime | tojson }};
         renderPRBoxplotChartJS(data_cmd_runtime, {
