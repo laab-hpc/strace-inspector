@@ -117,7 +117,7 @@
   <div class="container-fluid">
 
     <!-- Brand (always visible) -->
-    <a class="navbar-brand ll-brand" href="#">
+    <a class="navbar-brand ll-brand" href="{{ url_for('st_main.index') }}">
          <img id="st_logo" src="{{ url_for('st_main.static', filename='img/logo-st_inspector-white.png') }}" alt="logo">
     </a>
 
@@ -133,7 +133,7 @@
       <!-- Left side links -->
       <ul class="navbar-nav me-auto mb-1 mb-lg-0">
         <li class="nav-item">
-          <a class="nav-link" href="{{ url_for('st_store.index') }}">Dataset</a>
+          <a class="nav-link" href="{{ url_for('st_store.index') }}">Datastore</a>
         </li>
 
         {% block navbar %}

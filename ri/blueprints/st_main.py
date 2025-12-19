@@ -1,4 +1,5 @@
 from flask import Blueprint, render_template, redirect, url_for, request
+from actions.construct_dfg import process_dfg
 import config
 
 from pathlib import Path
@@ -16,13 +17,11 @@ bp = Blueprint(
 
 @bp.route('/')
 def index():  
-    config.sanity_check()      
-    return render_template(f'{name}/index.html')
+    return redirect(url_for('st_main.configure_cmd'))
 
 @bp.route('/configure/cmd')
 def configure_cmd():  
     config.sanity_check()  
-    print(config.DATA.cmd_md)  
     return render_template(f'{name}/configure_cmd.html',
                            mode=config.DATA.mode,
                            classifiers=config.DATA.classifiers,
@@ -31,24 +30,48 @@ def configure_cmd():
 @bp.route('/configure/cmd_run')
 def configure_cmd_run():  
     config.sanity_check()  
-    print(config.DATA.cmd_md)  
     return render_template(f'{name}/configure_cmd_run.html',
                            mode=config.DATA.mode,
                            classifiers=config.DATA.classifiers,
                            cmd_run_md=config.DATA.cmd_run_md)
     
+@bp.route('/configure/host_run')
+def configure_host_run():  
+    config.sanity_check()
+    return render_template(f'{name}/configure_host_run.html',
+                           mode=config.DATA.mode,
+                           classifiers=config.DATA.classifiers,
+                           host_run_md=config.DATA.host_run_md)
+    
 
-@bp.route('/construct_dfg', methods=['GET', 'POST'])
+@bp.route('/construct_dfg', methods=['POST'])
 def construct_dfg():
+    config.sanity_check()
+        
+    req_data = None
     if request.form:
-        perspective = request.form.get('perspective', 'stats')
-        classifier = request.form.get('classifier')
-        selected_cmds = request.form.get('selected_cmds')
-        selected_cmds_red = request.form.get('selected_cmds_red')
+        req_data = request.form
+    else:
+        return render_template(f'{name}/errorConfigure.html', mode=config.DATA.mode, msg="Config error: No form data received.")
+    
+    options = {}
+    options['perspective'] = req_data.get('perspective', 'stats')
+    options['classifier'] = req_data.get('classifier')
+    options['selected_cmds'] = req_data.get('selected_cmds')
+    options['selected_cmds_red'] = req_data.get('selected_cmds_red')
+    use_hostname = req_data.get('use_hostname')
+    if not use_hostname == 'True':
+        use_hostname = False
+    dfg_path, context, msg = process_dfg(options, use_hostname)
+    
+    if dfg_path is None:
+        return render_template(f'{name}/errorConfigure.html', mode=config.DATA.mode, msg=msg)
         
-        print(f"Selected cmds: {selected_cmds}")
-        print(f"Selected cmds red: {selected_cmds_red}")
-        print(f"Classifier: {classifier}")
-        print(f"Perspective: {perspective}")
+    return render_template(f'{name}/dfg.html', 
+                           mode=config.DATA.mode,
+                           dfg_path=dfg_path,
+                           cntx=context,
+                           use_hostname=use_hostname, 
+                           config=options,
+                           msg=msg)
         
-    return redirect(url_for(f'{name}.configure_cmd'))

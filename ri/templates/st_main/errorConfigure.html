@@ -1,0 +1,45 @@
+{% extends 'st_main/base.html' %}
+
+{% block styles %}
+<style>
+    .btn{
+        font-family:sans-serif;
+        background-color: var(--fzj-color-gray);
+    }
+    .btn:hover{
+        background-color: #CECECE;
+    }
+</style>
+{% endblock %}
+
+{% block title %}Strace Inspector{% endblock %}
+
+
+{% block navbar %}
+{% endblock navbar %}
+    
+{% block content %}
+
+<div class="container mt-5">
+
+  <div class="text-center">
+    <div class="alert alert-danger" role="alert">
+      <h5 class="alert-heading">Error</h5>
+      <p>{{ msg }}</p>
+    </div>
+    <a class="btn" href="{{ url_for('st_main.configure_cmd') }}">Try Again</a>
+  </div>
+
+</div>   
+
+
+{% endblock content %}
+
+{% block footer_left %}
+
+    <span style="color: var(--fzj-color-red);"> Error </span>
+    
+{% endblock footer_left %}     
+
+{% block scripts %}
+{% endblock scripts %}

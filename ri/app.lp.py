@@ -1,4 +1,4 @@
-from flask import Flask, Blueprint
+from flask import Flask, Blueprint, redirect, url_for
 import config
 import logging
 logging.basicConfig(level=logging.WARNING, format='%(asctime)s - %(name)s - %(levelname)s - %(message)s')
@@ -6,6 +6,18 @@ logging.basicConfig(level=logging.WARNING, format='%(asctime)s - %(name)s - %(le
 
 app = Flask(__name__)
 APP_MOUNT = '/'
+
+bp = Blueprint(
+    "st_main",
+    __name__,
+    # template_folder="templates", # default value, for composing, use X/templates/ or simply combine the subfolders
+    static_folder="static/st_main/", # relative to this file!!
+    static_url_path="/static/st_main/",  
+)
+    
+@bp.route('/')
+def index():  
+    return redirect(url_for('st_lp.index'))
 
 
 if __name__ == '__main__':
@@ -42,13 +54,7 @@ if __name__ == '__main__':
     
     args = parser.parse_args()    
     
-    bp = Blueprint(
-        "st_main",
-        __name__,
-        # template_folder="templates", # default value, for composing, use X/templates/ or simply combine the subfolders
-        static_folder="static/st_main/", # relative to this file!!
-        static_url_path="/static/st_main/",  
-    )
+
     
     app.register_blueprint(bp, url_prefix=APP_MOUNT) # for referenciing static files in templates
     

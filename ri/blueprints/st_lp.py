@@ -1,8 +1,8 @@
 from flask import Blueprint, render_template, redirect, url_for, request
 import os
 import glob
-from actions.prepare_data import prepare_data
-from actions.construct_dfg import process_dfg
+from actions.prepare_data_lp import prepare_data
+from actions.construct_dfg_lp import process_dfg
 import numpy as np
 import json
 from pathlib import Path

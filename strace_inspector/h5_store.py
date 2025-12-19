@@ -20,7 +20,8 @@ class H5Store:
            raise IOError(f"Could not open HDF5 file at {h5_path}: {e}")
        
         
-    def add_case_md(self, case_md):        
+    def add_case_md(self, case_md):
+        #should be run first before adding activity logs.. activity logs of existing runs will be deleted..         
         key = f"/case_md"
         try:
             if key in self._store:
@@ -28,7 +29,14 @@ class H5Store:
                 if not isinstance(df, pd.DataFrame):
                     df = case_md
                 else:
-                    keys_to_delete = case_md[['cmd', 'iter']].drop_duplicates()    
+                    keys_to_delete = case_md[['cmd', 'iter']].drop_duplicates()
+                    
+                    #delete activity_log entries for these runs.. im not comfortable with this.. if st-store cli tool is used with multiple invokations for each classifier.. then al will of previous will be deleted..
+                    # implement clean.. as a separate fn.. delete those al that are not in case_md.. 
+                    # for _, row in keys_to_delete.iterrows():
+                    #     for class_name in self.get_available_classifiers():
+                    #         self.delete_activity_log(class_name, row['cmd'], row['iter']) 
+                        
                     df = pd.merge(df, keys_to_delete, on=['cmd', 'iter'], how='left', indicator=True).query('_merge == "left_only"').drop(columns=['_merge'])
                     df = pd.concat([df, case_md], ignore_index=True)           
             else:
@@ -56,32 +64,25 @@ class H5Store:
         
         for key, trace in activity_log.c_event_log.items():
             path = "/".join(key)
-            store_key = f"/activity_log/{path}/{class_name}"
+            store_key = f"/activity_log/{class_name}/{path}"
             try:
                 self._store.put(store_key, trace, format='table', data_columns=True)
-                
-                node = self._store.get_node(f"/activity_log")
-                if hasattr(node._v_attrs, 'classifiers'):
-                    classifiers = set(json.loads(getattr(node._v_attrs, 'classifiers'))) | set([class_name])
-                else:
-                    classifiers = set([class_name])
-                setattr(node._v_attrs, 'classifiers', json.dumps(list(classifiers)))
                 
                     
             except Exception as e:
                 raise IOError(f"Could not store activity log at {store_key}: {e}")
         
-    def get_activity_log(self, class_name, cmd):
+    def get_activity_log_cmd(self, class_name, cmd):
         c_event_log = {}
         language_log = {}
         
-        cmd_group = self._store.get_node(f"/activity_log/{cmd}")
+        cmd_group = self._store.get_node(f"/activity_log/{class_name}/{cmd}")
         if cmd_group is None:
             return None
         for iter_group in cmd_group:
             for host_group in iter_group:
                 for pid_node in host_group:
-                    df = self._store[f"/activity_log/{cmd}/{iter_group._v_name}/{host_group._v_name}/{pid_node._v_name}/{class_name}"]
+                    df = self._store[f"/activity_log/{class_name}/{cmd}/{iter_group._v_name}/{host_group._v_name}/{pid_node._v_name}"]
                     trace_key = (cmd, iter_group._v_name, host_group._v_name, pid_node._v_name)
                     c_event_log[trace_key] = df
                     activity_trace = tuple(df['el:activity'])
@@ -94,13 +95,59 @@ class H5Store:
         al.restore(c_event_log, language_log)
         return al
     
+    def get_activity_log_cmd_iter(self, class_name, cmd, iter):
+        c_event_log = {}
+        language_log = {}
+        
+        iter_group = self._store.get_node(f"/activity_log/{class_name}/{cmd}/{iter}")
+        if iter_group is None:
+            return None
+        for host_group in iter_group:
+            for pid_node in host_group:
+                df = self._store[f"/activity_log/{class_name}/{cmd}/{iter}/{host_group._v_name}/{pid_node._v_name}"]
+                trace_key = (cmd, iter, host_group._v_name, pid_node._v_name)
+                c_event_log[trace_key] = df
+                activity_trace = tuple(df['el:activity'])
+                try:
+                    language_log[activity_trace] += 1
+                except KeyError:
+                    language_log[activity_trace] = 1
+                        
+        al = ActivityLog()
+        al.restore(c_event_log, language_log)
+        return al
+    
+    def get_activity_log_cmd_iter_host(self, class_name, cmd, iter, host):
+        c_event_log = {}
+        language_log = {}
+        
+        host_group = self._store.get_node(f"/activity_log/{class_name}/{cmd}/{iter}/{host}")
+        if host_group is None:
+            return None
+        for pid_node in host_group:
+            df = self._store[f"/activity_log/{class_name}/{cmd}/{iter}/{host}/{pid_node._v_name}"]
+            trace_key = (cmd, iter, host, pid_node._v_name)
+            c_event_log[trace_key] = df
+            activity_trace = tuple(df['el:activity'])
+            try:
+                language_log[activity_trace] += 1
+            except KeyError:
+                language_log[activity_trace] = 1
+                        
+        al = ActivityLog()
+        al.restore(c_event_log, language_log)
+        return al
+    
     def get_available_classifiers(self):
         node = self._store.get_node(f"/activity_log")
-        if hasattr(node._v_attrs, 'classifiers'):
-            classifiers = set(json.loads(getattr(node._v_attrs, 'classifiers')))
-            return list(classifiers)
-        else:
-            return []
+        classifiers = []
+        if node:
+            for cls_group in node:
+                if cls_group._v_children:
+                    classifiers.append(cls_group._v_name)
+        
+        return classifiers    
+        
     
     def delete_run(self, cmd, iter):
         key = f"/case_md"
@@ -112,20 +159,19 @@ class H5Store:
         except Exception as e:
             raise IOError(f"Could not delete run data: {e}")
         
-        al_path = f"/activity_log/{cmd}/{iter}"
-        try:
-            self._store.remove(al_path)
-        except Exception as e:
-            print(f"Could not delete activity log at {al_path}: {e}")
+        #get classifiers to delete activity logs
+        for class_name in self.get_available_classifiers():
+            self.delete_activity_log(class_name, cmd, iter)
     
-    def delete_classifier(self, class_name):
-        node = self._store.get_node(f"/activity_log")
-        if hasattr(node._v_attrs, 'classifiers'):
-            classifiers = set(json.loads(getattr(node._v_attrs, 'classifiers')))
-            if class_name in classifiers:
-                classifiers.remove(class_name)
-                setattr(node._v_attrs, 'classifiers', json.dumps(list(classifiers)))
-
+    def delete_activity_log(self, class_name, cmd, iter):
+        al_path = f"/activity_log/{class_name}/{cmd}/{iter}"
+        # if path exists, delete
+        if al_path in self._store:
+            try:
+                self._store.remove(al_path)
+            except Exception as e:
+                print(f"Could not delete activity log at {al_path}: {e}")
+    
     
     def add_attribute(self, key, value):
         node = self._store.get_node(f"/")

@@ -91,15 +91,20 @@ def test_activity_log():
     
     h5_store.add_activity_log(al)
     
-    al_ret = h5_store.get_activity_log(al.classifier_fn.__name__, f"{cmd};")
+    al_ret = h5_store.get_activity_log_cmd(al.classifier_fn.__name__, f"{cmd};")
     
-    print("Retrieved activity log:")
+    print("Retrieved activity log for cmd:")
     for case, classified_trace in al_ret.c_event_log.items():
         print(case)
         print(classified_trace)
-        break
+        # break
     print(al_ret.activity_language)
     print(al_ret.activities)
+    
+    al_ret_1 = h5_store.get_activity_log_cmd_iter(al.classifier_fn.__name__, f"{cmd};", f"1;")
+    
+    print("Retrieved activity log for cmd,iter:")
+    print(al_ret_1.activity_language)
     
     classifiers = h5_store.get_available_classifiers()
     print("Available classifiers:")
@@ -138,7 +143,7 @@ def test_delete_run():
     print("Retrieved case md after deletion of non-existing run:")
     print(case_md_ret)
     
-    h5_store.delete_classifier("f_top_dir")
+    # h5_store.delete_classifier("f_top_dir")
     h5_store.delete_attribute("Version")
     
 
