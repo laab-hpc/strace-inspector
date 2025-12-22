@@ -54,12 +54,21 @@ if __name__ == "__main__":
         help='Execution mode. Must be one of: stiorw (default) or stiorwm.'
     )
     
+    #num procs
+    parser.add_argument(
+        '-n', '--nprocs',
+        type=int,
+        default=4,
+        help='Number of parallel worker processes to use. Default is 4.'
+    )
+    
     
     args = parser.parse_args()
     data_dirs = args.dirs
     output_path = args.output
     classifier_names = args.classifier
     mode = args.mode
+    nprocs = args.nprocs
     
     all_trace_files = []
     for data_dir in data_dirs:
@@ -83,7 +92,7 @@ if __name__ == "__main__":
         if not hasattr(classifiers, cname):
             raise ValueError(f'Classifier "{cname}" not found in strace_inspector.classifiers module.')
     
-    lp = LogsProcessor(all_trace_files, parser, n_workers=4)
+    lp = LogsProcessor(all_trace_files, parser, n_workers=nprocs)
     lp.process()
     
     h5_store = H5Store(output_path, mode='a')
@@ -92,7 +101,7 @@ if __name__ == "__main__":
 
     for cname in classifier_names:
         print(f"Applying classifier: {cname}")
-        classifier_fn = getattr(classifiers, cname)        
+        classifier_fn = getattr(classifiers, cname)
         al = ActivityLog(lp.event_log, classifier_fn)         
         h5_store.add_activity_log(al)
         

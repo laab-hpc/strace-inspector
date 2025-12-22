@@ -78,7 +78,7 @@ class H5Store:
         
         cmd_group = self._store.get_node(f"/activity_log/{class_name}/{cmd}")
         if cmd_group is None:
-            return None
+            return ActivityLog()
         for iter_group in cmd_group:
             for host_group in iter_group:
                 for pid_node in host_group:
@@ -101,7 +101,7 @@ class H5Store:
         
         iter_group = self._store.get_node(f"/activity_log/{class_name}/{cmd}/{iter}")
         if iter_group is None:
-            return None
+            return ActivityLog()
         for host_group in iter_group:
             for pid_node in host_group:
                 df = self._store[f"/activity_log/{class_name}/{cmd}/{iter}/{host_group._v_name}/{pid_node._v_name}"]
@@ -123,7 +123,7 @@ class H5Store:
         
         host_group = self._store.get_node(f"/activity_log/{class_name}/{cmd}/{iter}/{host}")
         if host_group is None:
-            return None
+            return ActivityLog()
         for pid_node in host_group:
             df = self._store[f"/activity_log/{class_name}/{cmd}/{iter}/{host}/{pid_node._v_name}"]
             trace_key = (cmd, iter, host, pid_node._v_name)
