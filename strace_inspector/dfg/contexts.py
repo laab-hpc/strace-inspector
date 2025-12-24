@@ -134,7 +134,7 @@ class STIOContext:
             
     
     def _compute_ranks(self, reverse_maps):
-        _obj_ranks = compute_partial_ranks(self.obj_io_time_list)
+        _obj_ranks = compute_partial_ranks(self.obj_io_time_list, remove_outliers=False)
         for obj, rank in _obj_ranks['m1'].items():
             self.obj_rank[obj] = rank
          
@@ -153,7 +153,7 @@ class STIOContext:
                 self.activity_rank_score[activity] = -1.0
             
             inverted_m = {k: -1*np.array(v) for k, v in self.activity_obj_sbw_list[activity].items()}    
-            _activity_ranks = compute_partial_ranks(inverted_m)
+            _activity_ranks = compute_partial_ranks(inverted_m, remove_outliers=False)
             self.activity_obj_pclass[activity] = _activity_ranks['m1']
             self.activity_npclass[activity] = _activity_ranks['nranks'] 
             

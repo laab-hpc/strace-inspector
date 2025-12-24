@@ -22,7 +22,7 @@ function filter_outliers(values){
 }
 
 // Removes outliers (1.5 IQR), then computes Q1/median/Q3 on cleaned data.
-function computeBoxStats(values, removeOutliers = true) {
+function computeBoxStats(values, removeOutliers = false) {
     let s0 = [...values].sort((a,b)=>a - b);
     let outliers = [];
     

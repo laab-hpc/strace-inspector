@@ -1,0 +1,9 @@
+sbatch ./jusuf_batch_scratch.sh 0
+sbatch ./jusuf_batch_scratch.sh 1
+sbatch ./jusuf_batch_scratch.sh 2
+sbatch ./jusuf_batch_project.sh 0
+sbatch ./jusuf_batch_project.sh 1
+sbatch ./jusuf_batch_project.sh 2
+sbatch ./jusuf_batch_nvme.sh 0
+sbatch ./jusuf_batch_nvme.sh 1
+sbatch ./jusuf_batch_nvme.sh 2

@@ -95,16 +95,17 @@ if __name__ == "__main__":
     lp = LogsProcessor(all_trace_files, parser, n_workers=nprocs)
     lp.process()
     
-    h5_store = H5Store(output_path, mode='a')
-    h5_store.add_case_md(lp.case_meta_data)
-    h5_store.add_attribute("Mode", mode)
+    with H5Store(output_path, mode='a', lock=True, lock_timeout=300) as h5_store:
+        h5_store.add_case_md(lp.case_meta_data)
+        h5_store.add_attribute("Mode", mode)
 
+    
     for cname in classifier_names:
         print(f"Applying classifier: {cname}")
         classifier_fn = getattr(classifiers, cname)
-        al = ActivityLog(lp.event_log, classifier_fn)         
-        h5_store.add_activity_log(al)
+        al = ActivityLog(lp.event_log, classifier_fn)    
+        with H5Store(output_path, mode='a', lock=True, lock_timeout=300) as h5_store:     
+            h5_store.add_activity_log(al)
         
         
     print(f"H5 store created at: {output_path}")  
-    h5_store.close()

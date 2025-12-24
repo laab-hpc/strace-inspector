@@ -20,7 +20,7 @@ def get_al(event_log):
 
 def test_add_case_md():
     h5_path = "tests/traces/test_store.h5"
-    h5_store = H5Store(h5_path, mode='w')
+    h5_store = H5Store(h5_path, mode='w', lock=True, lock_timeout=300)
     
     log_dir = "tests/traces/rw_ls_l/"
         
@@ -152,6 +152,6 @@ def test_delete_run():
     print("SUCCESS")
     
 if __name__ == "__main__":
-    # test_add_case_md()
+    test_add_case_md()
     test_activity_log()
-    # test_delete_run()
+    test_delete_run()

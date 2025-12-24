@@ -3,6 +3,8 @@ from process_inspector.activity_log import ActivityLog
 import warnings
 from tables import NaturalNameWarning
 import json
+import time
+import os
 
 warnings.filterwarnings(
     "ignore",
@@ -10,10 +12,23 @@ warnings.filterwarnings(
 )
 
 class H5Store:
-    def __init__(self, h5_path, mode='a'):
+    def __init__(self, h5_path, mode='a', lock=False, lock_timeout=300):
         self.h5_path = h5_path
+        self.lock_path = f"{h5_path}.lock"  # Standard lock naming
         self._store = None
+        self.lock = lock
         
+        if self.lock:
+            t0 = time.time()
+            while True:
+                try:
+                    os.close(os.open(self.lock_path, os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+                    break
+                except FileExistsError:
+                    if time.time() - t0 > lock_timeout:
+                        raise TimeoutError(f"Lock timeout: {self.lock_path}")
+                    time.sleep(1)  
+                
         try:
            self._store = pd.HDFStore(h5_path, mode=mode)
         except Exception as e:
@@ -21,7 +36,7 @@ class H5Store:
        
         
     def add_case_md(self, case_md):
-        #should be run first before adding activity logs.. activity logs of existing runs will be deleted..         
+        #should be run first before adding activity logs.. activity logs of existing runs will be deleted..   
         key = f"/case_md"
         try:
             if key in self._store:
@@ -33,9 +48,9 @@ class H5Store:
                     
                     #delete activity_log entries for these runs.. im not comfortable with this.. if st-store cli tool is used with multiple invokations for each classifier.. then al will of previous will be deleted..
                     # implement clean.. as a separate fn.. delete those al that are not in case_md.. 
-                    # for _, row in keys_to_delete.iterrows():
-                    #     for class_name in self.get_available_classifiers():
-                    #         self.delete_activity_log(class_name, row['cmd'], row['iter']) 
+                    for _, row in keys_to_delete.iterrows():
+                        for class_name in self.get_available_classifiers():
+                            self.delete_activity_log(class_name, row['cmd'], row['iter']) 
                         
                     df = pd.merge(df, keys_to_delete, on=['cmd', 'iter'], how='left', indicator=True).query('_merge == "left_only"').drop(columns=['_merge'])
                     df = pd.concat([df, case_md], ignore_index=True)           
@@ -43,8 +58,10 @@ class H5Store:
                 df = case_md
                 
             self._store.put(key, df, format='table', data_columns=True)
+            self._store.flush()
         except Exception as e:
             raise IOError(f"Could not store case data: {e}")
+
         
     def get_case_md(self):
         key = "/case_md"
@@ -67,6 +84,7 @@ class H5Store:
             store_key = f"/activity_log/{class_name}/{path}"
             try:
                 self._store.put(store_key, trace, format='table', data_columns=True)
+                self._store.flush()
                 
                     
             except Exception as e:
@@ -192,7 +210,9 @@ class H5Store:
     def close(self):
         if self._store is not None:
             self._store.close()
-                
+            if self.lock:
+                if os.path.exists(self.lock_path):
+                    os.remove(self.lock_path)    
             
     def __enter__(self):
         return self
