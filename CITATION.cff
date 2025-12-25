@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+authors:
+  - family-names: "Sankaran"
+    given-names: "Aravind"
+    affiliation: "Juelich Supercomputing Centre, Forschungszentrum Juelich GmbH"
+    orcid: "https://orcid.org/0000-0003-2810-7531" 
+title: "STrace Inspector"
+version: "1.1.0"
+doi: "10.5281/zenodo.13285282"
+date-released: "2024-08-15"
+repository-code: "https://zenodo.org/records/13325645"
+license: AGPL-3.0
