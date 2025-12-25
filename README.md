@@ -78,6 +78,12 @@ pip install .
 If you are using the implementation of our methodology through this library, please cite the [software](https://doi.org/10.5281/zenodo.13325645).
 
 
+## Copyright and License
+
+Copyright (c) 2024 Forschungszentrum Juelich GmbH, Juelich Supercomputing Centre  
+https://www.fz-juelich.de/jsc/llview  
+
+This is an open source software distributed under the GNU AGPLv3 license. More information see the LICENSE file at the top level.
 
 
 
