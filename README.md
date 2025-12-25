@@ -81,7 +81,8 @@ If you are using the implementation of our methodology through this library, ple
 ## Copyright and License
 
 Copyright (c) 2024 Forschungszentrum Juelich GmbH, Juelich Supercomputing Centre  
-https://www.fz-juelich.de/jsc/llview  
+
+Contributor: Aravind Sankaran
 
 This is an open source software distributed under the GNU AGPLv3 license. More information see the LICENSE file at the top level.
 
