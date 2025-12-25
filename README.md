@@ -73,33 +73,11 @@ After installing the dependencies, clone this directory and run the following co
 pip install .
 ```
 
-## Usage
-
-For details about the usage, follow the jupyter notebooks under the directory `examples/`. 
-
 ## Software Citation
 
 If you are using the implementation of our methodology through this library, please cite the [software](https://doi.org/10.5281/zenodo.13325645).
 
 
-<!-- ## Installation -->
-
-
-
-
-<!-- ## Modules
-
-1. **Parsers**: Implements the logic to parse a single line from the strace logs and return a list of attributes of interest. More details can be found here. 
-
-2. **Data Models**:
-
-3.  -->
-
-
-    
-<!-- ### Cite
-
-### Acknowledgements -->
 
 
 
