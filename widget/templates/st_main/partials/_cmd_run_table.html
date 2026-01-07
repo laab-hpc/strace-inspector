@@ -35,7 +35,7 @@
         <td>{{ row.iter }}</td>
         <td>{{ row.run_time | round(3) }}</td>
         <td>{{ row.sys_time_sum | round(3) }}</td>
-        <td>{{ (row.bytes_sum / (1024 * 1024)) | round(3) }}</td>
+        <td>{{ (row.bytes_sum / (1000*1000)) | round(3) }}</td>
         <td>{{ row.hostname_count }}</td>
         <td>{{ row.pid_count }}</td>
     </tr>

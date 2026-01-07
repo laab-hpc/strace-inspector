@@ -28,7 +28,7 @@
             <td>{{ val['runtime_list'] | length }}</td>
             <td>{{ val['avg_runtime'] | round(3) }}</td>
             <td>{{ val['avg_sys_time'] | round(3) }}</td>
-            <td>{{ (val['avg_bytes'] / (1024 * 1024)) | round(3) }}</td>
+            <td>{{ (val['avg_bytes'] / (1000*1000)) | round(3) }}</td>
             <td>{{ val['n_hosts'] }}</td>
             <td>{{ val['n_pids'] }}</td>
         </tr>
