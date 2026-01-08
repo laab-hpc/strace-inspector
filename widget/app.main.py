@@ -25,7 +25,6 @@ logging.basicConfig(level=logging.WARNING, format='%(asctime)s - %(name)s - %(le
 
 
 app = Flask(__name__)
-APP_MOUNT = '/'
 
 
 if __name__ == '__main__':
@@ -37,6 +36,12 @@ if __name__ == '__main__':
         '-s', '--store',
         required=True,
         help='Path to input H5 store file.'
+    )
+    
+    parser.add_argument(
+        '-m', '--mount',
+        default='/',
+        help='Mount point for the app (default: /).'    
     )
     
     
@@ -56,11 +61,11 @@ if __name__ == '__main__':
 
     # Register blueprints (routes)
     from blueprints import st_main    
-    app.register_blueprint(st_main.bp, url_prefix=APP_MOUNT) 
+    app.register_blueprint(st_main.bp, url_prefix=args.mount) 
     
 
     from blueprints import st_store
-    app.register_blueprint(st_store.bp, url_prefix=f'{APP_MOUNT}/{st_store.name}')
+    app.register_blueprint(st_store.bp, url_prefix=f'{args.mount}/{st_store.name}')
         
     app.run(debug=True, port=args.port)
     
