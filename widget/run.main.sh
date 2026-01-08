@@ -1,1 +1,1 @@
-python app.main.py -s ../tests/traces/rw.h5
+ST_STORE_PATH=../tests/traces/ior_jusuf/ior_jusuf.h5 python app_main.py
