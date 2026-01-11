@@ -69,7 +69,7 @@ def construct_dfg_stats(activity_log, use_hostname=False):
 
     perspective = StioDFGStatisticsPerspective(dfg, reverse_maps, use_obj_hostname=use_hostname)
     perspective.create_style()
-    graph = perspective.prepare_digraph(rankdir='TD')
+    graph = perspective.prepare_digraph(rankdir='LR')
     
     dfg_filename = 'dfg_stats'
     download_dir = config.ST_DOWNLOAD_DIR
@@ -92,7 +92,7 @@ def construct_dfg_ranks(activity_log, use_hostname=False):
 
     perspective = StioDFGRanksPerspective(dfg, reverse_maps, use_obj_hostname=use_hostname)
     perspective.create_style()
-    graph = perspective.prepare_digraph(rankdir='TD')
+    graph = perspective.prepare_digraph(rankdir='LR')
     
     dfg_filename = 'dfg_ranks'
     download_dir = config.ST_DOWNLOAD_DIR

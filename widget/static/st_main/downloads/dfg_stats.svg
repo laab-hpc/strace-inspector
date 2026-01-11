@@ -11,220 +11,220 @@
 <!-- __START__ -->
 <g id="node1" class="node">
 <title>__START__</title>
-<ellipse fill="none" stroke="black" cx="312.5" cy="-597.05" rx="30.31" ry="30.31"/>
-<text text-anchor="start" x="299" y="-589.55" font-family="Times-Roman" font-size="30.00">●</text>
+<ellipse fill="none" stroke="black" cx="305" cy="-597.05" rx="30.31" ry="30.31"/>
+<text text-anchor="start" x="291.5" y="-589.55" font-family="Times-Roman" font-size="30.00">●</text>
 </g>
 <!-- read+/p/software -->
-<g id="node6" class="node">
+<g id="node5" class="node">
 <title>read+/p/software</title>
-<polygon fill="#fefeff" stroke="black" points="395.5,-515.64 229.5,-515.64 229.5,-455.64 395.5,-455.64 395.5,-515.64"/>
-<text text-anchor="middle" x="312.5" y="-502.04" font-family="Times-Roman" font-size="12.00">read+/p/software (240.8)</text>
-<text text-anchor="middle" x="312.5" y="-489.04" font-family="Times-Roman" font-size="12.00">m. size: 0.198 MB</text>
-<text text-anchor="middle" x="312.5" y="-476.04" font-family="Times-Roman" font-size="12.00">m. time: 0.0797 s</text>
-<text text-anchor="middle" x="312.5" y="-463.04" font-family="Times-Roman" font-size="12.00">m. sBW: 21.382 MB/s</text>
+<polygon fill="#fefeff" stroke="black" points="388,-515.64 222,-515.64 222,-455.64 388,-455.64 388,-515.64"/>
+<text text-anchor="middle" x="305" y="-502.04" font-family="Times-Roman" font-size="12.00">read+/p/software (240.8)</text>
+<text text-anchor="middle" x="305" y="-489.04" font-family="Times-Roman" font-size="12.00">m. size: 0.198 MB</text>
+<text text-anchor="middle" x="305" y="-476.04" font-family="Times-Roman" font-size="12.00">m. time: 0.0797 s</text>
+<text text-anchor="middle" x="305" y="-463.04" font-family="Times-Roman" font-size="12.00">m. sBW: 21.382 MB/s</text>
 </g>
 <!-- __START__&#45;&gt;read+/p/software -->
-<g id="edge17" class="edge">
+<g id="edge13" class="edge">
 <title>__START__&#45;&gt;read+/p/software</title>
-<path fill="none" stroke="#000000" d="M312.5,-566.44C312.5,-554.05 312.5,-539.48 312.5,-526.2"/>
-<polygon fill="#000000" stroke="#000000" points="316,-525.89 312.5,-515.89 309,-525.89 316,-525.89"/>
-<text text-anchor="middle" x="317.5" y="-537.44" font-family="Times-Roman" font-size="14.00">5</text>
+<path fill="none" stroke="#000000" d="M305,-566.44C305,-554.05 305,-539.48 305,-526.2"/>
+<polygon fill="#000000" stroke="#000000" points="308.5,-525.89 305,-515.89 301.5,-525.89 308.5,-525.89"/>
+<text text-anchor="middle" x="310" y="-537.44" font-family="Times-Roman" font-size="14.00">5</text>
 </g>
 <!-- read+/p/project1 -->
 <g id="node2" class="node">
 <title>read+/p/project1</title>
-<polygon fill="#f2f2ff" stroke="black" points="398,-182.64 227,-182.64 227,-122.64 398,-122.64 398,-182.64"/>
-<text text-anchor="middle" x="312.5" y="-169.04" font-family="Times-Roman" font-size="12.00">read+/p/project1 (1600.0)</text>
-<text text-anchor="middle" x="312.5" y="-156.04" font-family="Times-Roman" font-size="12.00">m. size: 26843.546 MB</text>
-<text text-anchor="middle" x="312.5" y="-143.04" font-family="Times-Roman" font-size="12.00">m. time: 36.3086 s</text>
-<text text-anchor="middle" x="312.5" y="-130.04" font-family="Times-Roman" font-size="12.00">m. sBW: 751.060 MB/s</text>
+<polygon fill="#f2f2ff" stroke="black" points="174.5,-182.64 3.5,-182.64 3.5,-122.64 174.5,-122.64 174.5,-182.64"/>
+<text text-anchor="middle" x="89" y="-169.04" font-family="Times-Roman" font-size="12.00">read+/p/project1 (1600.0)</text>
+<text text-anchor="middle" x="89" y="-156.04" font-family="Times-Roman" font-size="12.00">m. size: 26843.546 MB</text>
+<text text-anchor="middle" x="89" y="-143.04" font-family="Times-Roman" font-size="12.00">m. time: 36.3086 s</text>
+<text text-anchor="middle" x="89" y="-130.04" font-family="Times-Roman" font-size="12.00">m. sBW: 751.060 MB/s</text>
 </g>
 <!-- read+/p/project1&#45;&gt;read+/p/project1 -->
-<g id="edge2" class="edge">
+<g id="edge18" class="edge">
 <title>read+/p/project1&#45;&gt;read+/p/project1</title>
-<path fill="none" stroke="#000000" d="M398.16,-161.46C408.92,-159.9 416,-156.96 416,-152.64 416,-149.87 413.09,-147.67 408.18,-146.03"/>
-<polygon fill="#000000" stroke="#000000" points="408.68,-142.56 398.16,-143.82 407.17,-149.4 408.68,-142.56"/>
-<text text-anchor="middle" x="421" y="-148.94" font-family="Times-Roman" font-size="14.00">2</text>
+<path fill="none" stroke="#000000" d="M174.66,-161.46C185.42,-159.9 192.5,-156.96 192.5,-152.64 192.5,-149.87 189.59,-147.67 184.68,-146.03"/>
+<polygon fill="#000000" stroke="#000000" points="185.18,-142.56 174.66,-143.82 183.67,-149.4 185.18,-142.56"/>
+<text text-anchor="middle" x="197.5" y="-148.94" font-family="Times-Roman" font-size="14.00">2</text>
 </g>
 <!-- __END__ -->
 <g id="node10" class="node">
 <title>__END__</title>
-<ellipse fill="none" stroke="black" cx="312.5" cy="-35.82" rx="31.66" ry="31.66"/>
-<ellipse fill="none" stroke="black" cx="312.5" cy="-35.82" rx="35.64" ry="35.64"/>
-<text text-anchor="start" x="298" y="-28.32" font-family="Times-Roman" font-size="30.00">■</text>
+<ellipse fill="none" stroke="black" cx="305" cy="-35.82" rx="31.66" ry="31.66"/>
+<ellipse fill="none" stroke="black" cx="305" cy="-35.82" rx="35.64" ry="35.64"/>
+<text text-anchor="start" x="290.5" y="-28.32" font-family="Times-Roman" font-size="30.00">■</text>
 </g>
 <!-- read+/p/project1&#45;&gt;__END__ -->
-<g id="edge5" class="edge">
+<g id="edge12" class="edge">
 <title>read+/p/project1&#45;&gt;__END__</title>
-<path fill="none" stroke="#000000" d="M312.5,-122.37C312.5,-110.09 312.5,-95.52 312.5,-81.92"/>
-<polygon fill="#000000" stroke="#000000" points="316,-81.76 312.5,-71.76 309,-81.76 316,-81.76"/>
-<text text-anchor="middle" x="317.5" y="-93.44" font-family="Times-Roman" font-size="14.00">2</text>
-</g>
-<!-- write+/local/nvme -->
-<g id="node3" class="node">
-<title>write+/local/nvme</title>
-<polygon fill="#dbdbff" stroke="black" points="179,-293.64 0,-293.64 0,-233.64 179,-233.64 179,-293.64"/>
-<text text-anchor="middle" x="89.5" y="-280.04" font-family="Times-Roman" font-size="12.00">write+/local/nvme (1600.0)</text>
-<text text-anchor="middle" x="89.5" y="-267.04" font-family="Times-Roman" font-size="12.00">m. size: 26843.546 MB</text>
-<text text-anchor="middle" x="89.5" y="-254.04" font-family="Times-Roman" font-size="12.00">m. time: 98.3911 s</text>
-<text text-anchor="middle" x="89.5" y="-241.04" font-family="Times-Roman" font-size="12.00">m. sBW: 272.857 MB/s</text>
-</g>
-<!-- write+/local/nvme&#45;&gt;write+/local/nvme -->
-<g id="edge4" class="edge">
-<title>write+/local/nvme&#45;&gt;write+/local/nvme</title>
-<path fill="none" stroke="#000000" d="M179.28,-272.34C190,-270.76 197,-267.86 197,-263.64 197,-260.94 194.13,-258.78 189.25,-257.15"/>
-<polygon fill="#000000" stroke="#000000" points="189.81,-253.69 179.28,-254.94 188.29,-260.53 189.81,-253.69"/>
-<text text-anchor="middle" x="202" y="-259.94" font-family="Times-Roman" font-size="14.00">1</text>
+<path fill="none" stroke="#000000" d="M143.79,-122.52C181.37,-102.54 230.42,-76.46 264.5,-58.35"/>
+<polygon fill="#000000" stroke="#000000" points="266.51,-61.24 273.7,-53.46 263.22,-55.06 266.51,-61.24"/>
+<text text-anchor="middle" x="209" y="-93.44" font-family="Times-Roman" font-size="14.00">2</text>
 </g>
 <!-- read+/local/nvme -->
-<g id="node5" class="node">
+<g id="node3" class="node">
 <title>read+/local/nvme</title>
-<polygon fill="#f1f1ff" stroke="black" points="179.5,-182.64 3.5,-182.64 3.5,-122.64 179.5,-122.64 179.5,-182.64"/>
-<text text-anchor="middle" x="91.5" y="-169.04" font-family="Times-Roman" font-size="12.00">read+/local/nvme (1600.0)</text>
-<text text-anchor="middle" x="91.5" y="-156.04" font-family="Times-Roman" font-size="12.00">m. size: 26843.546 MB</text>
-<text text-anchor="middle" x="91.5" y="-143.04" font-family="Times-Roman" font-size="12.00">m. time: 38.4946 s</text>
-<text text-anchor="middle" x="91.5" y="-130.04" font-family="Times-Roman" font-size="12.00">m. sBW: 697.334 MB/s</text>
+<polygon fill="#f1f1ff" stroke="black" points="612,-182.64 436,-182.64 436,-122.64 612,-122.64 612,-182.64"/>
+<text text-anchor="middle" x="524" y="-169.04" font-family="Times-Roman" font-size="12.00">read+/local/nvme (1600.0)</text>
+<text text-anchor="middle" x="524" y="-156.04" font-family="Times-Roman" font-size="12.00">m. size: 26843.546 MB</text>
+<text text-anchor="middle" x="524" y="-143.04" font-family="Times-Roman" font-size="12.00">m. time: 38.4946 s</text>
+<text text-anchor="middle" x="524" y="-130.04" font-family="Times-Roman" font-size="12.00">m. sBW: 697.334 MB/s</text>
 </g>
-<!-- write+/local/nvme&#45;&gt;read+/local/nvme -->
-<g id="edge18" class="edge">
-<title>write+/local/nvme&#45;&gt;read+/local/nvme</title>
-<path fill="none" stroke="#000000" d="M90.04,-233.43C90.26,-221.09 90.53,-206.53 90.77,-193.24"/>
-<polygon fill="#000000" stroke="#000000" points="94.28,-192.99 90.96,-182.93 87.28,-192.86 94.28,-192.99"/>
-<text text-anchor="middle" x="96.5" y="-204.44" font-family="Times-Roman" font-size="14.00">1</text>
+<!-- read+/local/nvme&#45;&gt;read+/local/nvme -->
+<g id="edge16" class="edge">
+<title>read+/local/nvme&#45;&gt;read+/local/nvme</title>
+<path fill="none" stroke="#000000" d="M612.13,-161.4C622.93,-159.83 630,-156.91 630,-152.64 630,-149.9 627.1,-147.72 622.17,-146.09"/>
+<polygon fill="#000000" stroke="#000000" points="622.65,-142.62 612.13,-143.88 621.14,-149.45 622.65,-142.62"/>
+<text text-anchor="middle" x="635" y="-148.94" font-family="Times-Roman" font-size="14.00">1</text>
+</g>
+<!-- read+/local/nvme&#45;&gt;__END__ -->
+<g id="edge4" class="edge">
+<title>read+/local/nvme&#45;&gt;__END__</title>
+<path fill="none" stroke="#000000" d="M468.45,-122.52C430.07,-102.39 379.88,-76.08 345.3,-57.95"/>
+<polygon fill="#000000" stroke="#000000" points="346.91,-54.84 336.43,-53.3 343.66,-61.04 346.91,-54.84"/>
+<text text-anchor="middle" x="439" y="-93.44" font-family="Times-Roman" font-size="14.00">1</text>
 </g>
 <!-- write+/p/project1 -->
 <g id="node4" class="node">
 <title>write+/p/project1</title>
-<polygon fill="#f1f1ff" stroke="black" points="399.5,-293.64 225.5,-293.64 225.5,-233.64 399.5,-233.64 399.5,-293.64"/>
-<text text-anchor="middle" x="312.5" y="-280.04" font-family="Times-Roman" font-size="12.00">write+/p/project1 (1600.0)</text>
-<text text-anchor="middle" x="312.5" y="-267.04" font-family="Times-Roman" font-size="12.00">m. size: 26843.546 MB</text>
-<text text-anchor="middle" x="312.5" y="-254.04" font-family="Times-Roman" font-size="12.00">m. time: 37.6272 s</text>
-<text text-anchor="middle" x="312.5" y="-241.04" font-family="Times-Roman" font-size="12.00">m. sBW: 774.075 MB/s</text>
+<polygon fill="#f1f1ff" stroke="black" points="174,-293.64 0,-293.64 0,-233.64 174,-233.64 174,-293.64"/>
+<text text-anchor="middle" x="87" y="-280.04" font-family="Times-Roman" font-size="12.00">write+/p/project1 (1600.0)</text>
+<text text-anchor="middle" x="87" y="-267.04" font-family="Times-Roman" font-size="12.00">m. size: 26843.546 MB</text>
+<text text-anchor="middle" x="87" y="-254.04" font-family="Times-Roman" font-size="12.00">m. time: 37.6272 s</text>
+<text text-anchor="middle" x="87" y="-241.04" font-family="Times-Roman" font-size="12.00">m. sBW: 774.075 MB/s</text>
 </g>
 <!-- write+/p/project1&#45;&gt;read+/p/project1 -->
-<g id="edge13" class="edge">
+<g id="edge1" class="edge">
 <title>write+/p/project1&#45;&gt;read+/p/project1</title>
-<path fill="none" stroke="#000000" d="M312.5,-233.43C312.5,-221.09 312.5,-206.53 312.5,-193.24"/>
-<polygon fill="#000000" stroke="#000000" points="316,-192.93 312.5,-182.93 309,-192.93 316,-192.93"/>
-<text text-anchor="middle" x="317.5" y="-204.44" font-family="Times-Roman" font-size="14.00">2</text>
+<path fill="none" stroke="#000000" d="M87.54,-233.43C87.76,-221.09 88.03,-206.53 88.27,-193.24"/>
+<polygon fill="#000000" stroke="#000000" points="91.78,-192.99 88.46,-182.93 84.78,-192.86 91.78,-192.99"/>
+<text text-anchor="middle" x="94" y="-204.44" font-family="Times-Roman" font-size="14.00">2</text>
 </g>
 <!-- write+/p/project1&#45;&gt;write+/p/project1 -->
-<g id="edge8" class="edge">
+<g id="edge11" class="edge">
 <title>write+/p/project1&#45;&gt;write+/p/project1</title>
-<path fill="none" stroke="#000000" d="M399.8,-272.4C410.49,-270.83 417.5,-267.91 417.5,-263.64 417.5,-260.9 414.62,-258.72 409.75,-257.09"/>
-<polygon fill="#000000" stroke="#000000" points="410.32,-253.64 399.8,-254.88 408.8,-260.47 410.32,-253.64"/>
-<text text-anchor="middle" x="422.5" y="-259.94" font-family="Times-Roman" font-size="14.00">2</text>
-</g>
-<!-- read+/local/nvme&#45;&gt;read+/local/nvme -->
-<g id="edge6" class="edge">
-<title>read+/local/nvme&#45;&gt;read+/local/nvme</title>
-<path fill="none" stroke="#000000" d="M179.63,-161.4C190.43,-159.83 197.5,-156.91 197.5,-152.64 197.5,-149.9 194.6,-147.72 189.67,-146.09"/>
-<polygon fill="#000000" stroke="#000000" points="190.15,-142.62 179.63,-143.88 188.64,-149.45 190.15,-142.62"/>
-<text text-anchor="middle" x="202.5" y="-148.94" font-family="Times-Roman" font-size="14.00">1</text>
-</g>
-<!-- read+/local/nvme&#45;&gt;__END__ -->
-<g id="edge16" class="edge">
-<title>read+/local/nvme&#45;&gt;__END__</title>
-<path fill="none" stroke="#000000" d="M147.55,-122.52C186.41,-102.33 237.24,-75.92 272.15,-57.79"/>
-<polygon fill="#000000" stroke="#000000" points="273.84,-60.85 281.1,-53.13 270.61,-54.64 273.84,-60.85"/>
-<text text-anchor="middle" x="214.5" y="-93.44" font-family="Times-Roman" font-size="14.00">1</text>
+<path fill="none" stroke="#000000" d="M174.3,-272.4C184.99,-270.83 192,-267.91 192,-263.64 192,-260.9 189.12,-258.72 184.25,-257.09"/>
+<polygon fill="#000000" stroke="#000000" points="184.82,-253.64 174.3,-254.88 183.3,-260.47 184.82,-253.64"/>
+<text text-anchor="middle" x="197" y="-259.94" font-family="Times-Roman" font-size="14.00">2</text>
 </g>
 <!-- read+/p/software&#45;&gt;read+/p/software -->
-<g id="edge10" class="edge">
+<g id="edge2" class="edge">
 <title>read+/p/software&#45;&gt;read+/p/software</title>
-<path fill="none" stroke="#000000" d="M395.71,-494.51C406.42,-492.97 413.5,-490.02 413.5,-485.64 413.5,-482.84 410.6,-480.61 405.69,-478.97"/>
-<polygon fill="#000000" stroke="#000000" points="406.23,-475.51 395.71,-476.77 404.72,-482.34 406.23,-475.51"/>
-<text text-anchor="middle" x="418.5" y="-481.94" font-family="Times-Roman" font-size="14.00">5</text>
+<path fill="none" stroke="#000000" d="M388.21,-494.51C398.92,-492.97 406,-490.02 406,-485.64 406,-482.84 403.1,-480.61 398.19,-478.97"/>
+<polygon fill="#000000" stroke="#000000" points="398.73,-475.51 388.21,-476.77 397.22,-482.34 398.73,-475.51"/>
+<text text-anchor="middle" x="411" y="-481.94" font-family="Times-Roman" font-size="14.00">5</text>
 </g>
 <!-- write+/dev/shm -->
-<g id="node9" class="node">
+<g id="node8" class="node">
 <title>write+/dev/shm</title>
-<polygon fill="#fefeff" stroke="black" points="391.5,-404.64 233.5,-404.64 233.5,-344.64 391.5,-344.64 391.5,-404.64"/>
-<text text-anchor="middle" x="312.5" y="-391.04" font-family="Times-Roman" font-size="12.00">write+/dev/shm (335.0)</text>
-<text text-anchor="middle" x="312.5" y="-378.04" font-family="Times-Roman" font-size="12.00">m. size: 21.629 MB</text>
-<text text-anchor="middle" x="312.5" y="-365.04" font-family="Times-Roman" font-size="12.00">m. time: 0.0140 s</text>
-<text text-anchor="middle" x="312.5" y="-352.04" font-family="Times-Roman" font-size="12.00">m. sBW: 1545.412 MB/s</text>
+<polygon fill="#fefeff" stroke="black" points="384,-404.64 226,-404.64 226,-344.64 384,-344.64 384,-404.64"/>
+<text text-anchor="middle" x="305" y="-391.04" font-family="Times-Roman" font-size="12.00">write+/dev/shm (335.0)</text>
+<text text-anchor="middle" x="305" y="-378.04" font-family="Times-Roman" font-size="12.00">m. size: 21.629 MB</text>
+<text text-anchor="middle" x="305" y="-365.04" font-family="Times-Roman" font-size="12.00">m. time: 0.0140 s</text>
+<text text-anchor="middle" x="305" y="-352.04" font-family="Times-Roman" font-size="12.00">m. sBW: 1545.412 MB/s</text>
 </g>
 <!-- read+/p/software&#45;&gt;write+/dev/shm -->
-<g id="edge15" class="edge">
+<g id="edge9" class="edge">
 <title>read+/p/software&#45;&gt;write+/dev/shm</title>
-<path fill="none" stroke="#000000" d="M312.5,-455.43C312.5,-443.09 312.5,-428.53 312.5,-415.24"/>
-<polygon fill="#000000" stroke="#000000" points="316,-414.93 312.5,-404.93 309,-414.93 316,-414.93"/>
-<text text-anchor="middle" x="317.5" y="-426.44" font-family="Times-Roman" font-size="14.00">5</text>
+<path fill="none" stroke="#000000" d="M305,-455.43C305,-443.09 305,-428.53 305,-415.24"/>
+<polygon fill="#000000" stroke="#000000" points="308.5,-414.93 305,-404.93 301.5,-414.93 308.5,-414.93"/>
+<text text-anchor="middle" x="310" y="-426.44" font-family="Times-Roman" font-size="14.00">5</text>
 </g>
 <!-- read+/p/scratch -->
-<g id="node7" class="node">
+<g id="node6" class="node">
 <title>read+/p/scratch</title>
-<polygon fill="#f5f5ff" stroke="black" points="612,-182.64 445,-182.64 445,-122.64 612,-122.64 612,-182.64"/>
-<text text-anchor="middle" x="528.5" y="-169.04" font-family="Times-Roman" font-size="12.00">read+/p/scratch (1600.0)</text>
-<text text-anchor="middle" x="528.5" y="-156.04" font-family="Times-Roman" font-size="12.00">m. size: 26843.546 MB</text>
-<text text-anchor="middle" x="528.5" y="-143.04" font-family="Times-Roman" font-size="12.00">m. time: 26.7754 s</text>
-<text text-anchor="middle" x="528.5" y="-130.04" font-family="Times-Roman" font-size="12.00">m. sBW: 1004.930 MB/s</text>
+<polygon fill="#f5f5ff" stroke="black" points="388.5,-182.64 221.5,-182.64 221.5,-122.64 388.5,-122.64 388.5,-182.64"/>
+<text text-anchor="middle" x="305" y="-169.04" font-family="Times-Roman" font-size="12.00">read+/p/scratch (1600.0)</text>
+<text text-anchor="middle" x="305" y="-156.04" font-family="Times-Roman" font-size="12.00">m. size: 26843.546 MB</text>
+<text text-anchor="middle" x="305" y="-143.04" font-family="Times-Roman" font-size="12.00">m. time: 26.7754 s</text>
+<text text-anchor="middle" x="305" y="-130.04" font-family="Times-Roman" font-size="12.00">m. sBW: 1004.930 MB/s</text>
 </g>
 <!-- read+/p/scratch&#45;&gt;read+/p/scratch -->
-<g id="edge19" class="edge">
+<g id="edge15" class="edge">
 <title>read+/p/scratch&#45;&gt;read+/p/scratch</title>
-<path fill="none" stroke="#000000" d="M612.12,-161.51C622.89,-159.97 630,-157.02 630,-152.64 630,-149.84 627.08,-147.61 622.15,-145.97"/>
-<polygon fill="#000000" stroke="#000000" points="622.64,-142.5 612.12,-143.77 621.13,-149.33 622.64,-142.5"/>
-<text text-anchor="middle" x="635" y="-148.94" font-family="Times-Roman" font-size="14.00">2</text>
+<path fill="none" stroke="#000000" d="M388.62,-161.51C399.39,-159.97 406.5,-157.02 406.5,-152.64 406.5,-149.84 403.58,-147.61 398.65,-145.97"/>
+<polygon fill="#000000" stroke="#000000" points="399.14,-142.5 388.62,-143.77 397.63,-149.33 399.14,-142.5"/>
+<text text-anchor="middle" x="411.5" y="-148.94" font-family="Times-Roman" font-size="14.00">2</text>
 </g>
 <!-- read+/p/scratch&#45;&gt;__END__ -->
-<g id="edge9" class="edge">
+<g id="edge14" class="edge">
 <title>read+/p/scratch&#45;&gt;__END__</title>
-<path fill="none" stroke="#000000" d="M473.71,-122.52C436.13,-102.54 387.08,-76.46 353,-58.35"/>
-<polygon fill="#000000" stroke="#000000" points="354.28,-55.06 343.8,-53.46 350.99,-61.24 354.28,-55.06"/>
-<text text-anchor="middle" x="444.5" y="-93.44" font-family="Times-Roman" font-size="14.00">2</text>
+<path fill="none" stroke="#000000" d="M305,-122.37C305,-110.09 305,-95.52 305,-81.92"/>
+<polygon fill="#000000" stroke="#000000" points="308.5,-81.76 305,-71.76 301.5,-81.76 308.5,-81.76"/>
+<text text-anchor="middle" x="310" y="-93.44" font-family="Times-Roman" font-size="14.00">2</text>
 </g>
 <!-- write+/p/scratch -->
-<g id="node8" class="node">
+<g id="node7" class="node">
 <title>write+/p/scratch</title>
-<polygon fill="#efefff" stroke="black" points="615.5,-293.64 445.5,-293.64 445.5,-233.64 615.5,-233.64 615.5,-293.64"/>
-<text text-anchor="middle" x="530.5" y="-280.04" font-family="Times-Roman" font-size="12.00">write+/p/scratch (1600.0)</text>
-<text text-anchor="middle" x="530.5" y="-267.04" font-family="Times-Roman" font-size="12.00">m. size: 26843.546 MB</text>
-<text text-anchor="middle" x="530.5" y="-254.04" font-family="Times-Roman" font-size="12.00">m. time: 42.3555 s</text>
-<text text-anchor="middle" x="530.5" y="-241.04" font-family="Times-Roman" font-size="12.00">m. sBW: 648.254 MB/s</text>
+<polygon fill="#efefff" stroke="black" points="390,-293.64 220,-293.64 220,-233.64 390,-233.64 390,-293.64"/>
+<text text-anchor="middle" x="305" y="-280.04" font-family="Times-Roman" font-size="12.00">write+/p/scratch (1600.0)</text>
+<text text-anchor="middle" x="305" y="-267.04" font-family="Times-Roman" font-size="12.00">m. size: 26843.546 MB</text>
+<text text-anchor="middle" x="305" y="-254.04" font-family="Times-Roman" font-size="12.00">m. time: 42.3555 s</text>
+<text text-anchor="middle" x="305" y="-241.04" font-family="Times-Roman" font-size="12.00">m. sBW: 648.254 MB/s</text>
 </g>
 <!-- write+/p/scratch&#45;&gt;read+/p/scratch -->
-<g id="edge7" class="edge">
+<g id="edge8" class="edge">
 <title>write+/p/scratch&#45;&gt;read+/p/scratch</title>
-<path fill="none" stroke="#000000" d="M529.96,-233.43C529.74,-221.09 529.47,-206.53 529.23,-193.24"/>
-<polygon fill="#000000" stroke="#000000" points="532.72,-192.86 529.04,-182.93 525.72,-192.99 532.72,-192.86"/>
-<text text-anchor="middle" x="534.5" y="-204.44" font-family="Times-Roman" font-size="14.00">2</text>
+<path fill="none" stroke="#000000" d="M305,-233.43C305,-221.09 305,-206.53 305,-193.24"/>
+<polygon fill="#000000" stroke="#000000" points="308.5,-192.93 305,-182.93 301.5,-192.93 308.5,-192.93"/>
+<text text-anchor="middle" x="310" y="-204.44" font-family="Times-Roman" font-size="14.00">2</text>
 </g>
 <!-- write+/p/scratch&#45;&gt;write+/p/scratch -->
-<g id="edge3" class="edge">
+<g id="edge17" class="edge">
 <title>write+/p/scratch&#45;&gt;write+/p/scratch</title>
-<path fill="none" stroke="#000000" d="M615.75,-272.46C626.45,-270.9 633.5,-267.96 633.5,-263.64 633.5,-260.87 630.61,-258.67 625.72,-257.03"/>
-<polygon fill="#000000" stroke="#000000" points="626.27,-253.57 615.75,-254.82 624.75,-260.41 626.27,-253.57"/>
-<text text-anchor="middle" x="638.5" y="-259.94" font-family="Times-Roman" font-size="14.00">2</text>
-</g>
-<!-- write+/dev/shm&#45;&gt;write+/local/nvme -->
-<g id="edge12" class="edge">
-<title>write+/dev/shm&#45;&gt;write+/local/nvme</title>
-<path fill="none" stroke="#000000" d="M253.03,-344.57C223.92,-330.34 188.7,-313.13 158.42,-298.33"/>
-<polygon fill="#000000" stroke="#000000" points="159.71,-295.06 149.19,-293.81 156.64,-301.35 159.71,-295.06"/>
-<text text-anchor="middle" x="219.5" y="-315.44" font-family="Times-Roman" font-size="14.00">1</text>
+<path fill="none" stroke="#000000" d="M390.25,-272.46C400.95,-270.9 408,-267.96 408,-263.64 408,-260.87 405.11,-258.67 400.22,-257.03"/>
+<polygon fill="#000000" stroke="#000000" points="400.77,-253.57 390.25,-254.82 399.25,-260.41 400.77,-253.57"/>
+<text text-anchor="middle" x="413" y="-259.94" font-family="Times-Roman" font-size="14.00">2</text>
 </g>
 <!-- write+/dev/shm&#45;&gt;write+/p/project1 -->
-<g id="edge14" class="edge">
+<g id="edge3" class="edge">
 <title>write+/dev/shm&#45;&gt;write+/p/project1</title>
-<path fill="none" stroke="#000000" d="M312.5,-344.43C312.5,-332.09 312.5,-317.53 312.5,-304.24"/>
-<polygon fill="#000000" stroke="#000000" points="316,-303.93 312.5,-293.93 309,-303.93 316,-303.93"/>
-<text text-anchor="middle" x="317.5" y="-315.44" font-family="Times-Roman" font-size="14.00">2</text>
+<path fill="none" stroke="#000000" d="M246.87,-344.57C218.4,-330.34 183.98,-313.13 154.37,-298.33"/>
+<polygon fill="#000000" stroke="#000000" points="155.86,-295.16 145.35,-293.81 152.73,-301.42 155.86,-295.16"/>
+<text text-anchor="middle" x="215" y="-315.44" font-family="Times-Roman" font-size="14.00">2</text>
 </g>
 <!-- write+/dev/shm&#45;&gt;write+/p/scratch -->
-<g id="edge1" class="edge">
+<g id="edge10" class="edge">
 <title>write+/dev/shm&#45;&gt;write+/p/scratch</title>
-<path fill="none" stroke="#000000" d="M370.63,-344.57C399.1,-330.34 433.52,-313.13 463.13,-298.33"/>
-<polygon fill="#000000" stroke="#000000" points="464.77,-301.42 472.15,-293.81 461.64,-295.16 464.77,-301.42"/>
-<text text-anchor="middle" x="440.5" y="-315.44" font-family="Times-Roman" font-size="14.00">2</text>
+<path fill="none" stroke="#000000" d="M305,-344.43C305,-332.09 305,-317.53 305,-304.24"/>
+<polygon fill="#000000" stroke="#000000" points="308.5,-303.93 305,-293.93 301.5,-303.93 308.5,-303.93"/>
+<text text-anchor="middle" x="310" y="-315.44" font-family="Times-Roman" font-size="14.00">2</text>
 </g>
 <!-- write+/dev/shm&#45;&gt;write+/dev/shm -->
-<g id="edge11" class="edge">
+<g id="edge7" class="edge">
 <title>write+/dev/shm&#45;&gt;write+/dev/shm</title>
-<path fill="none" stroke="#000000" d="M391.66,-383.62C402.37,-382.12 409.5,-379.12 409.5,-374.64 409.5,-371.77 406.57,-369.51 401.66,-367.86"/>
-<polygon fill="#000000" stroke="#000000" points="402.18,-364.39 391.66,-365.66 400.68,-371.23 402.18,-364.39"/>
-<text text-anchor="middle" x="414.5" y="-370.94" font-family="Times-Roman" font-size="14.00">5</text>
+<path fill="none" stroke="#000000" d="M384.16,-383.62C394.87,-382.12 402,-379.12 402,-374.64 402,-371.77 399.07,-369.51 394.16,-367.86"/>
+<polygon fill="#000000" stroke="#000000" points="394.68,-364.39 384.16,-365.66 393.18,-371.23 394.68,-364.39"/>
+<text text-anchor="middle" x="407" y="-370.94" font-family="Times-Roman" font-size="14.00">5</text>
+</g>
+<!-- write+/local/nvme -->
+<g id="node9" class="node">
+<title>write+/local/nvme</title>
+<polygon fill="#dbdbff" stroke="black" points="615.5,-293.64 436.5,-293.64 436.5,-233.64 615.5,-233.64 615.5,-293.64"/>
+<text text-anchor="middle" x="526" y="-280.04" font-family="Times-Roman" font-size="12.00">write+/local/nvme (1600.0)</text>
+<text text-anchor="middle" x="526" y="-267.04" font-family="Times-Roman" font-size="12.00">m. size: 26843.546 MB</text>
+<text text-anchor="middle" x="526" y="-254.04" font-family="Times-Roman" font-size="12.00">m. time: 98.3911 s</text>
+<text text-anchor="middle" x="526" y="-241.04" font-family="Times-Roman" font-size="12.00">m. sBW: 272.857 MB/s</text>
+</g>
+<!-- write+/dev/shm&#45;&gt;write+/local/nvme -->
+<g id="edge5" class="edge">
+<title>write+/dev/shm&#45;&gt;write+/local/nvme</title>
+<path fill="none" stroke="#000000" d="M363.93,-344.57C392.79,-330.34 427.69,-313.13 457.7,-298.33"/>
+<polygon fill="#000000" stroke="#000000" points="459.43,-301.38 466.85,-293.81 456.33,-295.1 459.43,-301.38"/>
+<text text-anchor="middle" x="433" y="-315.44" font-family="Times-Roman" font-size="14.00">1</text>
+</g>
+<!-- write+/local/nvme&#45;&gt;read+/local/nvme -->
+<g id="edge6" class="edge">
+<title>write+/local/nvme&#45;&gt;read+/local/nvme</title>
+<path fill="none" stroke="#000000" d="M525.46,-233.43C525.24,-221.09 524.97,-206.53 524.73,-193.24"/>
+<polygon fill="#000000" stroke="#000000" points="528.22,-192.86 524.54,-182.93 521.22,-192.99 528.22,-192.86"/>
+<text text-anchor="middle" x="530" y="-204.44" font-family="Times-Roman" font-size="14.00">1</text>
+</g>
+<!-- write+/local/nvme&#45;&gt;write+/local/nvme -->
+<g id="edge19" class="edge">
+<title>write+/local/nvme&#45;&gt;write+/local/nvme</title>
+<path fill="none" stroke="#000000" d="M615.78,-272.34C626.5,-270.76 633.5,-267.86 633.5,-263.64 633.5,-260.94 630.63,-258.78 625.75,-257.15"/>
+<polygon fill="#000000" stroke="#000000" points="626.31,-253.69 615.78,-254.94 624.79,-260.53 626.31,-253.69"/>
+<text text-anchor="middle" x="638.5" y="-259.94" font-family="Times-Roman" font-size="14.00">1</text>
 </g>
 </g>
 </svg>

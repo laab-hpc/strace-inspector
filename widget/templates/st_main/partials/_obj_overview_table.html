@@ -1,0 +1,40 @@
+<thead>
+    <tr>
+        
+        {% if cntx.ranks_available %}
+            <th>rank</th>
+        {% endif %}                   
+        <th>obj</th>
+        <th>nIter</th>
+        <th>Avg. Sys I/O time (s)</th>
+        <th>Avg. I/O (MB) </th>
+        <th>Avg. access counts</th>
+        <th>sBW</th>
+    </tr>
+    <tr>
+        <th><input class="o1" type="text" data-col="0" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="1" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="2" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="3" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="4" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="5" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="6" placeholder="filter"></th>
+    </tr>
+
+</thead>
+<tbody>
+        
+    {% for obj in cntx.objs  %}
+    <tr>
+        {% if cntx.ranks_available %}
+            <td>{{ cntx.obj_rank[obj] }}</td>
+        {% endif %}
+        <td>{{ obj }}</td>
+        <td>{{ cntx.obj_niters[obj] }}</td>
+        <td>{{ cntx.obj_io_time_mean[obj] | round(4) }}</td>
+        <td>{{ cntx.obj_io_mb_mean[obj] | round(2) }}</td>
+        <td>{{ cntx.obj_a_counts_mean[obj] | round(1) }}</td>
+        <td>{{ cntx.obj_sbw_mean[obj] | round(2) }}</td>
+    </tr>
+    {% endfor %}
+</tbody>

@@ -1,4 +1,5 @@
-numpy
+numpy==1.26.4
 pandas
 tables
+psutil
 #partial_ranker @ git+https://github.com/HPAC/PartialRanker

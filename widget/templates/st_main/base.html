@@ -39,6 +39,12 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>. -->
 
 <script src="https://cdn.datatables.net/2.0.8/js/dataTables.js"></script>
 <script src="{{ url_for('st_main.static', filename='js/llb_datatable_filter.js') }}"></script>
+
+<!-- Box plot deps -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-zoom"></script>
+<script src="{{ url_for('st_main.static', filename='js/pr_boxplot.js') }}"></script>
+
 <style>
 
     :root {
@@ -150,9 +156,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>. -->
 
       <!-- Left side links -->
       <ul class="navbar-nav me-auto mb-1 mb-lg-0">
-        <li class="nav-item">
-          <a class="nav-link" href="{{ url_for('st_store.index') }}">Datastore</a>
-        </li>
+
 
         {% block navbar %}
         {% endblock %}
@@ -187,6 +191,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>. -->
         </li> -->
         {% block navbar_right %}
         {% endblock %}
+        <li class="nav-item">
+          <a class="nav-link" href="{{ url_for('st_store.index') }}">ST-store</a>
+        </li>
         <li class="nav-item">
           <!-- <a class="nav-link" href="#"><b>LLView</b></a> -->
           <a class="nav-link p-0" href="#">

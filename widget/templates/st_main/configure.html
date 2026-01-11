@@ -1,0 +1,163 @@
+{% extends 'st_main/base.html' %}
+
+{% block styles %}
+<style>
+  .code-font {
+    font-family: "Courier New", Courier, monospace;
+  }
+  
+  .start-btn{
+        background-color: var(--fzj-color-gray);
+        font-family:sans-serif
+  }
+  .start-btn:hover{
+      background-color: var(--fzj-color-green);
+  }
+
+  .start-btn img{
+      height: 30px;
+      width: 30px;
+  }
+</style>
+{% endblock %}
+
+{% block title %}Strace Inspector{% endblock %}
+
+
+{% block navbar %}
+<!-- <li class="nav-item">
+    <a class="nav-link" href="{{ url_for('st_main.index') }}">Traces</a>
+</li> -->
+{% endblock navbar %}
+    
+{% block content %}
+
+<form action="{{ url_for('st_main.construct_dfg') }}" method="POST">
+
+
+
+<div class="container-fluid py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white d-flex justify-content-between" style="background-color: var(--fzj-color-blue);">
+      <h5 class="mb-0">
+        STrace data
+      </h5>  
+    </div>
+    
+    <div class="card-body">
+
+        <div id="cmd_div" class="container-fluid" style="overflow-x: auto; width: 100%;">
+          <table id="cmd_table" class="llb_dt_jsc display" style="font-size: 14px;">
+                {% include 'st_main/partials/_cmd_table.html' %}
+          </table>
+        </div>
+
+        <input type="hidden" name="selected_cmds" id="selected_cmds">
+
+        <table class="table table-borderless align-middle mt-4">
+            
+            {% if classifiers %}
+            <tr>
+                <td><strong>Select classifier: </strong></td>
+                <td class="code-font">            
+                {% for cls in classifiers  %}
+                    <label><input type="radio" name="classifier" value="{{ cls }}" checked> {{ cls }}</label>
+                    &nbsp;
+                {% endfor %}                                  
+                </td>
+            </tr>
+            {% endif %}
+                
+          <tr>
+            <td><strong>Perspective: </strong></td>
+            <td class="code-font">
+                  <label><input type="radio" name="perspective" value="stats"> stats</label>
+                  &nbsp;&nbsp;&nbsp;
+                  <label><input type="radio" name="perspective" value="ranks" checked> ranks</label>
+
+            </td>
+          </tr>
+
+          <tr>
+            <td></td>
+            <td>
+            <button type="submit" class="btn start-btn">
+                <img src="{{ url_for('st_main.static', filename='img/st_icon.svg') }}" alt="">
+                Prepare DFG
+            </button>
+              <a href="{{ url_for('st_main.index') }}" class="btn btn-link">Cancel</a>
+            </td>
+          </tr>
+
+        </table>
+
+
+    </div>
+  </div>
+</div>
+
+
+</form>
+  
+
+{% endblock content %}
+
+{% block footer_left %}
+{% endblock footer_left %}
+
+{% block scripts %}
+    <script>
+      function toggleSections() {
+          const perspective = $('input[name="perspective"]:checked').val();
+
+          const isDiff = perspective === 'diff';
+
+          // diff sections
+          $('#cmd_div_red').toggle(isDiff).find(':input').prop('disabled', !(isDiff));
+        }
+
+    $(document).ready( function () {
+
+            var table_cmd = $('#cmd_table').DataTable({
+                "orderCellsTop": true, 
+                "pageLength": 10,
+                "compact": true,
+            });
+            
+            $.fn.dataTable.ext.search.push(makeDtFilter('#cmd_table'));
+
+            $('#cmd_table_wrapper').find('.dt-search').hide(); // hide the global search box
+            $('#cmd_table_wrapper').find('.dt-length').hide(); // hide the global search box
+            $('#cmd_table').find('thead input').on('keyup change', function () {
+                table_cmd.draw();
+            });
+
+            
+
+            // Select all for CMD table
+            $('#cmd_table .select_all_cmd').on('click', function () {
+                const checked = this.checked;
+
+                // Only affect visible rows (respect filtering + paging)
+                $('#cmd_table').DataTable().rows({ search: 'applied' }).every(function () {
+                    $(this.node()).find('.cmd-select').prop('checked', checked);
+                });
+            });
+
+            // On submit, gather selected commands from BOTH tables
+            $('form').on('submit', function(e) {
+                const selected = [];
+
+                // Collect checkboxes from both tables
+                document.querySelectorAll('#cmd_table .cmd-select:checked').forEach(cb => {
+                    selected.push(cb.value);
+                });
+
+
+                $('#selected_cmds').val(JSON.stringify(selected));
+            });
+
+    });
+
+    </script>
+{% endblock scripts %}

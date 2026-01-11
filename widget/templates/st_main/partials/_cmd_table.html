@@ -1,7 +1,11 @@
 <thead>
     <tr>
+        
+        {% if classifiers %}
         <th></th>
-        <th>Command</th>
+        {% endif %}           
+        <th>Rank</th>
+        <th>Experiment</th>
         <th>Iters</th>
         <th>Avg. Run time (s)</th>
         <th>Avg. Sys I/O time (s)</th>
@@ -10,27 +14,43 @@
         <th>nprocs</th>
     </tr>
     <tr>
-    <th><input type="checkbox" class="select_all_cmd"></th>
-    <th><input class="o1" type="text" data-col="1" placeholder="filter"></th>
-    <th><input class="o1" type="text" data-col="2" placeholder="filter"></th>
-    <th><input class="o1" type="text" data-col="3" placeholder="filter"></th>
-    <th><input class="o1" type="text" data-col="4" placeholder="filter"></th>
-    <th><input class="o1" type="text" data-col="5" placeholder="filter"></th>
-    <th><input class="o1" type="text" data-col="6" placeholder="filter"></th>
-    <th><input class="o1" type="text" data-col="7" placeholder="filter"></th>
+    {% if classifiers %}
+        <th><input type="checkbox" class="select_all_cmd"></th>
+        <th><input class="o1" type="text" data-col="1" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="2" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="3" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="4" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="5" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="6" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="7" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="8" placeholder="filter"></th>
+    {% else %}
+        <th><input class="o1" type="text" data-col="0" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="1" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="2" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="3" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="4" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="5" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="6" placeholder="filter"></th>
+        <th><input class="o1" type="text" data-col="7" placeholder="filter"></th>
+    {% endif %} 
+
     </tr>
 </thead>
 <tbody>
-    {% for cmd,val in cmd_md.items() %}
+    {% for cmd,rank in cmd_rank.items() %}
         <tr>
+            {% if classifiers %}
             <td><input type="checkbox" class="cmd-select" value="{{ cmd }}"></td>
+            {% endif %} 
+            <td>{{ rank }}</td>
             <td>{{ cmd }}</td>
-            <td>{{ val['runtime_list'] | length }}</td>
-            <td>{{ val['avg_runtime'] | round(3) }}</td>
-            <td>{{ val['avg_sys_time'] | round(3) }}</td>
-            <td>{{ (val['avg_bytes'] / (1000*1000)) | round(3) }}</td>
-            <td>{{ val['n_hosts'] }}</td>
-            <td>{{ val['n_pids'] }}</td>
+            <td>{{ cmd_md[cmd]['runtime_list'] | length }}</td>
+            <td>{{ cmd_md[cmd]['avg_runtime'] | round(3) }}</td>
+            <td>{{ cmd_md[cmd]['avg_sys_time'] | round(3) }}</td>
+            <td>{{ (cmd_md[cmd]['avg_bytes'] / (1000*1000)) | round(3) }}</td>
+            <td>{{ cmd_md[cmd]['n_hosts'] }}</td>
+            <td>{{ cmd_md[cmd]['n_pids'] }}</td>
         </tr>
     {% endfor %}
 </tbody>

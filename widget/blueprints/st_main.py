@@ -35,33 +35,24 @@ bp = Blueprint(
 
 
 @bp.route('/')
-def index():  
-    return redirect(url_for('st_main.configure_cmd'))
-
-@bp.route('/configure/cmd')
-def configure_cmd():  
+def index():
     config.sanity_check()  
-    return render_template(f'{name}/configure_cmd.html',
-                           mode=config.DATA.mode,
-                           classifiers=config.DATA.classifiers,
-                           cmd_md=config.DATA.cmd_md)
+    # print(config.DATA.cmd_md)
+    return render_template(f'{name}/index.html',
+                        mode=config.DATA.mode,
+                        cmd_md=config.DATA.cmd_md,
+                        cmd_sys_times=config.DATA.cmd_sys_times,
+                        cmd_rank=config.DATA.cmd_rank)
     
-@bp.route('/configure/cmd_run')
-def configure_cmd_run():  
+@bp.route('/configure')
+def configure():
     config.sanity_check()  
-    return render_template(f'{name}/configure_cmd_run.html',
-                           mode=config.DATA.mode,
-                           classifiers=config.DATA.classifiers,
-                           cmd_run_md=config.DATA.cmd_run_md)
-    
-@bp.route('/configure/host_run')
-def configure_host_run():  
-    config.sanity_check()
-    return render_template(f'{name}/configure_host_run.html',
-                           mode=config.DATA.mode,
-                           classifiers=config.DATA.classifiers,
-                           host_run_md=config.DATA.host_run_md)
-    
+    # print(config.DATA.cmd_md)
+    return render_template(f'{name}/configure.html',
+                        mode=config.DATA.mode,
+                        classifiers=config.DATA.classifiers,
+                        cmd_md=config.DATA.cmd_md,
+                        cmd_rank=config.DATA.cmd_rank)
 
 @bp.route('/construct_dfg', methods=['POST'])
 def construct_dfg():
@@ -86,7 +77,7 @@ def construct_dfg():
     if dfg_path is None:
         return render_template(f'{name}/errorConfigure.html', mode=config.DATA.mode, msg=msg)
         
-    return render_template(f'{name}/dfg.html', 
+    return render_template(f'{name}/report_dfg.html', 
                            mode=config.DATA.mode,
                            dfg_path=dfg_path,
                            cntx=context,

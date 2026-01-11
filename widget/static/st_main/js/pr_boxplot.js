@@ -381,7 +381,7 @@ function renderPRBoxplotChartJS(data, options = {}) {
 
   let labels = Object.keys(data);
   if (ranks) {
-    labels = Object.keys(ranks).sort((a, b) => ranks[b] - ranks[a]);
+    labels = Object.keys(ranks).sort((a, b) => ranks[a] - ranks[b]);
   }
 
   // IMPORTANT: compute stats in the correct order as labels

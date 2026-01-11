@@ -1,1 +1,127 @@
-Todo
+{% extends 'st_main/base.html' %}
+
+{% block styles %}
+<style>
+  .code-font {
+    font-family: "Courier New", Courier, monospace;
+  }
+  
+  .start-btn{
+        background-color: var(--fzj-color-gray);
+        font-family:sans-serif
+  }
+  .start-btn:hover{
+      background-color: var(--fzj-color-green);
+  }
+
+  .start-btn img{
+      height: 30px;
+      width: 30px;
+  }
+</style>
+{% endblock %}
+
+{% block title %}Strace Inspector{% endblock %}
+
+
+{% block navbar %}
+<!-- <li class="nav-item">
+    <a class="nav-link" href="{{ url_for('st_main.index') }}">Traces</a>
+</li> -->
+{% endblock navbar %}
+    
+{% block content %}
+
+
+<div class="container-fluid py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white d-flex justify-content-between" style="background-color: var(--fzj-color-blue);">
+      <h5 class="mb-0">
+        STrace data
+      </h5>  
+    </div>
+    
+    <div class="card-body">
+
+        <div id="cmd_div" class="container-fluid" style="overflow-x: auto; width: 100%;">
+          <table id="cmd_table" class="llb_dt_jsc display" style="font-size: 14px;">
+                {% include 'st_main/partials/_cmd_table.html' %}
+          </table>
+        </div>
+
+
+        <div class="d-flex justify-content-center">
+            <div>            
+                <a href="{{ url_for('st_main.configure') }}" class="btn start-btn">
+                    <img src="{{ url_for('st_main.static', filename='img/st_icon.svg') }}" alt="">
+                    Inspect
+                </a>
+            </div>
+        </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="container-fluid py-4">
+  <div class="card shadow-sm border-0">
+    <div class="card-header text-white d-flex justify-content-between" style="background-color: var(--fzj-color-blue);">
+      <h5 class="mb-0">
+        Plots
+      </h5>  
+    </div>
+    
+    <div class="card-body">
+        <div id="cmd_bp" class="mt-4 d-flex justify-content-center">
+            <div id="cmd_sys_times_bp" class="mt-3">
+            </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+  
+
+{% endblock content %}
+
+{% block footer_left %}
+{% endblock footer_left %}
+
+{% block scripts %}
+    <script>
+
+    $(document).ready( function () {
+
+            var table_cmd = $('#cmd_table').DataTable({
+                "orderCellsTop": true, 
+                "pageLength": 10,
+                "compact": true,
+            });
+            
+            $.fn.dataTable.ext.search.push(makeDtFilter('#cmd_table'));
+
+            $('#cmd_table_wrapper').find('.dt-search').hide(); // hide the global search box
+            $('#cmd_table_wrapper').find('.dt-length').hide(); // hide the global search box
+            $('#cmd_table').find('thead input').on('keyup change', function () {
+                table_cmd.draw();
+            });
+
+
+    });
+
+    document.addEventListener("DOMContentLoaded", () => {
+        const cmd_sys_times = {{ cmd_sys_times | tojson }};
+        let cmd_rank = {{ cmd_rank | tojson }};
+
+        renderPRBoxplotChartJS(cmd_sys_times, {
+            container:"#cmd_sys_times_bp",
+            showOutliers: true, 
+            xlabel: ' Sys I/O time (s)',
+            rowHeight: 60,
+            width:1000,
+            yTickSize: 14,
+            rank: cmd_rank,});
+
+    });
+    </script>
+{% endblock scripts %}

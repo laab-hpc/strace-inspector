@@ -1,6 +1,7 @@
 from strace_inspector.h5_store import H5Store
 from strace_inspector.data_processor import prepare_cmd_run_md, prepare_cmd_md, prepare_host_run_md, prepare_host_md
 from process_inspector.activity_log import ActivityLog
+from process_inspector.compute_ranks import compute_partial_ranks
 import os
 import pandas as pd
 import logging
@@ -9,7 +10,7 @@ logger = logging.getLogger('st_inspector')
 
 
 class DataFromH5Store:
-    def __init__(self, h5_store_path, checkpoint_cache_dir=None):
+    def __init__(self, h5_store_path):
         self.h5_store_path = os.path.abspath(h5_store_path)
         if not os.path.exists(self.h5_store_path):
             raise FileNotFoundError(f"H5 Store file not found at {self.h5_store_path}")
@@ -28,17 +29,11 @@ class DataFromH5Store:
         self.host_run_md = pd.DataFrame()
         self.host_md = None
         
+        self.cmd_sys_times = {}
+        self.cmd_rank = {}
+        
         self.al_cache = ALCache(stack_size=30)
     
-        # this is probably not needed. dynamic page pooling might already pay off..
-        self.checkpoint_cache_dir = checkpoint_cache_dir
-        if self.checkpoint_cache_dir:
-            try:
-                os.makedirs(self.checkpoint_cache_dir, exist_ok=True)
-            except Exception as e:
-                print(f"Warning: Could not create checkpoint cache directory at {self.checkpoint_cache_dir}. Exception: {e}")
-                self.checkpoint_cache_dir = None
-                    
     def prepare_md(self):
         
         with H5Store(self.h5_store_path, mode='r') as h5_store:
@@ -55,7 +50,15 @@ class DataFromH5Store:
             self.host_run_md = prepare_host_run_md(self.case_md)
             self.host_md = prepare_host_md(self.host_run_md)
             
+            for key, val in self.cmd_md.items():
+                self.cmd_sys_times[key] = val['sys_time_list']
+            
+            _partial_ranks = compute_partial_ranks(self.cmd_sys_times, remove_outliers=False)
+            for key, rank in _partial_ranks['m1'].items():
+                self.cmd_rank[key] = rank
+            
             logger.warning(f"Prepared metadata from H5 Store at {self.h5_store_path}")
+
         
     def get_activity_log(self, classifier, selection_list):
         
@@ -99,11 +102,6 @@ class DataFromH5Store:
         
     def clean(self):
         self.h5_store.close()
-        if self.checkpoint_cache_dir:
-            try:
-                os.rmdir(self.checkpoint_cache_dir)
-            except Exception as e:
-                print(f"Warning: Could not remove checkpoint cache directory at {self.checkpoint_cache_dir}. Exception: {e}")
         
         
 class ALCache:
