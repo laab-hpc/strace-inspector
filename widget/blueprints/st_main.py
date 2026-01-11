@@ -42,7 +42,8 @@ def index():
                         mode=config.DATA.mode,
                         cmd_md=config.DATA.cmd_md,
                         cmd_sys_times=config.DATA.cmd_sys_times,
-                        cmd_rank=config.DATA.cmd_rank)
+                        cmd_rank=config.DATA.cmd_rank,
+                        jusight_url=config.JUSIGHT_URL)
     
 @bp.route('/configure')
 def configure():
@@ -52,7 +53,8 @@ def configure():
                         mode=config.DATA.mode,
                         classifiers=config.DATA.classifiers,
                         cmd_md=config.DATA.cmd_md,
-                        cmd_rank=config.DATA.cmd_rank)
+                        cmd_rank=config.DATA.cmd_rank,
+                        jusight_url=config.JUSIGHT_URL)
 
 @bp.route('/construct_dfg', methods=['POST'])
 def construct_dfg():
@@ -83,5 +85,6 @@ def construct_dfg():
                            cntx=context,
                            use_hostname=use_hostname, 
                            config=options,
-                           msg=msg)
+                           msg=msg,
+                           jusight_url=config.JUSIGHT_URL)
         

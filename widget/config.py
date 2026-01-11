@@ -19,9 +19,11 @@
 
 
 from actions.data_reporting import DataFromH5Store
+import os
 
 DATA = None
 ST_DOWNLOAD_DIR = "static/st_main/downloads/" #for use in actions
+JUSIGHT_URL = os.getenv('JUSIGHT_URL', 'http://127.0.0.1:8082/jusight/') 
 
 def init_store(store_path):
     global DATA
