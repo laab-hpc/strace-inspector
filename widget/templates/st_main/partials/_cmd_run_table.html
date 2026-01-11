@@ -1,0 +1,45 @@
+
+<thead>
+    <tr>
+        <th></th>
+        <th>Job Id</th>
+        <th>Timestamp (CET)</th>
+        <th>Command</th>
+        <th>Iter</th>
+        <th>Runtime (s)</th>
+        <th>Systime (s)</th>
+        <th>I/O size (MB)</th>
+        <th>nhosts</th>
+        <th>nprocs</th>
+    </tr>
+    <tr>
+    <th><input type="checkbox" class="select_all_cmd"></th>
+    <th><input class="o1" type="text" data-col="1" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="2" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="3" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="4" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="5" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="6" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="7" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="8" placeholder="filter"></th>
+    <th><input class="o1" type="text" data-col="9" placeholder="filter"></th>
+    </tr>
+</thead>
+<tbody>
+{% for id, row in cmd_run_md.iterrows() %}
+    <tr>
+        <td><input type="checkbox" class="cmd-select" value="{{ row.cmd }},{{ row.iter }}"></td>
+        <td>{{ row.jobid }}</td>
+        <td>{{ row.timestamp.split('CET')[0]  }}</td>
+        <td>{{ row.cmd }}</td>
+        <td>{{ row.iter }}</td>
+        <td>{{ row.run_time | round(3) }}</td>
+        <td>{{ row.sys_time_sum | round(3) }}</td>
+        <td>{{ (row.bytes_sum / (1000*1000)) | round(3) }}</td>
+        <td>{{ row.hostname_count }}</td>
+        <td>{{ row.pid_count }}</td>
+    </tr>
+{% endfor %}
+</tbody>
+
+
