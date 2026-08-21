@@ -1,0 +1,11 @@
+{
+    "name": "ls+ls_l",
+    "datetime": "2026-08-21T12:47:52.965231",
+    "classifier_name": "call_and_top_level_path",
+    "classifier_args": {},
+    "system": "local",
+    "coloring": "partitioned",
+    "render_direction": "TD",
+    "green": "data/h5/ls.h5",
+    "red": "data/h5/ls_l.h5"
+}

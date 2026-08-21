@@ -23,7 +23,7 @@ from ..logging_config import logger
 from .parsers import Parser
 import pandas as pd
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 import h5py
 import numpy as np
 from typing import Tuple
@@ -75,6 +75,19 @@ class ParseToH5EventLog():
     
     def _get_logname(self,log_path:str) -> str:
         return log_path.split('.st')[0].split('/')[-1]
+
+    @staticmethod
+    def _get_run_time(start: str, end: str) -> float:
+        """Return elapsed seconds for strace ``-tt`` or ``-ttt`` timestamps."""
+        try:
+            return float(end) - float(start)
+        except ValueError:
+            dt_format = "%H:%M:%S.%f"
+            start_time = datetime.strptime(start, dt_format)
+            end_time = datetime.strptime(end, dt_format)
+            if end_time < start_time:
+                end_time += timedelta(days=1)
+            return (end_time - start_time).total_seconds()
     
     
     def _read_to_df(self,log_path:str, bUpdate:bool) -> Tuple[pd.DataFrame, dict]:
@@ -141,8 +154,7 @@ class ParseToH5EventLog():
             df = pd.DataFrame(data,columns=cols)
             
     
-            dt_format="%H:%M:%S.%f"
-            run_time = (datetime.strptime(end,dt_format) - datetime.strptime(start,dt_format)).total_seconds()
+            run_time = self._get_run_time(start, end)
             summary =  {
                 'start':start,
                 'end':end,

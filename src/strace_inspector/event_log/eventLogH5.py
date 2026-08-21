@@ -35,7 +35,7 @@ class EventLogH5:
         h5_filepath (str): 
             The path to the HDF5 file.
             
-    **Attrinutes and Methods**:
+    **Attributes and Methods**:
     
     Attributes:
         conn (h5py.File): 
@@ -118,7 +118,11 @@ class EventLogH5:
                         df = df[df['fs'].str.contains(substr)]
                     df['case'] = log
                     df['duration'] = df['duration'].astype('float')
-                    df['start'] = pd.to_datetime(df['start'],format='%H:%M:%S.%f')
+                    start_seconds = pd.to_numeric(df['start'], errors='coerce')
+                    if start_seconds.notna().all():
+                        df['start'] = pd.to_datetime(start_seconds, unit='s')
+                    else:
+                        df['start'] = pd.to_datetime(df['start'], format='%H:%M:%S.%f')
                     df['end'] = df['start'] + df['duration'].apply(lambda x: timedelta(seconds=x))
                     dfs_list.append(df)
                     self.attrs[log] = self.get_attrs(log)
