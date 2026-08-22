@@ -1,0 +1,73 @@
+{% extends 'tvst-bases/nav-top.html' %}
+{% import 'tvst-macros/dependencies.html' as deps %}
+
+
+{% block copyright %}
+<!--
+STX Dashboard
+Copyright (c) 2026 Forschungszentrum Jülich GmbH, Germany
+SPDX-License-Identifier: AGPL-3.0-or-later
+--> 
+{% endblock copyright %}
+
+
+{% block title %}
+    STX Dashboard
+{% endblock title %}
+
+
+{% block head %}
+{{ deps.include_dt_deps() }}
+<style>
+    .tvst-table {
+        font-size: 14px;
+    }
+</style>
+{% endblock head %}
+
+{% block brand_url %}
+{{ url_for('strace_report.index') }}
+{% endblock brand_url %}
+
+{% block brand_name %}
+    LAAB-STX
+{% endblock brand_name %}
+
+{% block navbar_bg_color %}#012f53{% endblock navbar_bg_color %}
+
+{% block navbar_left %}
+    <li class="nav-item">
+        <a class="nav-link" href="{{ url_for('strace_report.index') }}">Reports</a>
+    </li>
+    <!-- <li class="nav-item">
+        <a class="nav-link" href="#">Page 2</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="#">Page 3</a>
+    </li> -->
+
+{% endblock navbar_left %}
+
+
+{% block navbar_right %}
+    <li class="nav-item">
+        <a class="nav-link" href="#">Help</a>
+    </li>
+{% endblock navbar_right %}
+
+{% block content %}
+{% endblock content %}
+
+{% block footer %}
+<div class="d-flex justify-content-between w-100">
+    <div>
+    &copy; 2026 Forschungszentrum Jülich GmbH, Germany
+    </div>
+    <div>
+        <a href="{{ url_for('strace_report.acknowledgements') }}" class="btn btn-sm btn-link text-white link-light">Acknowledgements</a>
+    </div>
+</div>
+{% endblock footer %}
+
+{% block end_scripts %}
+{% endblock %}

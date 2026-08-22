@@ -27,6 +27,7 @@ dependencies = [
 st-prepare-event-log = "strace_inspector.prepare_event_log:main"
 st-dfg-stats = "strace_inspector.construct_dfg:stats_main"
 st-dfg-partitioned = "strace_inspector.construct_dfg:partitioned_main"
+stx-dashboard = "strace_inspector.dashboard.dashboard:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

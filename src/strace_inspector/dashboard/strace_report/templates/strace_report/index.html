@@ -1,0 +1,61 @@
+{% extends 'strace_report/base.html' %}
+{% import 'tvst-macros/datatables.html' as dt_macros %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+    <p class="h4">
+        STrace I/O reports
+        {% if laab_report %}
+            for LAAB report: {{ laab_report }}
+        {% endif %}
+    </p>
+    <p class="fw-light">Browse collected framework profiles.</p>
+    {% call dt_macros.render_dt_with_selections(
+        table_id='profiles_index',
+        table_class='tvst-table display',
+        page_length=25,
+    ) %}
+        <thead>
+            <tr>
+                <th>Datetime</th>
+                <th>Benchmark Name</th>
+                <th>System</th>
+                <th>Actiivity Mapper</th>
+                <th>Mapper Args</th>
+                <th>Perspective</th>
+                <th></th>
+            </tr>
+            <tr>
+                <th><input type="text" data-col="0" placeholder="filter"></th>
+                <th><input type="text" data-col="1" placeholder="filter"></th>
+                <th><input type="text" data-col="2" placeholder="filter"></th>
+                <th><input type="text" data-col="3" placeholder="filter"></th>
+                <th><input type="text" data-col="4" placeholder="filter"></th>
+                <th><input type="text" data-col="5" placeholder="filter"></th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in profiles %}
+            <tr>
+                <td class="datetime">{{ row.get('datetime', '') }}</td>
+                <td class="name">{{ row['name'] }};</td>
+                <td class="system">{{ row['system'] }}</td>
+                <td class="classifier_name">{{ row['classifier_name'] }}</td>
+                <td class="classifier_args">{{ row['classifier_args'] }}</td>
+                <td class="coloring">{{ row['coloring'] }}</td>
+                <td>
+                    <a href="{{ url_for('strace_report.report', profile_name=row['name'], coloring=row['coloring']) }}"
+                    class="btn btn-secondary btn-sm">
+                        View report
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    {% endcall %}
+</div>
+</div>
+
+{% endblock content %}

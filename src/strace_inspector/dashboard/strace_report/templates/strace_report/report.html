@@ -1,0 +1,81 @@
+{% extends 'strace_report/base.html' %}
+{% import 'tvst-macros/bs-cards.html' as card_macros %}
+
+{% block head %}
+{{ super() }}
+<style>
+    .strace-dfg-wrap {
+        overflow-x: auto;
+    }
+
+    .strace-dfg-wrap svg {
+        display: block;
+        margin: 0 auto;
+    }
+</style>
+{% endblock head %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+    {% call card_macros.render_card_basic(
+        title='STX report details',
+        header_class='tvst-card h5'
+    ) %}
+        <div class="row">
+            <div class="col-md-5">
+                <table class="table table-borderless table-sm mb-0">
+                    <tbody>
+                        <tr>
+                            <td><strong>Profile name</strong></td>
+                            <td>{{ profile.get("name", "-") }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Datetime</strong></td>
+                            <td>{{ profile.get("datetime", "-") }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>System</strong></td>
+                            <td>{{ profile.get("system", "-") }}</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Coloring</strong></td>
+                            <td>{{ profile.get("coloring", "-") }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="col-md-2"></div>
+            <div class="col-md-5">
+                <table class="table table-borderless table-sm mb-0">
+                    <tbody>
+                        <tr>
+                            <td><strong>Activity Mapper</strong></td>
+                            <td>{{ profile.get("classifier_name", "-") }}</td>
+                        </tr>
+                        {% set classifier_args = profile.get("classifier_args") %}
+                        {% if classifier_args %}
+                        <tr>
+                            <td><strong>Args</strong></td>
+                            <td>{{ classifier_args }}</td>
+                        </tr>
+                        {% endif %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    {% endcall %}
+</div>
+
+<div class="container-fluid py-4">
+    {% call card_macros.render_card_basic(
+        title='DFG',
+        header_class='tvst-card h5'
+    ) %}
+        <div class="strace-dfg-wrap">
+            {{ dfg_svg | safe }}
+        </div>
+    {% endcall %}
+</div>
+
+{% endblock content %}
