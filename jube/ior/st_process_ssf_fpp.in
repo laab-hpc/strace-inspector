@@ -1,0 +1,11 @@
+#!/bin/bash
+
+#STX_DEP#
+
+export PROFILE_DIR=../../../profiles/#CB_ID#/
+
+st-prepare-event-log traces/ssf/ traces/fpp --outfile h5/ssf+fpp.h5
+st-dfg-stats h5/ssf+fpp.h5 --outdir ${PROFILE_DIR} --name ssf+fpp-#FS# --system #SYSTEM# --classifier mappings/just_mapper.py --render_direction TD
+st-dfg-stats h5/ssf+fpp.h5 --outdir ${PROFILE_DIR} --name ssf~fpp-#FS# --system #SYSTEM# --classifier mappings/ssf_fpp_mapper.py --render_direction TD
+
+rm -rf h5

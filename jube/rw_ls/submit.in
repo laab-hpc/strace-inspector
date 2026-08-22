@@ -13,8 +13,6 @@ set -euo pipefail
 
 #MODULES#
 
-ml list
-
 echo $SLURM_JOB_ID > job_id.txt
 mkdir -p traces
 

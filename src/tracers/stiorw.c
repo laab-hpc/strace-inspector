@@ -47,12 +47,9 @@ int main(int argc, char *argv[]) {
     }
 
     // Create log directory if it doesn't exist
-    struct stat st = {0};
-    if (stat(log_dir, &st) == -1) {
-        if (mkdir(log_dir, 0755) != 0) {
-            perror("mkdir");
-            return EXIT_FAILURE;
-        }
+    if (mkdir(log_dir, 0755) != 0 && errno != EEXIST) {
+        perror("mkdir");
+        return EXIT_FAILURE;
     }
 
     // Default values
@@ -91,7 +88,8 @@ int main(int argc, char *argv[]) {
 
     // Construct full log path: stiorw.<tag>.<iter>.<hostname>.st
     char log_path[PATH_MAX];
-    snprintf(log_path, sizeof(log_path), "%s/stiorw.%s.%s.%s.%s.st", log_dir, tag, iter, hostname, jobid);
+    // snprintf(log_path, sizeof(log_path), "%s/stiorw.%s.%s.%s.%s.st", log_dir, tag, iter, hostname, jobid);
+    snprintf(log_path, sizeof(log_path), "%s/stiorw.%s.%s.%s.%d.st", log_dir, tag, iter, hostname, getpid());
 
     // Define syscall filter
         const char *trace_filter =

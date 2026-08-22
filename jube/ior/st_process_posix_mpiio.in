@@ -1,0 +1,11 @@
+#!/bin/bash
+
+#STX_DEP#
+
+export PROFILE_DIR=../../../profiles/#CB_ID#/
+
+st-prepare-event-log traces/posix/ --outfile h5/posix.h5
+st-prepare-event-log traces/mpiio/ --outfile h5/mpiio.h5
+st-dfg-partitioned --green h5/mpiio.h5 --red h5/posix.h5 --outdir ${PROFILE_DIR} --name posix~mpiio --system #SYSTEM# --classifier mappings/just_mapper.py --render_direction TD
+
+rm -rf h5

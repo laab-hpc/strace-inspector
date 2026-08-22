@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jube>
+  <benchmark name="ssf_fpp" outpath="artifacts/ssf_fpp">
+    <comment>ssf_fpp</comment>
+
+    <parameterset name="param_set">
+      <parameter name="system">jureca</parameter>
+      <parameter name="root">/p/project1/ccstao/sankaran2/projects/p_laab/inspectors/strace-inspector</parameter>
+      <parameter name="nnodes" type="int">2</parameter>
+      <parameter name="ntasks_per_node" type="int">48</parameter>
+      <parameter name="ntasks" mode="python" type="int">${ntasks_per_node}*${nnodes}</parameter>
+      <parameter name="ior_api_flags">-a POSIX --posix.odirect</parameter>
+      <parameter name="ior_access_flags">-t 1m -b 16m -s 3</parameter>
+      <parameter name="pinning">--cpu-bind=threads --distribution=block:cyclic:cyclic --threads-per-core=1</parameter>
+      <parameter name="fs">scratch</parameter>
+      <parameter name="fs_dir">/p/${fs}/ccstao/sankaran2</parameter>
+      <parameter name="account_config">
+#SBATCH -A cstao
+#SBATCH -p dc-cpu
+      </parameter>
+      <parameter name="stx_dep">
+source ${root}/venvs/st-jureca/activate.sh
+      </parameter>
+      <parameter name="modules">
+module load CUDA ParaStationMPI
+      </parameter>
+    </parameterset>
+
+    <fileset name="files">
+      <copy>../submit_ssf_fpp.in</copy>
+      <copy>../st_process_ssf_fpp.in</copy>
+      <copy>../mappings</copy>
+      <copy>ior-install</copy>
+    </fileset>
+
+    <substituteset name="substitutes">
+      <iofile in="submit_ssf_fpp.in" out="submit.sh" />
+      <iofile in="st_process_ssf_fpp.in" out="st_process.sh" />
+      <sub source="#ACCOUNT_CONFIG#" mode="text">$account_config</sub>
+      <sub source="#STX_DEP#" mode="text">$stx_dep</sub>
+      <sub source="#MODULES#" mode="text">$modules</sub>
+      <sub source="#CB_ID#" mode="text">$jube_benchmark_id</sub>
+      <sub source="#NNODES#" dest="$nnodes" />
+      <sub source="#NTASKS#" dest="$ntasks" />
+      <sub source="#NTASKS_PER_NODE#" dest="$ntasks_per_node" />
+      <sub source="#SYSTEM#" dest="$system" />
+      <sub source="#IOR_API_FLAGS#" dest="$ior_api_flags" />
+      <sub source="#IOR_ACCESS_FLAGS#" dest="$ior_access_flags" />
+      <sub source="#PINNING#" dest="$pinning" />
+      <sub source="#FS_DIR#" dest="$fs_dir" />
+      <sub source="#FS#" dest="$fs" />
+    </substituteset>
+
+    <step name="bm">
+      <use>param_set</use>
+      <use>files</use>
+      <use>substitutes</use>
+      <do>sbatch submit.sh</do>
+      <!-- <do>cat submit.sh</do> -->
+    </step>
+  </benchmark>
+</jube>

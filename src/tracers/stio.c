@@ -47,12 +47,9 @@ int main(int argc, char *argv[]) {
     }
 
     // Create log directory if it doesn't exist
-    struct stat st = {0};
-    if (stat(log_dir, &st) == -1) {
-        if (mkdir(log_dir, 0755) != 0) {
-            perror("mkdir");
-            return EXIT_FAILURE;
-        }
+    if (mkdir(log_dir, 0755) != 0 && errno != EEXIST) {
+        perror("mkdir");
+        return EXIT_FAILURE;
     }
 
     // Default values
@@ -92,12 +89,12 @@ int main(int argc, char *argv[]) {
     // Construct full log path: stio.<tag>.<iter>.<hostname>.st
     char log_path[PATH_MAX];
     snprintf(log_path, sizeof(log_path), "%s/stio.%s.%s.%s.%s.st",
-             log_dir, tag, iter, hostname, jobid);
+             log_dir, tag, iter, hostname, getpid());
 
     // Define syscall filter with all I/O calls
     const char *trace_filter =
         "trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64,"
-        "openat,open,mmap";
+        "openat,open,lseek";
 
     // Define strace base and arguments
     const char *strace = "strace";

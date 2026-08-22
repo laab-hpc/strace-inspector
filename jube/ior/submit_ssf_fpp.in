@@ -1,0 +1,44 @@
+#!/bin/bash
+#SBATCH --job-name=ior
+#SBATCH --time=01:00:00
+#SBATCH --nodes=#NNODES#
+#SBATCH --ntasks=#NTASKS#
+#SBATCH --ntasks-per-node=#NTASKS_PER_NODE#     
+#SBATCH --cpus-per-task=1
+#SBATCH --output=slurm.out
+#SBATCH --error=slurm.err
+#ACCOUNT_CONFIG#
+
+set -euo pipefail
+
+#STX_DEP#
+#MODULES#
+
+echo $SLURM_JOB_ID > job_id.txt
+
+
+FS_DIR=#FS_DIR#
+
+mkdir -p traces/ssf
+export ST_LOG_DIR=traces/ssf/
+
+IOR_DIR="$FS_DIR/laab-ior-test-ssf/${SLURM_JOB_ID}"
+mkdir -p "$IOR_DIR"
+
+srun -N #NNODES# -n #NTASKS# --ntasks-per-node #NTASKS_PER_NODE# #PINNING# stiorw -t "ssf" -i #CB_ID# \
+    ./ior-install/bin/ior #IOR_ACCESS_FLAGS# #IOR_API_FLAGS# -w -r -C -e -o "$IOR_DIR/testfile" > results_ssf.txt 2>&1
+
+rm -rf "$IOR_DIR"
+
+mkdir -p traces/fpp
+export ST_LOG_DIR=traces/fpp/
+
+IOR_DIR="$FS_DIR/laab-ior-test-fpp/${SLURM_JOB_ID}"
+mkdir -p "$IOR_DIR"
+
+srun -N #NNODES# -n #NTASKS# --ntasks-per-node #NTASKS_PER_NODE# #PINNING# stiorw -t "fpp" -i #CB_ID# \
+    ./ior-install/bin/ior #IOR_ACCESS_FLAGS# #IOR_API_FLAGS# -w -r -C -e -F -o "$IOR_DIR/testfile" > results_fpp.txt 2>&1
+
+rm -rf "$IOR_DIR"
+
+bash st_process.sh
