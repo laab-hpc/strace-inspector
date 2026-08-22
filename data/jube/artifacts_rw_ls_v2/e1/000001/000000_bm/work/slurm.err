@@ -1,0 +1,124 @@
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) Stages/2026
+
+Currently Loaded Modules:
+  1) Stages/2026                (S)  47) xorg-macros/1.20.2      (H)
+  2) GCCcore/14.3.0             (H)  48) libpciaccess/0.18.1     (H)
+  3) zlib/1.3.1                 (H)  49) X11/20250608
+  4) binutils/2.44              (H)  50) Gdk-Pixbuf/2.42.12      (H)
+  5) GCC/14.3.0                      51) pixman/0.46.4           (H)
+  6) BLIS/2.0                        52) cairo/1.18.4            (H)
+  7) OpenBLAS/0.3.30                 53) Ghostscript/10.05.1     (H)
+  8) AOCL-BLAS/5.1                   54) GTS/0.7.6               (H)
+  9) imkl/2025.2.0                   55) libgd/2.3.3             (H)
+ 10) FlexiBLAS/3.4.5                 56) ICU/77.1                (H)
+ 11) bzip2/1.0.8                (H)  57) HarfBuzz/11.4.1         (H)
+ 12) ncurses/6.5                (H)  58) Pango/1.57.0            (H)
+ 13) libreadline/8.2            (H)  59) Perl/5.40.2
+ 14) libtommath/1.3.0                60) double-conversion/3.3.1
+ 15) Tcl/9.0.1                       61) giflib/5.2.2            (H)
+ 16) SQLite/3.50.1              (H)  62) libwebp/1.5.0           (H)
+ 17) XZ/5.8.1                   (H)  63) libde265/1.0.16
+ 18) libffi/3.5.1               (H)  64) x265/4.1                (H)
+ 19) OpenSSL/3                       65) libheif/1.20.2
+ 20) Python/3.13.5                   66) JasPer/4.2.8            (H)
+ 21) cffi/1.17.1                (H)  67) graphite2/1.3.14        (H)
+ 22) cryptography/45.0.5             68) assimp/6.0.2            (H)
+ 23) virtualenv/20.32.0              69) x264/20250831           (H)
+ 24) Python-bundle-PyPI/2025.07      70) LAME/3.100              (H)
+ 25) SciPy-bundle/2025.07            71) SDL2/2.32.10
+ 26) Java/21 -> Java/21.0.8          72) FFmpeg/7.1.2            (H)
+ 27) FriBidi/1.0.16                  73) DBus/1.16.2             (H)
+ 28) libxml2/2.14.3             (H)  74) libevent/2.1.12         (H)
+ 29) libiconv/1.18              (H)  75) GMP/6.3.0
+ 30) gettext/0.25               (H)  76) Z3/4.15.1
+ 31) PCRE2/10.45                     77) LLVM/20.1.8
+ 32) util-linux/2.41            (H)  78) Wayland/1.24.0
+ 33) GLib/2.85.3                (H)  79) libarchive/3.8.1
+ 34) NASM/2.16.03               (H)  80) elfutils/0.193          (H)
+ 35) libjpeg-turbo/3.1.1        (H)  81) libdrm/2.4.125          (H)
+ 36) libpng/1.6.50              (H)  82) libunwind/1.8.2         (H)
+ 37) jbigkit/2.1                (H)  83) nettle/3.10.2           (H)
+ 38) gzip/1.14                  (H)  84) OpenGL/2025.09
+ 39) lz4/1.10.0                 (H)  85) NSPR/4.37
+ 40) zstd/1.5.7                 (H)  86) NSS/3.114
+ 41) libdeflate/1.24            (H)  87) snappy/1.2.2            (H)
+ 42) LibTIFF/4.7.0              (H)  88) nodejs/22.17.1          (H)
+ 43) expat/2.7.1                (H)  89) Qt6/6.9.3
+ 44) Brotli/1.1.0               (H)  90) Graphviz/13.1.2
+ 45) freetype/2.13.3            (H)  91) strace/6.14
+ 46) fontconfig/2.17.0          (H)
+
+  Where:
+   H:  Hidden Module
+   S:  Module is Sticky, requires --force to unload or purge
+
+ 
+
+[ST] STIO | tag=ls | iter=1 | host=jrc0477 | pid=140035 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o traces/ls//stiorw.ls.1.jrc0477.NA.st ls
+[ST] STIO | tag=ls | iter=1 | host=jrc0824 | pid=112248 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o traces/ls//stiorw.ls.1.jrc0824.NA.st ls
+[ST] STIO | tag=ls | iter=1 | host=jrc0801 | pid=50544 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o traces/ls//stiorw.ls.1.jrc0801.NA.st ls
+[ST] STIO | tag=ls_l | iter=1 | host=jrc0477 | pid=140298 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o traces/ls_l//stiorw.ls_l.1.jrc0477.NA.st ls -l
+[ST] STIO | tag=ls_l | iter=1 | host=jrc0801 | pid=50698 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o traces/ls_l//stiorw.ls_l.1.jrc0801.NA.st ls -l
+[ST] STIO | tag=ls_l | iter=1 | host=jrc0824 | pid=112402 | Executing: strace -f -e trace=read,preadv,preadv2,pread64,write,writev,pwritev,pwritev2,pwrite64 -ttt -T -r -y -z -A -o traces/ls_l//stiorw.ls_l.1.jrc0824.NA.st ls -l
+The following modules were not unloaded:
+  (Use "module --force purge" to unload all):
+
+  1) Stages/2026
+2026-08-22 17:17:16,153 - st_inspector - INFO - Saved dataset: 'stiorw.ls.1.jrc0477.NA' to h5 file: 'h5/ls.h5' using parser: 'RWBytesFSParser'
+2026-08-22 17:17:16,160 - st_inspector - INFO - Saved dataset: 'stiorw.ls.1.jrc0801.NA' to h5 file: 'h5/ls.h5' using parser: 'RWBytesFSParser'
+2026-08-22 17:17:16,165 - st_inspector - INFO - Saved dataset: 'stiorw.ls.1.jrc0824.NA' to h5 file: 'h5/ls.h5' using parser: 'RWBytesFSParser'
+2026-08-22 17:17:16,166 - root - INFO - Wrote HDF5 event log to: h5/ls.h5
+2026-08-22 17:17:18,631 - st_inspector - INFO - h5/ls.h5 opened.
+2026-08-22 17:17:18,632 - st_inspector - INFO - Reading dataset stiorw.ls.1.jrc0477.NA from h5/ls.h5.
+2026-08-22 17:17:18,638 - st_inspector - INFO - Reading dataset stiorw.ls.1.jrc0801.NA from h5/ls.h5.
+2026-08-22 17:17:18,641 - st_inspector - INFO - Reading dataset stiorw.ls.1.jrc0824.NA from h5/ls.h5.
+2026-08-22 17:17:18,644 - st_inspector - INFO - Closing h5/ls.h5.
+/p/project1/ccstao/sankaran2/projects/p_laab/inspectors/strace-inspector/venvs/st-jureca/venv/lib/python3.13/site-packages/pm4py/utils.py:538: UserWarning: the EventLog class has been deprecated and will be removed in a future release.
+  warnings.warn("the EventLog class has been deprecated and will be removed in a future release.")
+2026-08-22 17:17:19,446 - st_inspector - INFO - Saved dataset: 'stiorw.ls_l.1.jrc0477.NA' to h5 file: 'h5/ls_l.h5' using parser: 'RWBytesFSParser'
+2026-08-22 17:17:19,454 - st_inspector - INFO - Saved dataset: 'stiorw.ls_l.1.jrc0801.NA' to h5 file: 'h5/ls_l.h5' using parser: 'RWBytesFSParser'
+2026-08-22 17:17:19,460 - st_inspector - INFO - Saved dataset: 'stiorw.ls_l.1.jrc0824.NA' to h5 file: 'h5/ls_l.h5' using parser: 'RWBytesFSParser'
+2026-08-22 17:17:19,461 - root - INFO - Wrote HDF5 event log to: h5/ls_l.h5
+2026-08-22 17:17:20,807 - st_inspector - INFO - h5/ls_l.h5 opened.
+2026-08-22 17:17:20,807 - st_inspector - INFO - Reading dataset stiorw.ls_l.1.jrc0477.NA from h5/ls_l.h5.
+2026-08-22 17:17:20,812 - st_inspector - INFO - Reading dataset stiorw.ls_l.1.jrc0801.NA from h5/ls_l.h5.
+2026-08-22 17:17:20,816 - st_inspector - INFO - Reading dataset stiorw.ls_l.1.jrc0824.NA from h5/ls_l.h5.
+2026-08-22 17:17:20,819 - st_inspector - INFO - Closing h5/ls_l.h5.
+/p/project1/ccstao/sankaran2/projects/p_laab/inspectors/strace-inspector/venvs/st-jureca/venv/lib/python3.13/site-packages/pm4py/utils.py:538: UserWarning: the EventLog class has been deprecated and will be removed in a future release.
+  warnings.warn("the EventLog class has been deprecated and will be removed in a future release.")
+2026-08-22 17:17:21,558 - st_inspector - INFO - Saved dataset: 'stiorw.ls.1.jrc0477.NA' to h5 file: 'h5/ls+ls_l.h5' using parser: 'RWBytesFSParser'
+2026-08-22 17:17:21,561 - st_inspector - INFO - Saved dataset: 'stiorw.ls.1.jrc0801.NA' to h5 file: 'h5/ls+ls_l.h5' using parser: 'RWBytesFSParser'
+2026-08-22 17:17:21,564 - st_inspector - INFO - Saved dataset: 'stiorw.ls.1.jrc0824.NA' to h5 file: 'h5/ls+ls_l.h5' using parser: 'RWBytesFSParser'
+2026-08-22 17:17:21,568 - st_inspector - INFO - Saved dataset: 'stiorw.ls_l.1.jrc0477.NA' to h5 file: 'h5/ls+ls_l.h5' using parser: 'RWBytesFSParser'
+2026-08-22 17:17:21,572 - st_inspector - INFO - Saved dataset: 'stiorw.ls_l.1.jrc0801.NA' to h5 file: 'h5/ls+ls_l.h5' using parser: 'RWBytesFSParser'
+2026-08-22 17:17:21,575 - st_inspector - INFO - Saved dataset: 'stiorw.ls_l.1.jrc0824.NA' to h5 file: 'h5/ls+ls_l.h5' using parser: 'RWBytesFSParser'
+2026-08-22 17:17:21,576 - root - INFO - Wrote HDF5 event log to: h5/ls+ls_l.h5
+2026-08-22 17:17:22,926 - st_inspector - INFO - h5/ls+ls_l.h5 opened.
+2026-08-22 17:17:22,927 - st_inspector - INFO - Reading dataset stiorw.ls.1.jrc0477.NA from h5/ls+ls_l.h5.
+2026-08-22 17:17:22,931 - st_inspector - INFO - Reading dataset stiorw.ls.1.jrc0801.NA from h5/ls+ls_l.h5.
+2026-08-22 17:17:22,934 - st_inspector - INFO - Reading dataset stiorw.ls.1.jrc0824.NA from h5/ls+ls_l.h5.
+2026-08-22 17:17:22,937 - st_inspector - INFO - Reading dataset stiorw.ls_l.1.jrc0477.NA from h5/ls+ls_l.h5.
+2026-08-22 17:17:22,940 - st_inspector - INFO - Reading dataset stiorw.ls_l.1.jrc0801.NA from h5/ls+ls_l.h5.
+2026-08-22 17:17:22,943 - st_inspector - INFO - Reading dataset stiorw.ls_l.1.jrc0824.NA from h5/ls+ls_l.h5.
+2026-08-22 17:17:22,947 - st_inspector - INFO - Closing h5/ls+ls_l.h5.
+/p/project1/ccstao/sankaran2/projects/p_laab/inspectors/strace-inspector/venvs/st-jureca/venv/lib/python3.13/site-packages/pm4py/utils.py:538: UserWarning: the EventLog class has been deprecated and will be removed in a future release.
+  warnings.warn("the EventLog class has been deprecated and will be removed in a future release.")
+2026-08-22 17:17:24,511 - st_inspector - INFO - h5/ls.h5 opened.
+2026-08-22 17:17:24,512 - st_inspector - INFO - Reading dataset stiorw.ls.1.jrc0477.NA from h5/ls.h5.
+2026-08-22 17:17:24,517 - st_inspector - INFO - Reading dataset stiorw.ls.1.jrc0801.NA from h5/ls.h5.
+2026-08-22 17:17:24,519 - st_inspector - INFO - Reading dataset stiorw.ls.1.jrc0824.NA from h5/ls.h5.
+2026-08-22 17:17:24,523 - st_inspector - INFO - Closing h5/ls.h5.
+2026-08-22 17:17:24,525 - st_inspector - INFO - h5/ls_l.h5 opened.
+2026-08-22 17:17:24,525 - st_inspector - INFO - Reading dataset stiorw.ls_l.1.jrc0477.NA from h5/ls_l.h5.
+2026-08-22 17:17:24,529 - st_inspector - INFO - Reading dataset stiorw.ls_l.1.jrc0801.NA from h5/ls_l.h5.
+2026-08-22 17:17:24,532 - st_inspector - INFO - Reading dataset stiorw.ls_l.1.jrc0824.NA from h5/ls_l.h5.
+2026-08-22 17:17:24,535 - st_inspector - INFO - Closing h5/ls_l.h5.
+/p/project1/ccstao/sankaran2/projects/p_laab/inspectors/strace-inspector/venvs/st-jureca/venv/lib/python3.13/site-packages/pm4py/utils.py:538: UserWarning: the EventLog class has been deprecated and will be removed in a future release.
+  warnings.warn("the EventLog class has been deprecated and will be removed in a future release.")
+/p/project1/ccstao/sankaran2/projects/p_laab/inspectors/strace-inspector/venvs/st-jureca/venv/lib/python3.13/site-packages/pm4py/utils.py:538: UserWarning: the EventLog class has been deprecated and will be removed in a future release.
+  warnings.warn("the EventLog class has been deprecated and will be removed in a future release.")
+/p/project1/ccstao/sankaran2/projects/p_laab/inspectors/strace-inspector/venvs/st-jureca/venv/lib/python3.13/site-packages/pm4py/utils.py:538: UserWarning: the EventLog class has been deprecated and will be removed in a future release.
+  warnings.warn("the EventLog class has been deprecated and will be removed in a future release.")

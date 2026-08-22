@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<workpackages>
+  <workpackage id="0">
+    <step iteration="0" cycle="0">bm</step>
+    <parameterset>
+      <parameter name="root" type="string" separator="," duplicate="none" mode="text">
+        <value>/p/project1/ccstao/sankaran2/projects/p_laab/inspectors/strace-inspector</value>
+      </parameter>
+      <parameter name="nnodes" type="int" separator="," duplicate="none" mode="text">
+        <value>3</value>
+      </parameter>
+      <parameter name="ntasks_per_node" type="int" separator="," duplicate="none" mode="text">
+        <value>1</value>
+      </parameter>
+      <parameter name="ntasks" type="int" separator="," duplicate="none" mode="python">
+        <value>${ntasks_per_node}*${nnodes}</value>
+        <selection>3</selection>
+      </parameter>
+      <parameter name="account_config" type="string" separator="," duplicate="none" mode="text">
+        <value>#SBATCH -A cstao
+#SBATCH -p dc-cpu</value>
+      </parameter>
+      <parameter name="modules" type="string" separator="," duplicate="none" mode="text">
+        <value>source ${root}/venvs/st-jureca/activate.sh</value>
+        <selection>source /p/project1/ccstao/sankaran2/projects/p_laab/inspectors/strace-inspector/venvs/st-jureca/activate.sh</selection>
+      </parameter>
+    </parameterset>
+    <iteration_siblings>0</iteration_siblings>
+    <environment>
+      <env name="SHLVL">'3'</env>
+      <env name="BASH_FUNC_module%%">'() {  if [ -z "${LMOD_SH_DBG_ON+x}" ]; then\n case "$-" in\n *v*x*)\n __lmod_sh_dbg=\'vx\'\n ;;\n *v*)\n __lmod_sh_dbg=\'v\'\n ;;\n *x*)\n __lmod_sh_dbg=\'x\'\n ;;\n esac;\n fi;\n if [ -n "${__lmod_sh_dbg:-}" ]; then\n set +$__lmod_sh_dbg;\n echo "Shell debugging temporarily silenced: export LMOD_SH_DBG_ON=1 for Lmod\'s output" 1&gt;&amp;2;\n fi;\n eval "$($LMOD_CMD shell "$@")" &amp;&amp; eval "$(${LMOD_SETTARG_CMD:-:} -s sh)";\n __lmod_my_status=$?;\n if [ -n "${__lmod_sh_dbg:-}" ]; then\n echo "Shell debugging restarted" 1&gt;&amp;2;\n set -$__lmod_sh_dbg;\n fi;\n unset __lmod_sh_dbg;\n return $__lmod_my_status\n}'</env>
+      <nonenv name="PS1"/>
+    </environment>
+  </workpackage>
+</workpackages>

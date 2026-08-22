@@ -1,0 +1,95 @@
+strict digraph {
+	node [shape=box]
+	rankdir=TD
+	<&#9679;> [fontsize=30 shape=circle]
+	"read
+/usr/lib" [label="read
+/usr/lib
+Load:0.15 (14.98 KB)
+DR: 3x16.17 MB/s" fillcolor="#FFFFFF" fontsize=12 style=filled]
+	"read
+/proc/filesystems" [label="read
+/proc/filesystems
+Load:0.12 (2.87 KB)
+DR: 2x3.04 MB/s" fillcolor="#FFFFFF" fontsize=12 style=filled]
+	"read
+/etc/locale.alias" [label="read
+/etc/locale.alias
+Load:0.09 (17.98 KB)
+DR: 3x32.80 MB/s" fillcolor="#FFFFFF" fontsize=12 style=filled]
+	"write
+/dev/pts" [label="write
+/dev/pts
+Load:0.47 (2.04 KB)
+DR: 3x0.62 MB/s" fillcolor="#FFFFFF" fontsize=12 style=filled]
+	"read
+/etc/nsswitch.conf" [label="read
+/etc/nsswitch.conf
+Load:0.05 (1.63 KB)
+DR: 2x6.35 MB/s" fillcolor="#EF9A9AFF" fontsize=12 style=filled]
+	"read
+/etc/passwd" [label="read
+/etc/passwd
+Load:0.02 (4.84 KB)
+DR: 1x32.96 MB/s" fillcolor="#EF9A9AFF" fontsize=12 style=filled]
+	"read
+/etc/group" [label="read
+/etc/group
+Load:0.03 (2.62 KB)
+DR: 1x14.87 MB/s" fillcolor="#EF9A9AFF" fontsize=12 style=filled]
+	"read
+/usr/share" [label="read
+/usr/share
+Load:0.08 (11.24 KB)
+DR: 1x22.33 MB/s" fillcolor="#EF9A9AFF" fontsize=12 style=filled]
+	<&#9632;> [fontsize=30 shape=doublecircle]
+	<&#9679;> -> "read
+/usr/lib" [label=6]
+	"read
+/usr/lib" -> "read
+/usr/lib" [label=12 color="#000000" penwidth=1.0]
+	"read
+/usr/lib" -> "read
+/proc/filesystems" [label=6 color="#000000" penwidth=1.0]
+	"read
+/proc/filesystems" -> "read
+/proc/filesystems" [label=6 color="#000000" penwidth=1.0]
+	"read
+/proc/filesystems" -> "read
+/etc/locale.alias" [label=6 color="#000000" penwidth=1.0]
+	"read
+/etc/locale.alias" -> "read
+/etc/locale.alias" [label=6 color="#000000" penwidth=1.0]
+	"read
+/etc/locale.alias" -> "write
+/dev/pts" [label=3 color="#2E7D32FF" penwidth=1.0]
+	"write
+/dev/pts" -> "write
+/dev/pts" [label=27 color="#000000" penwidth=1.0]
+	"read
+/etc/locale.alias" -> "read
+/etc/nsswitch.conf" [label=3 color="#E53935FF" penwidth=1.0]
+	"read
+/etc/nsswitch.conf" -> "read
+/etc/nsswitch.conf" [label=3 color="#E53935FF" penwidth=1.0]
+	"read
+/etc/nsswitch.conf" -> "read
+/etc/passwd" [label=3 color="#E53935FF" penwidth=1.0]
+	"read
+/etc/passwd" -> "read
+/etc/group" [label=3 color="#E53935FF" penwidth=1.0]
+	"read
+/etc/group" -> "write
+/dev/pts" [label=3 color="#E53935FF" penwidth=1.0]
+	"write
+/dev/pts" -> "read
+/usr/share" [label=3 color="#E53935FF" penwidth=1.0]
+	"read
+/usr/share" -> "read
+/usr/share" [label=3 color="#E53935FF" penwidth=1.0]
+	"read
+/usr/share" -> "write
+/dev/pts" [label=3 color="#E53935FF" penwidth=1.0]
+	"write
+/dev/pts" -> <&#9632;> [label=6]
+}

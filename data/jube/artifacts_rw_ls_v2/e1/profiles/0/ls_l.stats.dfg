@@ -1,0 +1,160 @@
+strict digraph {
+	node [shape=box]
+	rankdir=TD
+	<&#9679;> [fontsize=30 shape=circle]
+	"read
+/usr/lib64" [label="read
+/usr/lib64
+Load:0.05 (22.46 KB)
+DR: 1x83.34 MB/s" fillcolor="#F9F9FF" fontsize=12 style=filled]
+	"pread64
+/usr/lib64" [label="pread64
+/usr/lib64
+Load:0.02 (5.05 KB)
+DR: 1x46.78 MB/s" fillcolor="#FCFCFF" fontsize=12 style=filled]
+	"read
+/p/software" [label="read
+/p/software
+Load:0.77 (9.98 KB)
+DR: 1x29.41 MB/s" fillcolor="#B2B2FF" fontsize=12 style=filled]
+	"read
+/proc/filesystems" [label="read
+/proc/filesystems
+Load:0.02 (1.11 KB)
+DR: 1x8.35 MB/s" fillcolor="#FDFDFF" fontsize=12 style=filled]
+	"read
+/usr/share" [label="read
+/usr/share
+Load:0.02 (20.23 KB)
+DR: 1x166.27 MB/s" fillcolor="#FCFCFF" fontsize=12 style=filled]
+	"read
+socket" [label="read
+socket
+Load:0.04 (0.89 KB)
+DR: 1x4.12 MB/s" fillcolor="#FAFAFF" fontsize=12 style=filled]
+	"read
+/etc/authselect" [label="read
+/etc/authselect
+Load:0.01 (9.04 KB)
+DR: 1x150.60 MB/s" fillcolor="#FDFDFF" fontsize=12 style=filled]
+	"read
+/etc/passwd" [label="read
+/etc/passwd
+Load:0.02 (22.06 KB)
+DR: 1x249.12 MB/s" fillcolor="#FDFDFF" fontsize=12 style=filled]
+	"read
+/etc/group" [label="read
+/etc/group
+Load:0.02 (6.61 KB)
+DR: 1x55.05 MB/s" fillcolor="#FCFCFF" fontsize=12 style=filled]
+	"pread64
+/p/software" [label="pread64
+/p/software
+Load:0.01 (0.10 KB)
+DR: 1x2.40 MB/s" fillcolor="#FEFEFF" fontsize=12 style=filled]
+	"read
+/proc/sys" [label="read
+/proc/sys
+Load:0.01 (0.11 KB)
+DR: 1x1.68 MB/s" fillcolor="#FDFDFF" fontsize=12 style=filled]
+	"write
+pipe" [label="write
+pipe
+Load:0.01 (1.42 KB)
+DR: 1x36.38 MB/s" fillcolor="#FEFEFF" fontsize=12 style=filled]
+	<&#9632;> [fontsize=30 shape=doublecircle]
+	<&#9679;> -> "read
+/usr/lib64" [label=3]
+	"read
+/usr/lib64" -> "read
+/usr/lib64" [label=15 color="#000000" penwidth=1.0]
+	"read
+/usr/lib64" -> "pread64
+/usr/lib64" [label=3 color="#000000" penwidth=1.0]
+	"pread64
+/usr/lib64" -> "pread64
+/usr/lib64" [label=9 color="#000000" penwidth=1.0]
+	"pread64
+/usr/lib64" -> "read
+/p/software" [label=3 color="#000000" penwidth=1.0]
+	"read
+/p/software" -> "read
+/usr/lib64" [label=3 color="#000000" penwidth=1.0]
+	"read
+/usr/lib64" -> "read
+/proc/filesystems" [label=3 color="#000000" penwidth=1.0]
+	"read
+/proc/filesystems" -> "read
+/proc/filesystems" [label=3 color="#000000" penwidth=1.0]
+	"read
+/proc/filesystems" -> "read
+/usr/share" [label=3 color="#000000" penwidth=1.0]
+	"read
+/usr/share" -> "read
+/usr/share" [label=6 color="#000000" penwidth=1.0]
+	"read
+/usr/share" -> "read
+socket" [label=3 color="#000000" penwidth=1.0]
+	"read
+socket" -> "read
+/etc/authselect" [label=3 color="#000000" penwidth=1.0]
+	"read
+/etc/authselect" -> "read
+/etc/authselect" [label=3 color="#000000" penwidth=1.0]
+	"read
+/etc/authselect" -> "read
+/etc/passwd" [label=3 color="#000000" penwidth=1.0]
+	"read
+/etc/passwd" -> "read
+/etc/passwd" [label=6 color="#000000" penwidth=1.0]
+	"read
+/etc/passwd" -> "read
+/usr/lib64" [label=3 color="#000000" penwidth=1.0]
+	"read
+/usr/lib64" -> "read
+socket" [label=3 color="#000000" penwidth=1.0]
+	"read
+socket" -> "read
+/etc/group" [label=3 color="#000000" penwidth=1.0]
+	"read
+/etc/group" -> "read
+/etc/group" [label=6 color="#000000" penwidth=1.0]
+	"read
+/etc/group" -> "read
+socket" [label=3 color="#000000" penwidth=1.0]
+	"read
+socket" -> "read
+socket" [label=9 color="#000000" penwidth=1.0]
+	"read
+socket" -> "read
+/usr/lib64" [label=3 color="#000000" penwidth=1.0]
+	"read
+/usr/lib64" -> "read
+/p/software" [label=3 color="#000000" penwidth=1.0]
+	"read
+/p/software" -> "pread64
+/p/software" [label=3 color="#000000" penwidth=1.0]
+	"pread64
+/p/software" -> "read
+/p/software" [label=3 color="#000000" penwidth=1.0]
+	"read
+/p/software" -> "read
+/p/software" [label=3 color="#000000" penwidth=1.0]
+	"read
+/p/software" -> "read
+/proc/sys" [label=3 color="#000000" penwidth=1.0]
+	"read
+/proc/sys" -> "read
+/proc/sys" [label=3 color="#000000" penwidth=1.0]
+	"read
+/proc/sys" -> "read
+/etc/group" [label=3 color="#000000" penwidth=1.0]
+	"read
+/etc/group" -> "read
+/usr/share" [label=3 color="#000000" penwidth=1.0]
+	"read
+/usr/share" -> "write
+pipe" [label=3 color="#000000" penwidth=1.0]
+	"write
+pipe" -> <&#9632;> [label=3]
+}

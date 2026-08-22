@@ -13,11 +13,15 @@ set -euo pipefail
 
 #MODULES#
 
-export ST_LOG_DIR=traces/
+ml list
 
 echo $SLURM_JOB_ID > job_id.txt
+mkdir -p traces
 
-
+export ST_LOG_DIR=traces/ls/
 srun -N #NNODES# -n #NTASKS# --ntasks-per-node #NTASKS_PER_NODE# stiorw -t "ls" -i #CB_ID# ls
 
+export ST_LOG_DIR=traces/ls_l/
 srun -N #NNODES# -n #NTASKS# --ntasks-per-node #NTASKS_PER_NODE# stiorw -t "ls_l" -i #CB_ID# ls -l
+
+bash st_process.sh

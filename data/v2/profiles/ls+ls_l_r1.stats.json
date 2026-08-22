@@ -1,0 +1,11 @@
+{
+    "name": "ls+ls_l_r1",
+    "datetime": "2026-08-22T17:42:31.611104",
+    "classifier_name": "call_and_path_under_root",
+    "classifier_args": {
+        "root": "/usr/lib/"
+    },
+    "system": "local",
+    "coloring": "stats+rel_load",
+    "render_direction": "TD"
+}

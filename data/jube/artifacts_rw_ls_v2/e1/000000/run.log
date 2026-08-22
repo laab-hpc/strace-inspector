@@ -1,0 +1,81 @@
+[2026-08-22 15:54:02,262]:DEBUG: Create initial workpackages
+[2026-08-22 15:54:02,264]:DEBUG: Evaluate parameter: ntasks
+[2026-08-22 15:54:02,270]:DEBUG: Store initial workpackage information
+[2026-08-22 15:54:02,271]:DEBUG: Start benchmark run
+[2026-08-22 15:54:02,271]:INFO: ######################################################################
+[2026-08-22 15:54:02,272]:INFO: # benchmark: rw_ls
+[2026-08-22 15:54:02,272]:INFO: # id: 0
+[2026-08-22 15:54:02,272]:INFO: #
+[2026-08-22 15:54:02,272]:INFO: # rw_ls
+[2026-08-22 15:54:02,272]:INFO: ######################################################################
+[2026-08-22 15:54:02,272]:DEBUG: ----- bm ( iter:0 | id:0 | parents: | cycle:0 | procs:1 ) -----
+[2026-08-22 15:54:02,273]:DEBUG:   available parameter:
+[2026-08-22 15:54:02,273]:DEBUG:          | parameter             | value                                    |
+[2026-08-22 15:54:02,273]:DEBUG:          |-----------------------|------------------------------------------|
+[2026-08-22 15:54:02,273]:DEBUG:          | account_config        | #SBATCH -A cstao                         |
+[2026-08-22 15:54:02,273]:DEBUG:          |                       | #SBATCH -p dc-cpu                        |
+[2026-08-22 15:54:02,273]:DEBUG:          | jube_benchmark_home   | /p/project1/ccstao/sankaran2/projects/p_ |
+[2026-08-22 15:54:02,273]:DEBUG:          |                       | laab/inspectors/strace-                  |
+[2026-08-22 15:54:02,273]:DEBUG:          |                       | inspector/jube/rw_ls/jureca:zen2         |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_benchmark_id     | 0                                        |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_benchmark_name   | rw_ls                                    |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_benchmark_padid  | 000000                                   |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_benchmark_rundir | /p/project1/ccstao/sankaran2/projects/p_ |
+[2026-08-22 15:54:02,274]:DEBUG:          |                       | laab/inspectors/strace-inspector/jube/rw |
+[2026-08-22 15:54:02,274]:DEBUG:          |                       | _ls/jureca:zen2/artifacts/e1/000000      |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_benchmark_start  | 2026-08-22T15:54:02                      |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_step_cycles      | 1                                        |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_step_iterations  | 1                                        |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_step_name        | bm                                       |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_wp_abspath       | /p/project1/ccstao/sankaran2/projects/p_ |
+[2026-08-22 15:54:02,274]:DEBUG:          |                       | laab/inspectors/strace-inspector/jube/rw |
+[2026-08-22 15:54:02,274]:DEBUG:          |                       | _ls/jureca:zen2/artifacts/e1/000000/0000 |
+[2026-08-22 15:54:02,274]:DEBUG:          |                       | 00_bm/work                               |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_wp_cycle         | 0                                        |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_wp_envlist       |                                          |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_wp_envstr        |                                          |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_wp_id            | 0                                        |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_wp_iteration     | 0                                        |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_wp_padid         | 000000                                   |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_wp_relpath       | artifacts/e1/000000/000000_bm/work       |
+[2026-08-22 15:54:02,274]:DEBUG:          | jube_wp_status        | RUNNING                                  |
+[2026-08-22 15:54:02,275]:DEBUG:          | modules               | source /p/project1/ccstao/sankaran2/proj |
+[2026-08-22 15:54:02,275]:DEBUG:          |                       | ects/p_laab/inspectors/strace-           |
+[2026-08-22 15:54:02,275]:DEBUG:          |                       | inspector/venvs/st-jureca/activate.sh    |
+[2026-08-22 15:54:02,275]:DEBUG:          | nnodes                | 3                                        |
+[2026-08-22 15:54:02,275]:DEBUG:          | ntasks                | 3                                        |
+[2026-08-22 15:54:02,275]:DEBUG:          | ntasks_per_node       | 1                                        |
+[2026-08-22 15:54:02,275]:DEBUG:          | root                  | /p/project1/ccstao/sankaran2/projects/p_ |
+[2026-08-22 15:54:02,275]:DEBUG:          |                       | laab/inspectors/strace-inspector         |
+[2026-08-22 15:54:02,276]:DEBUG:   copy "../submit.in" -> "submit.in"
+[2026-08-22 15:54:02,276]:DEBUG:   substitute submit.in -> submit.sh
+[2026-08-22 15:54:02,277]:DEBUG:   substitute:
+[2026-08-22 15:54:02,277]:DEBUG:          | source            | dest                                     |
+[2026-08-22 15:54:02,277]:DEBUG:          |-------------------|------------------------------------------|
+[2026-08-22 15:54:02,277]:DEBUG:          | #ACCOUNT_CONFIG#  | #SBATCH -A cstao                         |
+[2026-08-22 15:54:02,277]:DEBUG:          |                   | #SBATCH -p dc-cpu                        |
+[2026-08-22 15:54:02,277]:DEBUG:          | #MODULES#         | source /p/project1/ccstao/sankaran2/proj |
+[2026-08-22 15:54:02,277]:DEBUG:          |                   | ects/p_laab/inspectors/strace-           |
+[2026-08-22 15:54:02,277]:DEBUG:          |                   | inspector/venvs/st-jureca/activate.sh    |
+[2026-08-22 15:54:02,277]:DEBUG:          | #CB_ID#           | 0                                        |
+[2026-08-22 15:54:02,277]:DEBUG:          | #NNODES#          | 3                                        |
+[2026-08-22 15:54:02,277]:DEBUG:          | #NTASKS#          | 3                                        |
+[2026-08-22 15:54:02,277]:DEBUG:          | #NTASKS_PER_NODE# | 1                                        |
+[2026-08-22 15:54:02,279]:DEBUG: >>> sbatch submit.sh
+[2026-08-22 15:54:02,279]:DEBUG:     stdout: /p/project1/ccstao/sankaran2/projects/p_laab/inspectors/strace-inspector/jube/rw_ls/jureca:zen2/artifacts/e1/000000/000000_bm/work/stdout
+[2026-08-22 15:54:02,279]:DEBUG:     stderr: /p/project1/ccstao/sankaran2/projects/p_laab/inspectors/strace-inspector/jube/rw_ls/jureca:zen2/artifacts/e1/000000/000000_bm/work/stderr
+[2026-08-22 15:54:02,446]:DEBUG: Create new workpackages for workpackage bm(0)
+[2026-08-22 15:54:02,446]:DEBUG:   0 new workpackages created
+[2026-08-22 15:54:02,450]:INFO:   | stepname | all | open | wait | error | done |
+[2026-08-22 15:54:02,450]:INFO:   |----------|-----|------|------|-------|------|
+[2026-08-22 15:54:02,450]:INFO:   |       bm |   1 |    0 |    0 |     0 |    1 |
+[2026-08-22 15:54:02,450]:INFO: 
+[2026-08-22 15:54:02,450]:INFO: >>>> Benchmark information and further useful commands:
+[2026-08-22 15:54:02,450]:INFO: >>>>       id: 0
+[2026-08-22 15:54:02,450]:INFO: >>>>   handle: artifacts/e1
+[2026-08-22 15:54:02,450]:INFO: >>>>      dir: artifacts/e1/000000
+[2026-08-22 15:54:02,450]:INFO: >>>>  analyse: jube analyse artifacts/e1 --id 0
+[2026-08-22 15:54:02,450]:INFO: >>>>   result: jube result artifacts/e1 --id 0
+[2026-08-22 15:54:02,451]:INFO: >>>>     info: jube info artifacts/e1 --id 0
+[2026-08-22 15:54:02,451]:INFO: >>>>      log: jube log artifacts/e1 --id 0
+[2026-08-22 15:54:02,451]:INFO: ######################################################################

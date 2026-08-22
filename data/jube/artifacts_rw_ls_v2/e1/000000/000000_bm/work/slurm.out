@@ -1,0 +1,53 @@
+The activation script must be sourced, otherwise the virtual environment will not work.
+Setting vars
+job_id.txt
+slurm.err
+slurm.out
+stderr
+stdout
+submit.in
+submit.sh
+traces
+job_id.txt
+slurm.err
+slurm.out
+stderr
+stdout
+submit.in
+submit.sh
+traces
+job_id.txt
+slurm.err
+slurm.out
+stderr
+stdout
+submit.in
+submit.sh
+traces
+total 11
+-rw-r--r--+ 1 sankaran2 ccstao    9 Aug 22 15:54 job_id.txt
+-rw-r--r--+ 1 sankaran2 ccstao 1410 Aug 22 15:54 slurm.err
+-rw-r--r--+ 1 sankaran2 ccstao  317 Aug 22 15:54 slurm.out
+-rw-r--r--+ 1 sankaran2 ccstao    0 Aug 22 15:54 stderr
+-rw-r--r--+ 1 sankaran2 ccstao   29 Aug 22 15:54 stdout
+-rw-r--r--+ 1 sankaran2 ccstao  542 Aug 22 15:26 submit.in
+-rw-r--r--+ 1 sankaran2 ccstao  556 Aug 22 15:54 submit.sh
+drwxr-sr-x+ 2 sankaran2 ccstao 8192 Aug 22 15:54 traces
+total 11
+-rw-r--r--+ 1 sankaran2 ccstao    9 Aug 22 15:54 job_id.txt
+-rw-r--r--+ 1 sankaran2 ccstao 1410 Aug 22 15:54 slurm.err
+-rw-r--r--+ 1 sankaran2 ccstao  317 Aug 22 15:54 slurm.out
+-rw-r--r--+ 1 sankaran2 ccstao    0 Aug 22 15:54 stderr
+-rw-r--r--+ 1 sankaran2 ccstao   29 Aug 22 15:54 stdout
+-rw-r--r--+ 1 sankaran2 ccstao  542 Aug 22 15:26 submit.in
+-rw-r--r--+ 1 sankaran2 ccstao  556 Aug 22 15:54 submit.sh
+drwxr-sr-x+ 2 sankaran2 ccstao 8192 Aug 22 15:54 traces
+total 11
+-rw-r--r--+ 1 sankaran2 ccstao    9 Aug 22 15:54 job_id.txt
+-rw-r--r--+ 1 sankaran2 ccstao 1410 Aug 22 15:54 slurm.err
+-rw-r--r--+ 1 sankaran2 ccstao  317 Aug 22 15:54 slurm.out
+-rw-r--r--+ 1 sankaran2 ccstao    0 Aug 22 15:54 stderr
+-rw-r--r--+ 1 sankaran2 ccstao   29 Aug 22 15:54 stdout
+-rw-r--r--+ 1 sankaran2 ccstao  542 Aug 22 15:26 submit.in
+-rw-r--r--+ 1 sankaran2 ccstao  556 Aug 22 15:54 submit.sh
+drwxr-sr-x+ 2 sankaran2 ccstao 8192 Aug 22 15:54 traces

@@ -1,0 +1,9 @@
+{
+    "name": "ls",
+    "datetime": "2026-08-22T17:42:30.976171",
+    "classifier_name": "call_and_top_level_path",
+    "classifier_args": {},
+    "system": "local",
+    "coloring": "stats+rel_load",
+    "render_direction": "TD"
+}

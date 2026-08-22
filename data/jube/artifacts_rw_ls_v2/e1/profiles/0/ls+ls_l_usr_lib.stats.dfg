@@ -1,0 +1,92 @@
+strict digraph {
+	node [shape=box]
+	rankdir=TD
+	<&#9679;> [fontsize=30 shape=circle]
+	"read
+64/libselinux.so.1" [label="read
+64/libselinux.so.1
+Load:0.11 (4.99 KB)
+DR: 1x72.65 MB/s" fillcolor="#F3F3FF" fontsize=12 style=filled]
+	"read
+64/libcap.so.2.48" [label="read
+64/libcap.so.2.48
+Load:0.10 (4.99 KB)
+DR: 1x80.89 MB/s" fillcolor="#F4F4FF" fontsize=12 style=filled]
+	"read
+64/libc.so.6" [label="read
+64/libc.so.6
+Load:0.09 (4.99 KB)
+DR: 1x92.44 MB/s" fillcolor="#F6F6FF" fontsize=12 style=filled]
+	"pread64
+64/libc.so.6" [label="pread64
+64/libc.so.6
+Load:0.35 (10.10 KB)
+DR: 1x46.78 MB/s" fillcolor="#DBDBFF" fontsize=12 style=filled]
+	"read
+64/libm.so.6" [label="read
+64/libm.so.6
+Load:0.09 (4.99 KB)
+DR: 1x87.05 MB/s" fillcolor="#F5F5FF" fontsize=12 style=filled]
+	"read
+64/libnss_sss.so.2" [label="read
+64/libnss_sss.so.2
+Load:0.05 (2.50 KB)
+DR: 1x83.20 MB/s" fillcolor="#FAFAFF" fontsize=12 style=filled]
+	"read
+64/libnss_systemd.so.2" [label="read
+64/libnss_systemd.so.2
+Load:0.05 (2.50 KB)
+DR: 1x83.20 MB/s" fillcolor="#FAFAFF" fontsize=12 style=filled]
+	"read
+64/libcrypt.so.2.0.0" [label="read
+64/libcrypt.so.2.0.0
+Load:0.05 (2.50 KB)
+DR: 1x80.68 MB/s" fillcolor="#F9F9FF" fontsize=12 style=filled]
+	"read
+64/libcrypto.so.3.5.5" [label="read
+64/libcrypto.so.3.5.5
+Load:0.05 (2.50 KB)
+DR: 1x83.20 MB/s" fillcolor="#FAFAFF" fontsize=12 style=filled]
+	"read
+64/libp11-kit.so.0.4.10" [label="read
+64/libp11-kit.so.0.4.10
+Load:0.05 (2.50 KB)
+DR: 1x80.68 MB/s" fillcolor="#F9F9FF" fontsize=12 style=filled]
+	<&#9632;> [fontsize=30 shape=doublecircle]
+	<&#9679;> -> "read
+64/libselinux.so.1" [label=6]
+	"read
+64/libselinux.so.1" -> "read
+64/libcap.so.2.48" [label=6 color="#000000" penwidth=1.0]
+	"read
+64/libcap.so.2.48" -> "read
+64/libc.so.6" [label=6 color="#000000" penwidth=1.0]
+	"read
+64/libc.so.6" -> "pread64
+64/libc.so.6" [label=6 color="#000000" penwidth=1.0]
+	"pread64
+64/libc.so.6" -> "pread64
+64/libc.so.6" [label=18 color="#000000" penwidth=1.0]
+	"pread64
+64/libc.so.6" -> "read
+64/libm.so.6" [label=6 color="#000000" penwidth=1.0]
+	"read
+64/libm.so.6" -> "read
+64/libnss_sss.so.2" [label=3 color="#000000" penwidth=1.0]
+	"read
+64/libnss_sss.so.2" -> "read
+64/libnss_systemd.so.2" [label=3 color="#000000" penwidth=1.0]
+	"read
+64/libnss_systemd.so.2" -> "read
+64/libcrypt.so.2.0.0" [label=3 color="#000000" penwidth=1.0]
+	"read
+64/libcrypt.so.2.0.0" -> "read
+64/libcrypto.so.3.5.5" [label=3 color="#000000" penwidth=1.0]
+	"read
+64/libcrypto.so.3.5.5" -> "read
+64/libp11-kit.so.0.4.10" [label=3 color="#000000" penwidth=1.0]
+	"read
+64/libm.so.6" -> <&#9632;> [label=3]
+	"read
+64/libp11-kit.so.0.4.10" -> <&#9632;> [label=3]
+}

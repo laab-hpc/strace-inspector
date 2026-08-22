@@ -1,0 +1,11 @@
+{
+    "name": "ls+ls_l_usr_lib",
+    "datetime": "2026-08-22T17:17:21.575931",
+    "classifier_name": "call_and_path_under_root",
+    "classifier_args": {
+        "root": "/usr/lib"
+    },
+    "system": "jureca",
+    "coloring": "stats+rel_load",
+    "render_direction": "TD"
+}

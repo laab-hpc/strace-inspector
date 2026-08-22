@@ -1,0 +1,27 @@
+#!/bin/bash
+#SBATCH --job-name=rw_ls
+#SBATCH --time=00:10:00
+#SBATCH --nodes=#NNODES#
+#SBATCH --ntasks=#NTASKS#
+#SBATCH --ntasks-per-node=#NTASKS_PER_NODE#     
+#SBATCH --cpus-per-task=1
+#SBATCH --output=slurm.out
+#SBATCH --error=slurm.err
+#ACCOUNT_CONFIG#
+
+set -euo pipefail
+
+#MODULES#
+
+ml list
+
+echo $SLURM_JOB_ID > job_id.txt
+mkdir -p traces
+
+export ST_LOG_DIR=traces/ls/
+srun -N #NNODES# -n #NTASKS# --ntasks-per-node #NTASKS_PER_NODE# stiorw -t "ls" -i #CB_ID# ls
+
+export ST_LOG_DIR=traces/ls_l/
+srun -N #NNODES# -n #NTASKS# --ntasks-per-node #NTASKS_PER_NODE# stiorw -t "ls_l" -i #CB_ID# ls -l
+
+bash st_process.sh

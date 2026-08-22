@@ -1,0 +1,9 @@
+{
+    "name": "ls_l",
+    "datetime": "2026-08-22T17:00:31.661201",
+    "classifier_name": "call_and_top_level_path",
+    "classifier_args": {},
+    "system": "jureca",
+    "coloring": "stats+rel_load",
+    "render_direction": "TD"
+}
