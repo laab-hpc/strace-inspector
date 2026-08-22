@@ -116,7 +116,7 @@ class EventLogH5:
                     df = pd.DataFrame(data, columns=cols)
                     if substr:
                         df = df[df['fs'].str.contains(substr)]
-                    df['case'] = log
+                    df['case'] = log + "_" + df['pid'].astype(str)
                     df['duration'] = df['duration'].astype('float')
                     start_seconds = pd.to_numeric(df['start'], errors='coerce')
                     if start_seconds.notna().all():
